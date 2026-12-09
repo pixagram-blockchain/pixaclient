@@ -34,7 +34,7 @@
  */
 
 import { Asset } from './asset'
-import { NFT_LATEST_EXPIRATION, NFT_NEVER_EXPIRES, toNftAction } from './nft'
+import { NFT_LATEST_EXPIRATION, NFT_NEVER_EXPIRES, nftTime, toNftAction } from './nft'
 import type { Operation } from './operation'
 import type { Transaction } from './transaction'
 
@@ -128,7 +128,8 @@ const normalizeNft = (data: { [key: string]: any }) => {
     action.extensions = []
   }
   if (tag === 1 && action.expiration !== undefined) {
-    const time = typeof action.expiration === 'string' ? seconds(action.expiration) : NaN
+    // an expiration copied from the node may be in its own spelling (1969-12-31T23:59:59 is never)
+    const time = typeof action.expiration === 'string' ? seconds(nftTime(action.expiration)) : NaN
     if (time === seconds(NFT_NEVER_EXPIRES)) {
       delete action.expiration
     } else if (time > seconds(NFT_LATEST_EXPIRATION)) {

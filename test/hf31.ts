@@ -35,12 +35,12 @@ const pxs = (milli: number) => ({ amount: String(milli), precision: 3, nai: '@@0
 const CHAIN_NFT = {
     id: 3, nft_id: '@carol/drop/0', author: 'carol', permlink: 'drop', mint_time: '2027-01-10T11:00:00',
     editions: 5, royalty: 1000, license_size: 1, license_sha256: 'ab'.repeat(32),
-    reserve: 2, reserve_next: 4, reserve_listed: true, reserve_price: pxs(5000), reserve_expiration: '2106-02-07T06:28:15'
+    reserve: 2, reserve_next: 4, reserve_listed: true, reserve_price: pxs(5000), reserve_expiration: '1969-12-31T23:59:59' // never, as the node writes it
 }
 
 const CHAIN_COPY = {
     nft_id: '@carol/drop/1', nft: 3, author: 'carol', permlink: 'drop', edition: 1, owner: 'bob', burned: false,
-    acquired: '2027-01-10T11:30:00', listed: true, price: pxs(7500), expiration: '2106-02-07T06:28:15'
+    acquired: '2027-01-10T11:30:00', listed: true, price: pxs(7500), expiration: '1969-12-31T23:59:59'
 }
 
 const sent = () => requests.filter((r) => r.method === 'condenser_api.broadcast_transaction').map((r) => r.params[0])
@@ -100,6 +100,10 @@ describe('hardfork 31 support', function() {
             const { nfts, editions } = await client.nft.find(['@carol/drop/0', '@carol/drop/1'])
             assert.equal(nfts[0].reserve_price.toString(), '5.000 PXS')
             assert.equal(editions[0].price.toString(), '7.500 PXS')
+            // the node writes an offer without an end 1969-12-31T23:59:59; it is read as the time it stands for
+            assert.equal(nfts[0].reserve_expiration, '2106-02-07T06:28:15')
+            assert.equal(editions[0].expiration, '2106-02-07T06:28:15')
+            assert.ok(Date.parse(editions[0].expiration + 'Z') > Date.parse(DGP.time + 'Z'))
             assert.deepEqual(requests[0], { method: 'database_api.find_nfts', params: { nfts: ['@carol/drop/0', '@carol/drop/1'] } })
             assert.equal((await client.nft.getNft('carol', 'drop'))!.reserve_next, 4)
             assert.equal(await client.nft.getNft('carol', 'other'), undefined)

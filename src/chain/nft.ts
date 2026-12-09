@@ -60,11 +60,32 @@ export const NFT_MINT_FEE_PER_EDITION = '1.000 PXS'
 export const NFT_RESERVE = 0
 
 /**
- * Expiration of an offer that never expires (`time_point_sec::maximum()`), as the node writes it
- * in what it returns. To make such an offer, leave `expiration` out: the node cannot read this
- * time back from JSON (see {@link NFT_LATEST_EXPIRATION}), and dpixa does not send it.
+ * Expiration of an offer that never expires: `time_point_sec::maximum()`, the latest time the chain
+ * holds. `client.nft` returns it for such an offer. The node itself writes it
+ * {@link NFT_NEVER_EXPIRES_AS_WRITTEN}; read a time taken from the node's JSON with {@link nftTime}.
+ * To make such an offer, leave `expiration` out: the node cannot read this time from JSON (see
+ * {@link NFT_LATEST_EXPIRATION}), and dpixa does not send it.
  */
 export const NFT_NEVER_EXPIRES = '2106-02-07T06:28:15'
+
+/**
+ * {@link NFT_NEVER_EXPIRES} as the node writes it in JSON: in operations (blocks, account history,
+ * HAF) and in `expiration` and `reserve_expiration` of database_api. The node counts a time in 32
+ * signed bits when it writes it, so a time after 2038-01-19T03:14:07 comes out 2^32 seconds early.
+ */
+export const NFT_NEVER_EXPIRES_AS_WRITTEN = '1969-12-31T23:59:59'
+
+/**
+ * The time a time written by the node stands for: a time before 1970 is 2^32 seconds later, so
+ * `1969-12-31T23:59:59` gives {@link NFT_NEVER_EXPIRES}. Any other time is returned as it is.
+ */
+export const nftTime = (time: string): string => {
+  const written = typeof time === 'string' ? Date.parse(time.endsWith('Z') ? time : time + 'Z') : NaN
+  if (!Number.isFinite(written) || written >= 0 || written < -0x80000000 * 1000) {
+    return time
+  }
+  return new Date(written + 0x100000000 * 1000).toISOString().slice(0, 19)
+}
 
 /**
  * Latest expiration an offer can be given: the node reads JSON times up to 2^31 - 1 seconds after

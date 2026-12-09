@@ -930,6 +930,14 @@ var NFT_MAX_LICENSE_BYTES = 72 * 1024;
 var NFT_MINT_FEE_PER_EDITION = "1.000 PXS";
 var NFT_RESERVE = 0;
 var NFT_NEVER_EXPIRES = "2106-02-07T06:28:15";
+var NFT_NEVER_EXPIRES_AS_WRITTEN = "1969-12-31T23:59:59";
+var nftTime = (time) => {
+  const written = typeof time === "string" ? Date.parse(time.endsWith("Z") ? time : time + "Z") : NaN;
+  if (!Number.isFinite(written) || written >= 0 || written < -2147483648 * 1e3) {
+    return time;
+  }
+  return new Date(written + 4294967296 * 1e3).toISOString().slice(0, 19);
+};
 var NFT_LATEST_EXPIRATION = "2038-01-19T03:14:07";
 var NFT_BURN_ACCOUNT = "null";
 var NFT_FIND_LIMIT = 100;
@@ -1138,7 +1146,7 @@ var normalizeNft = (data) => {
     action.extensions = [];
   }
   if (tag === 1 && action.expiration !== void 0) {
-    const time = typeof action.expiration === "string" ? seconds(action.expiration) : NaN;
+    const time = typeof action.expiration === "string" ? seconds(nftTime(action.expiration)) : NaN;
     if (time === seconds(NFT_NEVER_EXPIRES)) {
       delete action.expiration;
     } else if (time > seconds(NFT_LATEST_EXPIRATION)) {
@@ -2096,8 +2104,16 @@ var AccountByKeyAPI = class {
 
 // src/helpers/nft.ts
 var toAsset = (value) => Asset.from(value);
-var toNft = (raw) => ({ ...raw, reserve_price: toAsset(raw.reserve_price) });
-var toEdition = (raw) => ({ ...raw, price: toAsset(raw.price) });
+var toNft = (raw) => ({
+  ...raw,
+  reserve_price: toAsset(raw.reserve_price),
+  reserve_expiration: nftTime(raw.reserve_expiration)
+});
+var toEdition = (raw) => ({
+  ...raw,
+  price: toAsset(raw.price),
+  expiration: nftTime(raw.expiration)
+});
 var resolve = (ref) => {
   if ("nft" in ref) {
     return parseNftId(ref.nft);
@@ -2737,6 +2753,8 @@ export {
   NFT_MINT_FEE_PER_EDITION,
   NFT_RESERVE,
   NFT_NEVER_EXPIRES,
+  NFT_NEVER_EXPIRES_AS_WRITTEN,
+  nftTime,
   NFT_LATEST_EXPIRATION,
   NFT_BURN_ACCOUNT,
   NFT_FIND_LIMIT,
@@ -2771,4 +2789,4 @@ export {
   DEFAULT_ADDRESS_PREFIX,
   Client
 };
-//# sourceMappingURL=chunk-3XSEEFQH.mjs.map
+//# sourceMappingURL=chunk-WWVRA22G.mjs.map

@@ -23,6 +23,12 @@ called it hardfork 32 and pixacore 1.32.0; the constant drafted as
 - An offer that never expires is sent without `expiration`: the node refuses JSON times after
   2038-01-19T03:14:07, including its own never-expiring `2106-02-07T06:28:15`, so dpixa drops that
   value and refuses a later expiration before signing (`NFT_LATEST_EXPIRATION`).
+- The node writes a time after 2038-01-19T03:14:07 as a time before 1970 (it counts in 32 signed
+  bits), so an offer that never expires reads `1969-12-31T23:59:59` in operations and in
+  database_api, not `2106-02-07T06:28:15` as drafts of this version assumed. `client.nft` returns
+  the real time (`NFT_NEVER_EXPIRES` for such an offer), `nftTime()` reads a time taken from the
+  node's JSON, `NFT_NEVER_EXPIRES_AS_WRITTEN` is the node's spelling, and an `nft_list` read from
+  a block serializes to the bytes of that block (it threw before).
 - Virtual operations `nft_sold` (93) and `nft_royalty` (94), with their types.
 - `client.nft` (`NftAPI`): `getParams`, `find`, `getNft`, `getEdition`, `areMinted`,
   `listByCreator`, `listEditions`, `listByOwner`, `askingPrice` (`database_api`, amounts as

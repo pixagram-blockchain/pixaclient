@@ -8,7 +8,7 @@
 
 > **parseNftId**(`id`): [`NftIdParts`](../interfaces/NftIdParts.md)
 
-Defined in: [chain/nft.ts:108](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L108)
+Defined in: [chain/nft.ts:129](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L129)
 
 Read an NFT id, "@author/permlink/N", with the node's rules: the author runs to the first '/'
 and N follows the last one, so a permlink that holds a '/' still reads correctly; N is written

@@ -1922,7 +1922,7 @@ await client.nft.buy({ account: "dave", nft: "@alice/my-artwork/3", price: "50.0
 
 A buyer pays the price, the author receives the royalty unless the author is the seller, and the seller receives the rest. Because the price signed must equal the asking price, a buyer never pays a price changed after signing: if the offer changes or is withdrawn before the transaction is included, the purchase fails and nothing is paid. `nftSaleSplit(price, royalty, sellerIsCreator)` shows how a price will be shared.
 
-An expiration is at most `2038-01-19T03:14:07`: the node refuses later times in the JSON it receives, so dpixa refuses them before signing. Leave `expiration` out for an offer that never expires; the node then records `2106-02-07T06:28:15` (`NFT_NEVER_EXPIRES`) and returns that time in what it answers.
+An expiration is at most `2038-01-19T03:14:07`: the node refuses later times in the JSON it receives, so dpixa refuses them before signing. Leave `expiration` out for an offer that never expires; the node then records `2106-02-07T06:28:15` (`NFT_NEVER_EXPIRES`), the latest time it holds. In JSON the node writes that time `1969-12-31T23:59:59`: it counts a time in 32 signed bits when it writes it, so a time after 2038 comes out 2^32 seconds early. `client.nft` returns the real time; for a time read elsewhere (an operation in a block or in account history, a raw database_api call) use `nftTime(time)`.
 
 A copy that never left its author leaves the reserve when the author offers it on its own, and goes back to the reserve when the author withdraws that offer.
 
@@ -1969,7 +1969,7 @@ What the chain holds at head block, from `client.nft` (`database_api`):
 | `listByOwner(owner, { after, limit })` | Copies an account owns that were offered or moved at least once |
 | `askingPrice(author, permlink, edition)` | The price a copy, or the reserve (edition 0), can be bought at now; throws when it is not for sale |
 
-Prices are `Asset` instances, read from the `{ amount, precision, nai }` form database_api answers in. A price or expiration is meaningful only while `listed` (or `reserve_listed`) is true.
+Prices are `Asset` instances, read from the `{ amount, precision, nai }` form database_api answers in. A price or expiration is meaningful only while `listed` (or `reserve_listed`) is true. An offer that never expires has `expiration` (or `reserve_expiration`) equal to `NFT_NEVER_EXPIRES`, so comparing the expiration with the head block time is enough to know whether an offer still stands.
 
 What an NFT page or a market needs, from Pixamind (`client.pixamind`, namespace `pixamind_nft`):
 
@@ -2015,7 +2015,7 @@ To check that a license text is the one minted, compare the `license_sha256` of 
 ```js
 import {
   parseNftId, formatNftId, isNftId,
-  nftMintFee, nftRoyalty, nftSaleSplit, checkNftMint, utf8ByteLength,
+  nftMintFee, nftRoyalty, nftSaleSplit, checkNftMint, utf8ByteLength, nftTime,
   NFT_MAX_EDITIONS, NFT_MAX_ROYALTY, NFT_MAX_LICENSE_BYTES, NFT_RESERVE, NFT_LATEST_EXPIRATION
 } from "@pixagram/dpixa";
 
@@ -2032,6 +2032,9 @@ checkNftMint({ permlink: "p", editions: 5, royalty: 3000, license: "…", fee: "
 // ["royalty: 0 to 2500 basis points (25%)"]  (empty when the chain would accept these values)
 
 utf8ByteLength("Licence « tous droits réservés »");   // 36: the unit of the 72 KiB license limit
+
+nftTime("1969-12-31T23:59:59");         // "2106-02-07T06:28:15": never, as the node writes it in JSON
+nftTime("2027-02-01T00:00:00");         // "2027-02-01T00:00:00"
 ```
 
 | Constant | Value |
@@ -2041,7 +2044,8 @@ utf8ByteLength("Licence « tous droits réservés »");   // 36: the unit of the
 | `NFT_MAX_LICENSE_BYTES` | 73,728 bytes (72 KiB) |
 | `NFT_MINT_FEE_PER_EDITION` | `"1.000 PXS"` |
 | `NFT_RESERVE` | 0, the edition number of the reserve |
-| `NFT_NEVER_EXPIRES` | `"2106-02-07T06:28:15"`, the expiration the node returns for an offer that never expires; to make one, leave `expiration` out |
+| `NFT_NEVER_EXPIRES` | `"2106-02-07T06:28:15"`, the expiration of an offer that never expires, as `client.nft` returns it; to make one, leave `expiration` out |
+| `NFT_NEVER_EXPIRES_AS_WRITTEN` | `"1969-12-31T23:59:59"`, the same time as the node writes it in JSON; `nftTime()` reads it |
 | `NFT_LATEST_EXPIRATION` | `"2038-01-19T03:14:07"`, the latest expiration the node reads |
 | `NFT_BURN_ACCOUNT` | `"null"` |
 | `NFT_FIND_LIMIT` | 100 ids per `find` or `getNfts` call |

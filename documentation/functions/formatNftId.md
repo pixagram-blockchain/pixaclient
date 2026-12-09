@@ -8,7 +8,7 @@
 
 > **formatNftId**(`author`, `permlink`, `edition?`): `string`
 
-Defined in: [chain/nft.ts:140](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L140)
+Defined in: [chain/nft.ts:161](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L161)
 
 Write an NFT id: "@author/permlink/0" for the NFT (the default), "@author/permlink/N" for copy N.
 

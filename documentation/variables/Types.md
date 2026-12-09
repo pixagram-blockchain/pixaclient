@@ -8,7 +8,7 @@
 
 > `const` **Types**: `object`
 
-Defined in: [chain/serializer.ts:757](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/serializer.ts#L757)
+Defined in: [chain/serializer.ts:760](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/serializer.ts#L760)
 
 ## Type Declaration
 

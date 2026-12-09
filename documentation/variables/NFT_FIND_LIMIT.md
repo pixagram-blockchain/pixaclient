@@ -8,6 +8,6 @@
 
 > `const` **NFT\_FIND\_LIMIT**: `100` = `100`
 
-Defined in: [chain/nft.ts:79](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L79)
+Defined in: [chain/nft.ts:100](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L100)
 
 Most ids per `database_api.find_nfts` or `pixamind_nft.get_nfts` call.

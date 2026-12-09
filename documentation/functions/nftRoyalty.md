@@ -8,7 +8,7 @@
 
 > **nftRoyalty**(`price`, `royalty`): [`Asset`](../classes/Asset.md)
 
-Defined in: [chain/nft.ts:200](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L200)
+Defined in: [chain/nft.ts:221](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L221)
 
 What the creator receives from a sale: `price * royalty / 10000`, rounded down to 0.001, as the
 node computes it. A sale by the creator pays no royalty; use [nftSaleSplit](nftSaleSplit.md) for that case.

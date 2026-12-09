@@ -42,6 +42,7 @@ import {
   NFT_RESERVE,
   NftIdParts,
   nftMintFee,
+  nftTime,
   parseNftId
 } from '../chain/nft'
 import { NftActionInput, NftMint } from '../chain/operation'
@@ -88,7 +89,10 @@ export interface ChainNft {
   reserve_listed: boolean
   /** The author's price for one copy of the reserve; meaningful only when `reserve_listed`. */
   reserve_price: Asset
-  /** The reserve offer ends at this time; meaningful only when `reserve_listed`. */
+  /**
+   * The reserve offer ends at this time, `NFT_NEVER_EXPIRES` when it has no end; meaningful only
+   * when `reserve_listed`.
+   */
   reserve_expiration: string
 }
 
@@ -110,7 +114,7 @@ export interface ChainNftEdition {
   listed: boolean
   /** Asking price; meaningful only when `listed`. */
   price: Asset
-  /** The offer ends at this time; meaningful only when `listed`. */
+  /** The offer ends at this time, `NFT_NEVER_EXPIRES` when it has no end; meaningful only when `listed`. */
   expiration: string
 }
 
@@ -122,9 +126,18 @@ export type PostRef = [string, string] | { author: string, permlink: string }
 
 const toAsset = (value: SMTAsset | string | Asset): Asset => Asset.from(value)
 
-const toNft = (raw: any): ChainNft => ({ ...raw, reserve_price: toAsset(raw.reserve_price) })
+// The node writes an offer's end in its own spelling (see nftTime): here it is the time it stands for.
+const toNft = (raw: any): ChainNft => ({
+  ...raw,
+  reserve_price: toAsset(raw.reserve_price),
+  reserve_expiration: nftTime(raw.reserve_expiration)
+})
 
-const toEdition = (raw: any): ChainNftEdition => ({ ...raw, price: toAsset(raw.price) })
+const toEdition = (raw: any): ChainNftEdition => ({
+  ...raw,
+  price: toAsset(raw.price),
+  expiration: nftTime(raw.expiration)
+})
 
 const resolve = (ref: NftRef): NftIdParts => {
   if ('nft' in ref) {

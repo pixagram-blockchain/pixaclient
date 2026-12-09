@@ -38,7 +38,7 @@ import { BBuffer as Buffer } from '../bytebuffer'
 import { PublicKey } from '../crypto'
 import { Asset } from './asset'
 import { HexBuffer } from './misc'
-import { NFT_NEVER_EXPIRES, nftActionName, toNftAction } from './nft'
+import { NFT_NEVER_EXPIRES, nftActionName, nftTime, toNftAction } from './nft'
 import { NftActionInput, Operation } from './operation'
 
 export type Serializer = (buffer: any, data: any) => void
@@ -262,8 +262,11 @@ const RequiredStringSerializer = (buffer: any, data: string) => {
   buffer.writeVString(data)
 }
 
+// The node writes a time after 2038-01-19T03:14:07 as a time before 1970 (nftTime): an operation
+// read from the node serializes to the bytes it has in its block.
 const RequiredDateSerializer = (buffer: any, data: string) => {
-  const time = typeof data === 'string' ? new Date(data.endsWith('Z') ? data : data + 'Z').getTime() : NaN
+  const real = typeof data === 'string' ? nftTime(data) : data
+  const time = typeof real === 'string' ? new Date(real.endsWith('Z') ? real : real + 'Z').getTime() : NaN
   if (!Number.isFinite(time) || time < 0 || time / 1000 > 0xffffffff) {
     throw new Error(`Expected a time such as 2027-01-31T00:00:00, got ${JSON.stringify(data)}`)
   }

@@ -499,11 +499,24 @@ declare module 'dpixa/src/chain/nft' {
 	/** The edition number that stands for the author's reserve in nft_list, nft_unlist and nft_buy. */
 	export const NFT_RESERVE = 0;
 	/**
-	 * Expiration of an offer that never expires (`time_point_sec::maximum()`), as the node writes it
-	 * in what it returns. To make such an offer, leave `expiration` out: the node cannot read this
-	 * time back from JSON (see {@link NFT_LATEST_EXPIRATION}), and dpixa does not send it.
+	 * Expiration of an offer that never expires: `time_point_sec::maximum()`, the latest time the chain
+	 * holds. `client.nft` returns it for such an offer. The node itself writes it
+	 * {@link NFT_NEVER_EXPIRES_AS_WRITTEN}; read a time taken from the node's JSON with {@link nftTime}.
+	 * To make such an offer, leave `expiration` out: the node cannot read this time from JSON (see
+	 * {@link NFT_LATEST_EXPIRATION}), and dpixa does not send it.
 	 */
 	export const NFT_NEVER_EXPIRES = "2106-02-07T06:28:15";
+	/**
+	 * {@link NFT_NEVER_EXPIRES} as the node writes it in JSON: in operations (blocks, account history,
+	 * HAF) and in `expiration` and `reserve_expiration` of database_api. The node counts a time in 32
+	 * signed bits when it writes it, so a time after 2038-01-19T03:14:07 comes out 2^32 seconds early.
+	 */
+	export const NFT_NEVER_EXPIRES_AS_WRITTEN = "1969-12-31T23:59:59";
+	/**
+	 * The time a time written by the node stands for: a time before 1970 is 2^32 seconds later, so
+	 * `1969-12-31T23:59:59` gives {@link NFT_NEVER_EXPIRES}. Any other time is returned as it is.
+	 */
+	export const nftTime: (time: string) => string;
 	/**
 	 * Latest expiration an offer can be given: the node reads JSON times up to 2^31 - 1 seconds after
 	 * 1970 and refuses later ones ("Datetime overflow"), the never-expiring value included.
@@ -3475,7 +3488,10 @@ declare module 'dpixa/src/helpers/nft' {
 	    reserve_listed: boolean;
 	    /** The author's price for one copy of the reserve; meaningful only when `reserve_listed`. */
 	    reserve_price: Asset;
-	    /** The reserve offer ends at this time; meaningful only when `reserve_listed`. */
+	    /**
+	     * The reserve offer ends at this time, `NFT_NEVER_EXPIRES` when it has no end; meaningful only
+	     * when `reserve_listed`.
+	     */
 	    reserve_expiration: string;
 	}
 	/** One copy as the chain sees it (`find_nfts`, `list_nft_editions`). */
@@ -3496,7 +3512,7 @@ declare module 'dpixa/src/helpers/nft' {
 	    listed: boolean;
 	    /** Asking price; meaningful only when `listed`. */
 	    price: Asset;
-	    /** The offer ends at this time; meaningful only when `listed`. */
+	    /** The offer ends at this time, `NFT_NEVER_EXPIRES` when it has no end; meaningful only when `listed`. */
 	    expiration: string;
 	}
 	/** A copy, by id (`{ nft: '@alice/art/3' }`) or by its parts. */
