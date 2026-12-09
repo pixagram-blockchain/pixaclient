@@ -29,15 +29,15 @@ API reference generated from the source: [HTML](https://pixagram.com/dpixa), bui
 
 ## What's new in 1.7.0
 
-Version 1.7.0 supports chain hardfork 32 and Pixamind's new methods:
+Version 1.7.0 supports chain hardfork 31 and Pixamind's new methods:
 
-- **NFTs**: the `nft` operation (37) with its five actions, checked byte for byte against the node; `client.nft` to mint, offer, buy, give and burn copies and to read them from the chain; Pixamind's NFT pages, market, history and license text in `client.pixamind`. See [NFTs](#nfts-hardfork-32).
+- **NFTs**: the `nft` operation (37) with its five actions, checked byte for byte against the node; `client.nft` to mint, offer, buy, give and burn copies and to read them from the chain; Pixamind's NFT pages, market, history and license text in `client.pixamind`. See [NFTs](#nfts-hardfork-31).
 - **The reserve**: every copy that never left its author, offered at one price in one action (`client.nft.offerReserve`, `buyFromReserve`).
-- **The voting bar**: a 100% vote now costs 3% of the bar and the bar refills 15% a day. `client.rc` reads the refill time from the chain and computes what a vote costs. See [Voting bar](#voting-bar-hardfork-32).
+- **The voting bar**: a 100% vote now costs 3% of the bar and the bar refills 15% a day. `client.rc` reads the refill time from the chain and computes what a vote costs. See [Voting bar](#voting-bar-hardfork-31).
 - **Promoted posts**: `client.broadcast.promote` burns PXS for a post; `client.pixamind.getPromotedPosts` reads the promoted feed. See [Promoted posts](#promoted-posts).
 - **Post metadata and history**: `client.pixamind.getContentMetadata` and `getPostHistory`.
 - **New home**: dpixa lives in the [pixaclient](https://github.com/pixagram-blockchain/pixaclient) repository, with the history of `pixagram-blockchain/dpixa`. The npm package keeps its name, `@pixagram/dpixa`.
-- **pixacore 1.32.0**: the node of hardfork 32 uses Pixa's names in its JSON and still reads Hive's; dpixa works with it and with earlier nodes. See [Pixa names and node names](#pixa-names-and-node-names).
+- **pixacore 1.31.0**: the node of hardfork 31 uses Pixa's names in its JSON and still reads Hive's; dpixa works with it and with earlier nodes. See [Pixa names and node names](#pixa-names-and-node-names).
 - **Fixes**: operation 37 is `nft`, no longer `reset_account`. Witness properties named `pxs_*` are now written under the names the node reads. Payout and reward fields are written under both of their names, so the node always reads the value that was signed (see [Pixa names and node names](#pixa-names-and-node-names)). `client.broadcast.claimRewardBalance` exists, as this README already documented. The serializer test vectors are corrected. The lint gate (`npm test`) passes.
 
 ## Table of Contents
@@ -55,7 +55,7 @@ Version 1.7.0 supports chain hardfork 32 and Pixamind's new methods:
   - [Pixamind API](#pixamind-api) — `client.pixamind`
   - [Account By Key API](#account-by-key-api) — `client.keys`
   - [Transaction Status API](#transaction-status-api) — `client.transaction`
-- [NFTs (hardfork 32)](#nfts-hardfork-32) — `client.nft`
+- [NFTs (hardfork 31)](#nfts-hardfork-31) — `client.nft`
   - [Minting](#minting)
   - [Selling and buying a copy](#selling-and-buying-a-copy)
   - [The reserve: every untouched copy at one price](#the-reserve-every-untouched-copy-at-one-price)
@@ -63,7 +63,7 @@ Version 1.7.0 supports chain hardfork 32 and Pixamind's new methods:
   - [Reading NFTs](#reading-nfts)
   - [NFT helpers](#nft-helpers)
   - [The nft operation](#the-nft-operation)
-- [Voting bar (hardfork 32)](#voting-bar-hardfork-32)
+- [Voting bar (hardfork 31)](#voting-bar-hardfork-31)
 - [Promoted posts](#promoted-posts)
 - [Post metadata and history](#post-metadata-and-history)
 - [Pixa names and node names](#pixa-names-and-node-names)
@@ -274,7 +274,7 @@ client.blockchain // Blockchain - Stream blocks and operations
 client.rc         // RCAPI - Resource credits
 client.keys       // AccountByKeyAPI - Find accounts by key
 client.pixamind   // PixamindAPI - Communities, NFT pages, promoted feed, post metadata
-client.nft        // NftAPI - NFTs: chain reads and actions (hardfork 32)
+client.nft        // NftAPI - NFTs: chain reads and actions (hardfork 31)
 client.transaction // TransactionStatusAPI - Check transaction status
 
 // Network configuration (read-only)
@@ -1468,7 +1468,7 @@ See [Promoted posts](#promoted-posts).
 
 #### NFT Actions
 
-`client.broadcast.nft({ account, action }, activeKey)` sends one `nft` operation; `client.nft` builds and checks each action (mint, list, unlist, buy, transfer, burn, the reserve). See [NFTs](#nfts-hardfork-32).
+`client.broadcast.nft({ account, action }, activeKey)` sends one `nft` operation; `client.nft` builds and checks each action (mint, list, unlist, buy, transfer, burn, the reserve). See [NFTs](#nfts-hardfork-31).
 
 ---
 
@@ -1509,7 +1509,7 @@ console.log(`RC: ${rcMana.current_mana} / ${rcMana.max_mana} (${rcMana.percentag
 const vpMana = await client.rc.getVPMana("alice");
 console.log(`VP: ${vpMana.percentage / 100}%`);   // percentage is in basis points
 
-// Downvote mana, and what a vote costs (hardfork 32: 3% of the bar for a 100% vote)
+// Downvote mana, and what a vote costs (hardfork 31: 3% of the bar for a 100% vote)
 const downMana = await client.rc.getDownvoteMana("alice");
 const cost = await client.rc.getVoteCost("alice", 10000);
 ```
@@ -1584,7 +1584,7 @@ Calculates the current voting power mana from a standard account object (as retu
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `account` | [`Account`](#-account-interface) | Account object from `getAccounts()` |
-| `props` | [`DynamicGlobalProperties`](#-dynamicglobalproperties-interface) | Optional. Its `voting_mana_regeneration_seconds` is the refill time (576,000 s from hardfork 32); without it, the 432,000 s of earlier hardforks |
+| `props` | [`DynamicGlobalProperties`](#-dynamicglobalproperties-interface) | Optional. Its `voting_mana_regeneration_seconds` is the refill time (576,000 s from hardfork 31); without it, the 432,000 s of earlier hardforks |
 
 **Returns:** `Manabar`
 
@@ -1595,7 +1595,7 @@ const vp = client.rc.calculateVPMana(account, props);
 console.log(`Voting Power: ${vp.percentage / 100}%`);
 ```
 
-`calculateDownvoteMana(account, props)`, `calculateVoteCost(account, weight, props)`, `getDownvoteMana(username)` and `getVoteCost(username, weight)` are described in [Voting bar](#voting-bar-hardfork-32).
+`calculateDownvoteMana(account, props)`, `calculateVoteCost(account, weight, props)`, `getDownvoteMana(username)` and `getVoteCost(username, weight)` are described in [Voting bar](#voting-bar-hardfork-31).
 
 ---
 
@@ -1864,9 +1864,9 @@ Pass the transaction's `expiration` as a second argument to tell an expired tran
 
 ---
 
-## NFTs (hardfork 32)
+## NFTs (hardfork 31)
 
-From hardfork 32 an author can mint one of their root posts as an NFT, in 1 to 10,000 copies. Each copy has one owner at a time and can be offered at a fixed price, bought, given away or burned. All of this is one operation, `nft` (37), signed with the active key of the account that acts: the author who mints, the owner who offers, withdraws or gives a copy, or the buyer.
+From hardfork 31 an author can mint one of their root posts as an NFT, in 1 to 10,000 copies. Each copy has one owner at a time and can be offered at a fixed price, bought, given away or burned. All of this is one operation, `nft` (37), signed with the active key of the account that acts: the author who mints, the owner who offers, withdraws or gives a copy, or the buyer.
 
 | | |
 |---|---|
@@ -2096,11 +2096,11 @@ const history = await client.database.getAccountHistory("alice", -1, 100, nftOnl
 
 ---
 
-## Voting bar (hardfork 32)
+## Voting bar (hardfork 31)
 
-Hardfork 32 makes each vote weigh more on the voting bar, so that a curator who votes a few times a day with care keeps up with an account voting all the time:
+Hardfork 31 makes each vote weigh more on the voting bar, so that a curator who votes a few times a day with care keeps up with an account voting all the time:
 
-| | Before hardfork 32 | From hardfork 32 |
+| | Before hardfork 31 | From hardfork 31 |
 |---|---|---|
 | A 100% vote costs | 2% of a full bar | 3% of a full bar |
 | The bar refills | 20% a day (5 days from empty) | 15% a day (6 days 16 hours from empty) |
@@ -2187,9 +2187,9 @@ history.versions.forEach((v) => console.log(v.version, v.timestamp, v.changed));
 
 ## Pixa names and node names
 
-dpixa has always used Pixa names for these fields. Nodes before pixacore 1.32.0 read only Hive's names; [pixacore](https://github.com/pixagram-blockchain/pixacore) 1.32.0, the node of hardfork 32, writes Pixa's names and reads both:
+dpixa has always used Pixa names for these fields. Nodes before pixacore 1.31.0 read only Hive's names; [pixacore](https://github.com/pixagram-blockchain/pixacore) 1.31.0, the node of hardfork 31, writes Pixa's names and reads both:
 
-| Operation | dpixa name | Nodes before pixacore 1.32.0 | pixacore 1.32.0 |
+| Operation | dpixa name | Nodes before pixacore 1.31.0 | pixacore 1.31.0 |
 |---|---|---|---|
 | `comment_options` | `percent_pxs` | `percent_hbd` | `percent_pxs`, or `percent_hbd` |
 | `claim_reward_balance` | `reward_pixa`, `reward_pxs` | `reward_hive`, `reward_hbd` | either pair |
@@ -2197,9 +2197,9 @@ dpixa has always used Pixa names for these fields. Nodes before pixacore 1.32.0 
 | `witness_update` (`props`) | `pxs_interest_rate` | `hbd_interest_rate` | either name |
 | `witness_set_properties` (`utils.buildWitnessUpdateOp`) | `pxs_exchange_rate`, `pxs_interest_rate` | `hbd_exchange_rate`, `hbd_interest_rate` | `hbd_exchange_rate`, `hbd_interest_rate`: these keys are signed data and keep their names on every node |
 
-pixacore 1.32.0 also answers with Pixa's names (`pxs_balance`, `reward_pixa_balance`, `total_vesting_fund_pixa`, `percent_pxs`, ...). The account, post and global-properties types of dpixa declare both names where they differ, so the same code reads either node.
+pixacore 1.31.0 also answers with Pixa's names (`pxs_balance`, `reward_pixa_balance`, `total_vesting_fund_pixa`, `percent_pxs`, ...). The account, post and global-properties types of dpixa declare both names where they differ, so the same code reads either node.
 
-A signature covers the binary form of the transaction, which the node rebuilds from the JSON it receives. A field under a name the node does not read is skipped and replaced by its default value, so the transaction the node checks differs from the one that was signed, and is rejected for a missing authority. Up to 1.6.0, a node reading the Hive names rejected any transaction in which such a field held something other than its default, for example `percent_pxs: 0`. `api.pixagram.com` renames these fields before they reach its node, so 1.6.0 worked through it; a node reached directly, such as a witness's own node or a testnet, did not. A pixacore 1.32.0 node reads both names, so no renaming is needed. From 1.7.0:
+A signature covers the binary form of the transaction, which the node rebuilds from the JSON it receives. A field under a name the node does not read is skipped and replaced by its default value, so the transaction the node checks differs from the one that was signed, and is rejected for a missing authority. Up to 1.6.0, a node reading the Hive names rejected any transaction in which such a field held something other than its default, for example `percent_pxs: 0`. `api.pixagram.com` renames these fields before they reach its node, so 1.6.0 worked through it; a node reached directly, such as a witness's own node or a testnet, did not. A pixacore 1.31.0 node reads both names, so no renaming is needed. From 1.7.0:
 
 - Give each field under either name. dpixa signs the same bytes for both.
 - When it signs, `cryptoUtils.signTransaction` writes the value under both names, so the API node reads what was signed whichever names it uses. `client.broadcast.send` does the same for a transaction signed elsewhere. `normalizeTransaction(tx)` and `normalizeOperation(op)` are the functions they use. The digest never changes.
@@ -3065,7 +3065,7 @@ console.log(`Transaction ID: ${result.id}`);
 </details>
 
 <details>
-<summary><strong>📋 NFT Operation (hardfork 32)</strong></summary>
+<summary><strong>📋 NFT Operation (hardfork 31)</strong></summary>
 
 ### `nft`
 ```js
@@ -3309,9 +3309,9 @@ interface DynamicGlobalProperties {
   recent_slots_filled: string;
   participation_count: number;
   last_irreversible_block_num: number;
-  vote_power_reserve_rate: number;            // 5 from hardfork 32 (a full vote: 3% of the bar)
-  voting_mana_regeneration_seconds?: number;  // 576000 from hardfork 32 (15% a day)
-  delegation_return_period?: number;          // 604800 from hardfork 32 (7 days)
+  vote_power_reserve_rate: number;            // 5 from hardfork 31 (a full vote: 3% of the bar)
+  voting_mana_regeneration_seconds?: number;  // 576000 from hardfork 31 (15% a day)
+  delegation_return_period?: number;          // 604800 from hardfork 31 (7 days)
   downvote_pool_percent?: number;
   current_reserve_ratio: number;
 }
@@ -3556,7 +3556,7 @@ interface Discussion extends Comment {
   url: string;
   root_title: string;
   promoted: string | Asset;     // PXS burned to promote the post (Pixamind)
-  nft_minted?: boolean;         // the post is minted as an NFT (Pixamind, hardfork 32)
+  nft_minted?: boolean;         // the post is minted as an NFT (Pixamind, hardfork 31)
   first_reblogged_by?: any;
   first_reblogged_on?: any;
 }
@@ -3937,11 +3937,11 @@ autoVoter(["favorite-author1", "favorite-author2"]);
 ```bash
 npm ci
 npm test              # lint gate (eslint), as CI runs it
-npm run test:unit     # offline suite: crypto, serializers, assets, memos, compat snapshot, NFTs, hardfork 32
+npm run test:unit     # offline suite: crypto, serializers, assets, memos, compat snapshot, NFTs, hardfork 31
 make test             # everything, including the tests that need a live node (TEST_NODE=https://… make test)
 ```
 
-`test/nft.ts` checks the NFT operation against bytes printed by the node itself (a probe built against the node's headers, fc::raw::pack in the legacy pack mode that signatures cover). `test/hf32.ts` checks `client.nft`, the Pixamind additions, the promotion and claim helpers and the voting bar against a mocked node. `test/compat.ts` compares keys, signatures, digests and RPC request bodies with `test/fixtures/compat.json`; `test/compat-cases.js` lists the differences 1.7.0 made to it on purpose.
+`test/nft.ts` checks the NFT operation against bytes printed by the node itself (a probe built against the node's headers, fc::raw::pack in the legacy pack mode that signatures cover). `test/hf31.ts` checks `client.nft`, the Pixamind additions, the promotion and claim helpers and the voting bar against a mocked node. `test/compat.ts` compares keys, signatures, digests and RPC request bodies with `test/fixtures/compat.json`; `test/compat-cases.js` lists the differences 1.7.0 made to it on purpose.
 
 ---
 

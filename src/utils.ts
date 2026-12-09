@@ -372,7 +372,7 @@ export const operationOrders = {
   cancel_transfer_from_savings: 34,
   custom_binary: 35,
   decline_voting_rights: 36,
-  nft: 37, // hardfork 32; the number of reset_account, a placeholder no block ever contained
+  nft: 37, // hardfork 31; the number of reset_account, a placeholder no block ever contained
   set_reset_account: 38,
   claim_reward_balance: 39,
   delegate_vesting_shares: 40,
@@ -433,8 +433,8 @@ export const operationOrders = {
   escrow_rejected: 90,
   proxy_cleared: 91,
   declined_voting_rights: 92,
-  nft_sold: 93, // hardfork 32
-  nft_royalty: 94 // hardfork 32
+  nft_sold: 93, // hardfork 31
+  nft_royalty: 94 // hardfork 31
 }
 
 /**

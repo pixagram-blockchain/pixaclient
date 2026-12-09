@@ -35,7 +35,7 @@ function serialize(serializer: Serializer, data: any) {
 
 /*
  * Bytes printed by a probe compiled against the node's own headers (pixagram 1.31 with the
- * hardfork 32 patch): fc::raw::pack of hive::protocol::operation in the legacy pack mode, which is
+ * hardfork 31 patch): fc::raw::pack of hive::protocol::operation in the legacy pack mode, which is
  * what signatures cover. nft_wire_probe.cpp is in the checks kit next to the patch.
  */
 const NODE = {

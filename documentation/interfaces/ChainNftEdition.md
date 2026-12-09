@@ -6,7 +6,7 @@
 
 # Interface: ChainNftEdition
 
-Defined in: helpers/nft.ts:96
+Defined in: [helpers/nft.ts:96](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L96)
 
 One copy as the chain sees it (`find_nfts`, `list_nft_editions`).
 
@@ -16,7 +16,7 @@ One copy as the chain sees it (`find_nfts`, `list_nft_editions`).
 
 > **acquired**: `string`
 
-Defined in: helpers/nft.ts:108
+Defined in: [helpers/nft.ts:108](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L108)
 
 When the owner got the copy.
 
@@ -26,7 +26,7 @@ When the owner got the copy.
 
 > **author**: `string`
 
-Defined in: helpers/nft.ts:101
+Defined in: [helpers/nft.ts:101](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L101)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: helpers/nft.ts:101
 
 > **burned**: `boolean`
 
-Defined in: helpers/nft.ts:106
+Defined in: [helpers/nft.ts:106](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L106)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: helpers/nft.ts:106
 
 > **edition**: `number`
 
-Defined in: helpers/nft.ts:103
+Defined in: [helpers/nft.ts:103](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L103)
 
 ***
 
@@ -50,7 +50,7 @@ Defined in: helpers/nft.ts:103
 
 > **expiration**: `string`
 
-Defined in: helpers/nft.ts:114
+Defined in: [helpers/nft.ts:114](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L114)
 
 The offer ends at this time; meaningful only when `listed`.
 
@@ -60,7 +60,7 @@ The offer ends at this time; meaningful only when `listed`.
 
 > **listed**: `boolean`
 
-Defined in: helpers/nft.ts:110
+Defined in: [helpers/nft.ts:110](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L110)
 
 True when it can be bought at head block time.
 
@@ -70,7 +70,7 @@ True when it can be bought at head block time.
 
 > **nft**: `number`
 
-Defined in: helpers/nft.ts:100
+Defined in: [helpers/nft.ts:100](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L100)
 
 Id of the NFT object.
 
@@ -80,7 +80,7 @@ Id of the NFT object.
 
 > **nft\_id**: `string`
 
-Defined in: helpers/nft.ts:98
+Defined in: [helpers/nft.ts:98](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L98)
 
 `@author/permlink/N`
 
@@ -90,7 +90,7 @@ Defined in: helpers/nft.ts:98
 
 > **owner**: `string`
 
-Defined in: helpers/nft.ts:105
+Defined in: [helpers/nft.ts:105](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L105)
 
 `null` once the copy is burned.
 
@@ -100,7 +100,7 @@ Defined in: helpers/nft.ts:105
 
 > **permlink**: `string`
 
-Defined in: helpers/nft.ts:102
+Defined in: [helpers/nft.ts:102](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L102)
 
 ***
 
@@ -108,6 +108,6 @@ Defined in: helpers/nft.ts:102
 
 > **price**: [`Asset`](../classes/Asset.md)
 
-Defined in: helpers/nft.ts:112
+Defined in: [helpers/nft.ts:112](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L112)
 
 Asking price; meaningful only when `listed`.

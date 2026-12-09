@@ -33,7 +33,7 @@
   "TransactionStatusAPI",
   "Types",
   "VERSION",
-  "VOTING_MANA_REGENERATION_SECONDS_PRE_HF32",
+  "VOTING_MANA_REGENERATION_SECONDS_PRE_HF31",
   "checkNftMint",
   "cryptoUtils",
   "formatNftId",

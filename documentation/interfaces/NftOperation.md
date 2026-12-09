@@ -8,7 +8,7 @@
 
 Defined in: [chain/operation.ts:1155](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1155)
 
-The operation of native NFTs (hardfork 32). It carries one action; `account` is its actor (the
+The operation of native NFTs (hardfork 31). It carries one action; `account` is its actor (the
 minter, the owner who lists, unlists or gives a copy, or the buyer) and signs with the active key.
 
 An NFT is written `@author/permlink/0` and its copy N `@author/permlink/N`. Prices, royalties and

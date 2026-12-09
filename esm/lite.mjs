@@ -28,7 +28,7 @@ import {
   RCAPI,
   TransactionStatusAPI,
   VERSION,
-  VOTING_MANA_REGENERATION_SECONDS_PRE_HF32,
+  VOTING_MANA_REGENERATION_SECONDS_PRE_HF31,
   checkNftMint,
   formatNftId,
   getVestingSharePrice,
@@ -46,7 +46,7 @@ import {
   toNftAction,
   utf8ByteLength,
   utils_exports
-} from "./chunks/chunk-267YZ5ST.mjs";
+} from "./chunks/chunk-3XSEEFQH.mjs";
 export {
   AccountByKeyAPI,
   Asset,
@@ -75,7 +75,7 @@ export {
   RCAPI,
   TransactionStatusAPI,
   VERSION,
-  VOTING_MANA_REGENERATION_SECONDS_PRE_HF32,
+  VOTING_MANA_REGENERATION_SECONDS_PRE_HF31,
   checkNftMint,
   formatNftId,
   getVestingSharePrice,

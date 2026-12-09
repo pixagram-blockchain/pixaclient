@@ -453,7 +453,7 @@ declare module 'dpixa/src/chain/asset' {
 }
 declare module 'dpixa/src/chain/nft' {
 	/**
-	 * @file Native NFTs of the Pixa chain (hardfork 32): ids, limits and amounts.
+	 * @file Native NFTs of the Pixa chain (hardfork 31): ids, limits and amounts.
 	 * @author Matias Affolter
 	 * @license
 	 * Copyright (c) 2026 Matias Affolter. All Rights Reserved.
@@ -1102,18 +1102,18 @@ declare module 'dpixa/src/chain/misc' {
 	    /**
 	     * Full votes a full voting bar holds, per day of refill: a 100% vote costs
 	     * `86400 / (vote_power_reserve_rate * voting_mana_regeneration_seconds)` of the bar.
-	     * 10 before hardfork 32 (2% per full vote), 5 from it (3%).
+	     * 10 before hardfork 31 (2% per full vote), 5 from it (3%).
 	     */
 	    vote_power_reserve_rate: number;
 	    /**
 	     * Seconds an empty voting bar takes to refill (the downvote bar too). A global property from
-	     * hardfork 32: 576,000 (6 days 16 hours, 15% a day); older nodes leave it out, and the
+	     * hardfork 31: 576,000 (6 days 16 hours, 15% a day); older nodes leave it out, and the
 	     * refill time was then 432,000 (5 days, 20% a day).
 	     */
 	    voting_mana_regeneration_seconds?: number;
 	    /**
 	     * Seconds before vesting shares taken back from a delegation can be delegated again:
-	     * 604,800 (7 days) from hardfork 32, 432,000 (5 days) before.
+	     * 604,800 (7 days) from hardfork 31, 432,000 (5 days) before.
 	     */
 	    delegation_return_period?: number;
 	    /** Size of the downvote bar, in basis points of the voting bar. */
@@ -1128,11 +1128,11 @@ declare module 'dpixa/src/chain/misc' {
 	    hbd_print_rate?: number;
 	    pending_rewarded_vesting_hive?: Asset | string;
 	}
-	/** Refill time of the voting bar before hardfork 32, in seconds (5 days). */
-	export const VOTING_MANA_REGENERATION_SECONDS_PRE_HF32 = 432000;
+	/** Refill time of the voting bar before hardfork 31, in seconds (5 days). */
+	export const VOTING_MANA_REGENERATION_SECONDS_PRE_HF31 = 432000;
 	/**
 	 * Refill time of the voting bar that `props` describes: `voting_mana_regeneration_seconds`, or
-	 * 432,000 (5 days) when the node predates hardfork 32 and leaves it out.
+	 * 432,000 (5 days) when the node predates hardfork 31 and leaves it out.
 	 */
 	export function getVotingManaRegenerationSeconds(props?: Partial<DynamicGlobalProperties>): number;
 	/**
@@ -1586,7 +1586,7 @@ declare module 'dpixa/src/chain/comment' {
 	     */
 	    promoted: Asset | string;
 	    /**
-	     * True when the post is minted as an NFT (hardfork 32); every post Pixamind returns carries it.
+	     * True when the post is minted as an NFT (hardfork 31); every post Pixamind returns carries it.
 	     * A minted post can no longer be edited or deleted. Its NFT: `client.nft.getNft(author, permlink)`
 	     * or `client.pixamind.getNft(author, permlink)`.
 	     */
@@ -2596,7 +2596,7 @@ declare module 'dpixa/src/chain/operation' {
 	    value: NftTransfer;
 	};
 	/**
-	 * The operation of native NFTs (hardfork 32). It carries one action; `account` is its actor (the
+	 * The operation of native NFTs (hardfork 31). It carries one action; `account` is its actor (the
 	 * minter, the owner who lists, unlists or gives a copy, or the buyer) and signs with the active key.
 	 *
 	 * An NFT is written `@author/permlink/0` and its copy N `@author/permlink/N`. Prices, royalties and
@@ -3143,7 +3143,7 @@ declare module 'dpixa/src/helpers/broadcast' {
 	     */
 	    claimRewardBalance(data: ClaimRewardBalanceOperation[1], key: PrivateKey): Promise<TransactionConfirmation>;
 	    /**
-	     * Broadcast an nft_operation (hardfork 32): mint, offer, withdraw an offer, buy or give away a
+	     * Broadcast an nft_operation (hardfork 31): mint, offer, withdraw an offer, buy or give away a
 	     * copy. {@link NftAPI} (`client.nft`) builds each action and checks it first.
 	     * @param data `account` (the actor) and `action`, e.g. `[0, { permlink, editions, royalty, license, fee }]`.
 	     * @param key Private active key of `account`.
@@ -3399,7 +3399,7 @@ declare module 'dpixa/src/helpers/database' {
 }
 declare module 'dpixa/src/helpers/nft' {
 	/**
-	 * @file Native NFTs (hardfork 32): chain queries and the actions of nft_operation.
+	 * @file Native NFTs (hardfork 31): chain queries and the actions of nft_operation.
 	 * @author Matias Affolter
 	 * @license
 	 * Copyright (c) 2026 Matias Affolter. All Rights Reserved.
@@ -4250,7 +4250,7 @@ declare module 'dpixa/src/chain/rc' {
 	    mana: number;
 	    /** That mana as a percentage of a full bar, two decimals: 3 is 3%. */
 	    percentage: number;
-	    /** What a 100% vote costs, as a percentage of a full bar: 3 from hardfork 32, 2 before. */
+	    /** What a 100% vote costs, as a percentage of a full bar: 3 from hardfork 31, 2 before. */
 	    full_vote_percentage: number;
 	}
 
@@ -4304,7 +4304,7 @@ declare module 'dpixa/src/helpers/rc' {
 	     * Calculates the voting mana-data based on an Account - getAccounts()
 	     * @param props The dynamic global properties (`getDynamicGlobalProperties()`), whose
 	     *              `voting_mana_regeneration_seconds` is the refill time of the bar: 576,000 s
-	     *              (15% a day) from hardfork 32. Without them, the 432,000 s (20% a day) of
+	     *              (15% a day) from hardfork 31. Without them, the 432,000 s (20% a day) of
 	     *              earlier hardforks is used.
 	     */
 	    calculateVPMana(account: Account, props?: Partial<DynamicGlobalProperties>): Manabar;
@@ -4316,7 +4316,7 @@ declare module 'dpixa/src/helpers/rc' {
 	    /**
 	     * What a vote of `weight` (-10000 to 10000) costs the voter, exactly as the node computes it
 	     * since hardfork 28: `ceil(floor(effective vests * |weight| * 86400 / 10000) /
-	     * (vote_power_reserve_rate * voting_mana_regeneration_seconds))`. From hardfork 32 a 100% vote
+	     * (vote_power_reserve_rate * voting_mana_regeneration_seconds))`. From hardfork 31 a 100% vote
 	     * costs 3% of a full bar (2% before). A downvote is paid from the downvote bar first.
 	     */
 	    calculateVoteCost(account: Account, weight: number, props: Partial<DynamicGlobalProperties>): VoteCost;
@@ -4497,7 +4497,7 @@ declare module 'dpixa/src/client' {
 	     */
 	    readonly pixamind: PixamindAPI;
 	    /**
-	     * Native NFTs (hardfork 32): chain queries and the actions of nft_operation.
+	     * Native NFTs (hardfork 31): chain queries and the actions of nft_operation.
 	     */
 	    readonly nft: NftAPI;
 	    /**

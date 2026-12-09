@@ -242,7 +242,7 @@ const ChainPropertiesSerializer = ObjectSerializer([
 ])
 
 /*
- * NFTs (hardfork 32). Stricter than the serializers above: a missing or out-of-range number, or a
+ * NFTs (hardfork 31). Stricter than the serializers above: a missing or out-of-range number, or a
  * date that does not parse, throws instead of being written as 0, which would sign something else
  * than what the node reads.
  */
@@ -717,7 +717,7 @@ OperationSerializers.recurrent_transfer = OperationDataSerializer(49, [
   ['extensions', ArraySerializer(VoidSerializer)]
 ])
 
-// Native NFTs, hardfork 32. 37 was the number of reset_account, a placeholder no block ever contained.
+// Native NFTs, hardfork 31. 37 was the number of reset_account, a placeholder no block ever contained.
 OperationSerializers.nft = OperationDataSerializer(37, [
   ['account', RequiredStringSerializer],
   ['action', NftActionSerializer],

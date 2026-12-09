@@ -418,7 +418,7 @@ Private posting or active key.
 
 Defined in: [helpers/broadcast.ts:197](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L197)
 
-Broadcast an nft_operation (hardfork 32): mint, offer, withdraw an offer, buy or give away a
+Broadcast an nft_operation (hardfork 31): mint, offer, withdraw an offer, buy or give away a
 copy. [NftAPI](NftAPI.md) (`client.nft`) builds each action and checks it first.
 
 #### Parameters

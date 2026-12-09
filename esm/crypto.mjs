@@ -7,8 +7,8 @@ import {
   Signature,
   Types,
   cryptoUtils
-} from "./chunks/chunk-BCTE3FZ4.mjs";
-import "./chunks/chunk-267YZ5ST.mjs";
+} from "./chunks/chunk-ZGS5OILL.mjs";
+import "./chunks/chunk-3XSEEFQH.mjs";
 export {
   Memo,
   NETWORK_ID,

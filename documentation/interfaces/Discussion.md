@@ -350,7 +350,7 @@ Defined in: [chain/comment.ts:66](https://github.com/pixagram-blockchain/pixacli
 
 Defined in: [chain/comment.ts:99](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/comment.ts#L99)
 
-True when the post is minted as an NFT (hardfork 32); every post Pixamind returns carries it.
+True when the post is minted as an NFT (hardfork 31); every post Pixamind returns carries it.
 A minted post can no longer be edited or deleted. Its NFT: `client.nft.getNft(author, permlink)`
 or `client.pixamind.getNft(author, permlink)`.
 

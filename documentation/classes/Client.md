@@ -128,7 +128,7 @@ Accounts by key API helper.
 
 Defined in: [client.ts:211](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L211)
 
-Native NFTs (hardfork 32): chain queries and the actions of nft_operation.
+Native NFTs (hardfork 31): chain queries and the actions of nft_operation.
 
 ***
 

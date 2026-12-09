@@ -1,5 +1,5 @@
 /**
- * @file Native NFTs (hardfork 32): chain queries and the actions of nft_operation.
+ * @file Native NFTs (hardfork 31): chain queries and the actions of nft_operation.
  * @author Matias Affolter
  * @license
  * Copyright (c) 2026 Matias Affolter. All Rights Reserved.

@@ -2,11 +2,16 @@
 
 ## 1.7.0 — 2026-11-24
 
-Support for chain hardfork 32 (native NFTs, the new voting bar) and Pixamind's NFT, promotion and
+Support for chain hardfork 31 (native NFTs, the new voting bar) and Pixamind's NFT, promotion and
 post-history methods. Nothing that worked in 1.6.0 needs a change; the few type changes are listed
 under Breaking (types only).
 
-### NFTs (hardfork 32)
+The hardfork is number 31: pixacore carries NFTs, the voting bar and the reward curve in its
+hardfork 31, dated 21 December 2026 at 12:00 UTC, and is version 1.31.0. Drafts of this version
+called it hardfork 32 and pixacore 1.32.0; the constant drafted as
+`VOTING_MANA_REGENERATION_SECONDS_PRE_HF32` is `VOTING_MANA_REGENERATION_SECONDS_PRE_HF31`.
+
+### NFTs (hardfork 31)
 
 - `nft` operation (37), its five actions (`nft_mint`, `nft_list`, `nft_unlist`, `nft_buy`,
   `nft_transfer`) and its serializer, checked byte for byte against bytes printed by the node
@@ -33,14 +38,14 @@ under Breaking (types only).
 - `Discussion.nft_minted`, which every post from Pixamind carries.
 - `client.broadcast.nft(data, key)` for an operation built by hand.
 
-### Voting bar (hardfork 32)
+### Voting bar (hardfork 31)
 
-- `DynamicGlobalProperties` has `voting_mana_regeneration_seconds` (576,000 from hardfork 32),
+- `DynamicGlobalProperties` has `voting_mana_regeneration_seconds` (576,000 from hardfork 31),
   `delegation_return_period` and `downvote_pool_percent`.
 - `client.rc.calculateVPMana(account, props)` refills with the chain's refill time;
   `getVPMana(username)` reads it. Without `props`, the 432,000 s of earlier hardforks is kept.
 - New: `calculateDownvoteMana`, `getDownvoteMana`, `calculateVoteCost` and `getVoteCost` (the
-  node's exact formula; a 100% vote costs 3% of the bar from hardfork 32, 2% before),
+  node's exact formula; a 100% vote costs 3% of the bar from hardfork 31, 2% before),
   `getVotingManaRegenerationSeconds`.
 
 ### Promotion, post metadata and history
@@ -89,7 +94,7 @@ under Breaking (types only).
 
 - dpixa's repository is now [pixagram-blockchain/pixaclient](https://github.com/pixagram-blockchain/pixaclient),
   with the history of `pixagram-blockchain/dpixa`. The npm package keeps its name, `@pixagram/dpixa`.
-- pixacore 1.32.0, the node of hardfork 32 ([pixagram-blockchain/pixacore](https://github.com/pixagram-blockchain/pixacore)),
+- pixacore 1.31.0, the node of hardfork 31 ([pixagram-blockchain/pixacore](https://github.com/pixagram-blockchain/pixacore)),
   writes Pixa's names in its JSON (`percent_pxs`, `pxs_balance`, `reward_pixa`, ...) and still reads
   Hive's. dpixa signs the same bytes for either and writes both names, so it works with that node
   and with earlier ones. The witness properties `hbd_exchange_rate` and `hbd_interest_rate` keep

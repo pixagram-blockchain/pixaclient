@@ -6,7 +6,7 @@
 
 # Class: NftAPI
 
-Defined in: helpers/nft.ts:144
+Defined in: [helpers/nft.ts:144](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L144)
 
 Native NFTs, read from the chain (`database_api`) and acted on with `nft_operation`.
 
@@ -21,7 +21,7 @@ at head block, which is what a purchase is checked against.
 
 > **new NftAPI**(`client`): `NftAPI`
 
-Defined in: helpers/nft.ts:145
+Defined in: [helpers/nft.ts:145](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L145)
 
 #### Parameters
 
@@ -39,7 +39,7 @@ Defined in: helpers/nft.ts:145
 
 > `readonly` **client**: [`Client`](Client.md)
 
-Defined in: helpers/nft.ts:145
+Defined in: [helpers/nft.ts:145](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L145)
 
 ## Methods
 
@@ -47,7 +47,7 @@ Defined in: helpers/nft.ts:145
 
 > **areMinted**(`posts`): `Promise`\<`boolean`[]\>
 
-Defined in: helpers/nft.ts:198
+Defined in: [helpers/nft.ts:198](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L198)
 
 Whether each post is minted, in the order given (100 posts per request).
 
@@ -67,7 +67,7 @@ Whether each post is minted, in the order given (100 posts per request).
 
 > **askingPrice**(`author`, `permlink`, `edition`): `Promise`\<[`Asset`](Asset.md)\>
 
-Defined in: helpers/nft.ts:380
+Defined in: [helpers/nft.ts:380](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L380)
 
 The price a copy (or the reserve, edition 0) can be bought at now; throws when it is not for sale.
 
@@ -95,7 +95,7 @@ The price a copy (or the reserve, edition 0) can be bought at now; throws when i
 
 > **burn**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:344
+Defined in: [helpers/nft.ts:344](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L344)
 
 Burn a copy: give it to `null`, for good. It keeps its number and still counts among the copies.
 
@@ -119,7 +119,7 @@ Burn a copy: give it to `null`, for good. It keeps its number and still counts a
 
 > **buy**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:325
+Defined in: [helpers/nft.ts:325](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L325)
 
 Buy a copy (or, with edition 0, the next copy of the reserve). The price has to equal the
 asking price; left out, it is read from the chain first, and the purchase fails if the offer
@@ -145,7 +145,7 @@ changes before the transaction is included.
 
 > **buyFromReserve**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:372
+Defined in: [helpers/nft.ts:372](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L372)
 
 Buy the next copy of an author's reserve; `price` left out is read from the chain.
 
@@ -183,7 +183,7 @@ Buy the next copy of an author's reserve; `price` left out is read from the chai
 
 > **call**(`method`, `params?`): `Promise`\<`any`\>
 
-Defined in: helpers/nft.ts:148
+Defined in: [helpers/nft.ts:148](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L148)
 
 Convenience for calling `database_api`.
 
@@ -207,7 +207,7 @@ Convenience for calling `database_api`.
 
 > **find**(`ids`): `Promise`\<\{ `editions`: [`ChainNftEdition`](../interfaces/ChainNftEdition.md)[]; `nfts`: [`ChainNft`](../interfaces/ChainNft.md)[]; \}\>
 
-Defined in: helpers/nft.ts:173
+Defined in: [helpers/nft.ts:173](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L173)
 
 Up to 100 NFTs or copies by id: `@author/permlink/0` for an NFT (with its reserve),
 `@author/permlink/N` for the NFT with its copy N. Ids that name nothing are left out, so the
@@ -230,7 +230,7 @@ first asked; a copy that was never offered nor moved is answered as its creator'
 
 > **getEdition**(`id`): `Promise`\<[`ChainNftEdition`](../interfaces/ChainNftEdition.md) \| `undefined`\>
 
-Defined in: helpers/nft.ts:188
+Defined in: [helpers/nft.ts:188](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L188)
 
 One copy (`@author/permlink/N`, N >= 1), or undefined when there is no such copy.
 
@@ -250,7 +250,7 @@ One copy (`@author/permlink/N`, N >= 1), or undefined when there is no such copy
 
 > **getNft**(`author`, `permlink`): `Promise`\<[`ChainNft`](../interfaces/ChainNft.md) \| `undefined`\>
 
-Defined in: helpers/nft.ts:182
+Defined in: [helpers/nft.ts:182](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L182)
 
 The NFT of a post, or undefined when the post is not minted.
 
@@ -274,7 +274,7 @@ The NFT of a post, or undefined when the post is not minted.
 
 > **getParams**(): `Promise`\<[`NftParams`](../interfaces/NftParams.md)\>
 
-Defined in: helpers/nft.ts:155
+Defined in: [helpers/nft.ts:155](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L155)
 
 The limits and mint fee nft_operation is checked against at head block.
 
@@ -288,7 +288,7 @@ The limits and mint fee nft_operation is checked against at head block.
 
 > **list**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:299
+Defined in: [helpers/nft.ts:299](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L299)
 
 Offer a copy at a fixed price in PXS, or change its offer. The copy stays with its owner until
 someone buys it. `expiration` left out: the offer never expires; otherwise at most
@@ -314,7 +314,7 @@ someone buys it. `expiration` left out: the offer never expires; otherwise at mo
 
 > **listByCreator**(`creator`, `options?`): `Promise`\<[`ChainNft`](../interfaces/ChainNft.md)[]\>
 
-Defined in: helpers/nft.ts:216
+Defined in: [helpers/nft.ts:216](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L216)
 
 NFTs a creator minted, in permlink order.
 
@@ -347,7 +347,7 @@ NFTs a creator minted, in permlink order.
 
 > **listByOwner**(`owner`, `options?`): `Promise`\<[`ChainNftEdition`](../interfaces/ChainNftEdition.md)[]\>
 
-Defined in: helpers/nft.ts:252
+Defined in: [helpers/nft.ts:252](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L252)
 
 Copies an account owns that were offered or moved at least once. A creator's reserve is not
 listed: it is `reserve` on each NFT ([listByCreator](#listbycreator)); Pixamind's
@@ -382,7 +382,7 @@ listed: it is `reserve` on each NFT ([listByCreator](#listbycreator)); Pixamind'
 
 > **listEditions**(`nft`, `options?`): `Promise`\<[`ChainNftEdition`](../interfaces/ChainNftEdition.md)[]\>
 
-Defined in: helpers/nft.ts:235
+Defined in: [helpers/nft.ts:235](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L235)
 
 The copies of one NFT in number order, each copy once whether or not it ever moved.
 
@@ -416,7 +416,7 @@ The NFT, `@author/permlink/0` (or any copy id).
 
 > **mint**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:277
+Defined in: [helpers/nft.ts:277](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L277)
 
 Mint a root post of `account` in 1 to 10,000 copies. `fee` defaults to the copies times the
 fee per copy in force (1.000 PXS); it is burned. Royalty and license can never change, and the
@@ -443,7 +443,7 @@ a problem.
 
 > **offerReserve**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:356
+Defined in: [helpers/nft.ts:356](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L356)
 
 Offer the reserve: every copy that never left the author and has no offer of its own, at one
 price, in one action. Each buyer gets the lowest-numbered copy still in the reserve and the
@@ -483,7 +483,7 @@ author receives the whole price. The offer ends by itself when the reserve runs 
 
 > **transfer**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:335
+Defined in: [helpers/nft.ts:335](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L335)
 
 Give a copy to another account: no payment, so no royalty. Ends any offer of the copy.
 
@@ -507,7 +507,7 @@ Give a copy to another account: no payment, so no royalty. Ends any offer of the
 
 > **unlist**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:312
+Defined in: [helpers/nft.ts:312](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L312)
 
 Withdraw the offer of a copy. A copy that never left its author goes back to the reserve.
 
@@ -531,7 +531,7 @@ Withdraw the offer of a copy. A copy that never left its author goes back to the
 
 > **withdrawReserve**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: helpers/nft.ts:364
+Defined in: [helpers/nft.ts:364](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/nft.ts#L364)
 
 Withdraw the reserve offer.
 

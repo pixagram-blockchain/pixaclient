@@ -237,18 +237,18 @@ export interface DynamicGlobalProperties {
     /**
      * Full votes a full voting bar holds, per day of refill: a 100% vote costs
      * `86400 / (vote_power_reserve_rate * voting_mana_regeneration_seconds)` of the bar.
-     * 10 before hardfork 32 (2% per full vote), 5 from it (3%).
+     * 10 before hardfork 31 (2% per full vote), 5 from it (3%).
      */
     vote_power_reserve_rate: number
     /**
      * Seconds an empty voting bar takes to refill (the downvote bar too). A global property from
-     * hardfork 32: 576,000 (6 days 16 hours, 15% a day); older nodes leave it out, and the
+     * hardfork 31: 576,000 (6 days 16 hours, 15% a day); older nodes leave it out, and the
      * refill time was then 432,000 (5 days, 20% a day).
      */
     voting_mana_regeneration_seconds?: number
     /**
      * Seconds before vesting shares taken back from a delegation can be delegated again:
-     * 604,800 (7 days) from hardfork 32, 432,000 (5 days) before.
+     * 604,800 (7 days) from hardfork 31, 432,000 (5 days) before.
      */
     delegation_return_period?: number
     /** Size of the downvote bar, in basis points of the voting bar. */
@@ -264,16 +264,16 @@ export interface DynamicGlobalProperties {
     pending_rewarded_vesting_hive?: Asset | string
 }
 
-/** Refill time of the voting bar before hardfork 32, in seconds (5 days). */
-export const VOTING_MANA_REGENERATION_SECONDS_PRE_HF32 = 432000
+/** Refill time of the voting bar before hardfork 31, in seconds (5 days). */
+export const VOTING_MANA_REGENERATION_SECONDS_PRE_HF31 = 432000
 
 /**
  * Refill time of the voting bar that `props` describes: `voting_mana_regeneration_seconds`, or
- * 432,000 (5 days) when the node predates hardfork 32 and leaves it out.
+ * 432,000 (5 days) when the node predates hardfork 31 and leaves it out.
  */
 export function getVotingManaRegenerationSeconds(props?: Partial<DynamicGlobalProperties>): number {
     const seconds = props ? Number(props.voting_mana_regeneration_seconds) : NaN
-    return Number.isFinite(seconds) && seconds > 0 ? seconds : VOTING_MANA_REGENERATION_SECONDS_PRE_HF32
+    return Number.isFinite(seconds) && seconds > 0 ? seconds : VOTING_MANA_REGENERATION_SECONDS_PRE_HF31
 }
 
 /**

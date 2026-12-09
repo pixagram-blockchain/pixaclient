@@ -189,7 +189,7 @@ export class BroadcastAPI {
   }
 
   /**
-   * Broadcast an nft_operation (hardfork 32): mint, offer, withdraw an offer, buy or give away a
+   * Broadcast an nft_operation (hardfork 31): mint, offer, withdraw an offer, buy or give away a
    * copy. {@link NftAPI} (`client.nft`) builds each action and checks it first.
    * @param data `account` (the actor) and `action`, e.g. `[0, { permlink, editions, royalty, license, fee }]`.
    * @param key Private active key of `account`.

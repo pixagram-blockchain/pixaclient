@@ -1,5 +1,5 @@
 /**
- * @file Native NFTs of the Pixa chain (hardfork 32): ids, limits and amounts.
+ * @file Native NFTs of the Pixa chain (hardfork 31): ids, limits and amounts.
  * @author Matias Affolter
  * @license
  * Copyright (c) 2026 Matias Affolter. All Rights Reserved.
