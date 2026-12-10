@@ -92,7 +92,7 @@ export interface Discussion extends Comment {
      */
     promoted: Asset | string
     /**
-     * True when the post is minted as an NFT (hardfork 32); every post Pixamind returns carries it.
+     * True when the post is minted as an NFT (hardfork 31); every post Pixamind returns carries it.
      * A minted post can no longer be edited or deleted. Its NFT: `client.nft.getNft(author, permlink)`
      * or `client.pixamind.getNft(author, permlink)`.
      */

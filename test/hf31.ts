@@ -13,7 +13,7 @@ import {
 } from '../src'
 
 /*
- * Hardfork 32 support without a node: global fetch is replaced by a handler that records each
+ * Hardfork 31 support without a node: global fetch is replaced by a handler that records each
  * JSON-RPC request and answers from a table, so the tests check what dpixa sends and how it reads
  * the answers. Answers follow the node's database_api and Pixamind's formats.
  */
@@ -35,19 +35,19 @@ const pxs = (milli: number) => ({ amount: String(milli), precision: 3, nai: '@@0
 const CHAIN_NFT = {
     id: 3, nft_id: '@carol/drop/0', author: 'carol', permlink: 'drop', mint_time: '2027-01-10T11:00:00',
     editions: 5, royalty: 1000, license_size: 1, license_sha256: 'ab'.repeat(32),
-    reserve: 2, reserve_next: 4, reserve_listed: true, reserve_price: pxs(5000), reserve_expiration: '2106-02-07T06:28:15'
+    reserve: 2, reserve_next: 4, reserve_listed: true, reserve_price: pxs(5000), reserve_expiration: '1969-12-31T23:59:59' // never, as the node writes it
 }
 
 const CHAIN_COPY = {
     nft_id: '@carol/drop/1', nft: 3, author: 'carol', permlink: 'drop', edition: 1, owner: 'bob', burned: false,
-    acquired: '2027-01-10T11:30:00', listed: true, price: pxs(7500), expiration: '2106-02-07T06:28:15'
+    acquired: '2027-01-10T11:30:00', listed: true, price: pxs(7500), expiration: '1969-12-31T23:59:59'
 }
 
 const sent = () => requests.filter((r) => r.method === 'condenser_api.broadcast_transaction').map((r) => r.params[0])
 
-describe('hardfork 32 support', function() {
+describe('hardfork 31 support', function() {
     const client = new Client('https://node.example')
-    const key = PrivateKey.fromSeed('hf32-test')
+    const key = PrivateKey.fromSeed('hf31-test')
 
     before(function() {
         (globalThis as any).fetch = async (_url: string, init: any) => {
@@ -100,6 +100,10 @@ describe('hardfork 32 support', function() {
             const { nfts, editions } = await client.nft.find(['@carol/drop/0', '@carol/drop/1'])
             assert.equal(nfts[0].reserve_price.toString(), '5.000 PXS')
             assert.equal(editions[0].price.toString(), '7.500 PXS')
+            // the node writes an offer without an end 1969-12-31T23:59:59; it is read as the time it stands for
+            assert.equal(nfts[0].reserve_expiration, '2106-02-07T06:28:15')
+            assert.equal(editions[0].expiration, '2106-02-07T06:28:15')
+            assert.ok(Date.parse(editions[0].expiration + 'Z') > Date.parse(DGP.time + 'Z'))
             assert.deepEqual(requests[0], { method: 'database_api.find_nfts', params: { nfts: ['@carol/drop/0', '@carol/drop/1'] } })
             assert.equal((await client.nft.getNft('carol', 'drop'))!.reserve_next, 4)
             assert.equal(await client.nft.getNft('carol', 'other'), undefined)
@@ -298,43 +302,43 @@ describe('hardfork 32 support', function() {
             voting_manabar: { current_mana: '0', last_update_time: 0 },
             downvote_manabar: { current_mana: '0', last_update_time: 0 }
         } as any as Account
-        const hf32 = { vote_power_reserve_rate: 5, voting_mana_regeneration_seconds: 576000, downvote_pool_percent: 2500 }
+        const hf31 = { vote_power_reserve_rate: 5, voting_mana_regeneration_seconds: 576000, downvote_pool_percent: 2500 }
         const before32 = { vote_power_reserve_rate: 10 }
 
-        it('a full vote costs 3% of the bar from hardfork 32, 2% before', function() {
-            const now = client.rc.calculateVoteCost(account, 10000, hf32)
+        it('a full vote costs 3% of the bar from hardfork 31, 2% before', function() {
+            const now = client.rc.calculateVoteCost(account, 10000, hf31)
             assert.equal(now.full_vote_percentage, 3)
             assert.equal(now.percentage, 3)
             // ceil(floor(950000000000 * 10000 * 86400 / 10000) / (5 * 576000))
             assert.equal(now.mana, 28500000000)
             assert.equal(client.rc.calculateVoteCost(account, 10000, before32).full_vote_percentage, 2)
-            assert.equal(client.rc.calculateVoteCost(account, -5000, hf32).percentage, 1.5)
-            assert.equal(client.rc.calculateVoteCost(account, 1, hf32).mana, 2850000)
-            assert.throws(() => client.rc.calculateVoteCost(account, 10001, hf32), /from -10000 to 10000/)
+            assert.equal(client.rc.calculateVoteCost(account, -5000, hf31).percentage, 1.5)
+            assert.equal(client.rc.calculateVoteCost(account, 1, hf31).mana, 2850000)
+            assert.throws(() => client.rc.calculateVoteCost(account, 10001, hf31), /from -10000 to 10000/)
             assert.throws(() => client.rc.calculateVoteCost(account, 100, {}), /vote_power_reserve_rate/)
         })
 
         it('a weekly power-down is left out of the stake, as the node does', function() {
             const poweringDown = { ...account, vesting_withdraw_rate: '76923.076923 VESTS', to_withdraw: '1000000000000', withdrawn: '0' } as any
-            const cost = client.rc.calculateVoteCost(poweringDown, 10000, hf32)
+            const cost = client.rc.calculateVoteCost(poweringDown, 10000, hf31)
             // (950000 - 76923.076923) VESTS * 3%, rounded up to the next millionth
             assert.equal(cost.mana, Math.ceil(873076923077 * 86400 / (5 * 576000)))
         })
 
         it('the bar refills in voting_mana_regeneration_seconds', function() {
             const half = { ...account, voting_manabar: { current_mana: '0', last_update_time: Date.now() / 1000 - 288000 } } as any
-            const now = client.rc.calculateVPMana(half, hf32)
+            const now = client.rc.calculateVPMana(half, hf31)
             assert.ok(Math.abs(now.percentage - 5000) <= 1, `${now.percentage}`)
             const old = client.rc.calculateVPMana(half)
             assert.ok(Math.abs(old.percentage - 6667) <= 1, `${old.percentage}`)
-            const down = client.rc.calculateDownvoteMana(half, hf32)
+            const down = client.rc.calculateDownvoteMana(half, hf31)
             assert.equal(down.max_mana, 950000 * 1e6 * 0.25)
-            assert.equal(client.rc.calculateDownvoteMana(half, { ...hf32, downvote_pool_percent: 0 }).max_mana, 0)
+            assert.equal(client.rc.calculateDownvoteMana(half, { ...hf31, downvote_pool_percent: 0 }).max_mana, 0)
         })
 
         it('getVPMana and getVoteCost read the refill time from the chain', async function() {
             answers['condenser_api.get_accounts'] = () => [account]
-            answers['condenser_api.get_dynamic_global_properties'] = () => ({ ...DGP, ...hf32 })
+            answers['condenser_api.get_dynamic_global_properties'] = () => ({ ...DGP, ...hf31 })
             assert.equal((await client.rc.getVoteCost('alice', 10000)).full_vote_percentage, 3)
             assert.equal((await client.rc.getVPMana('alice')).max_mana, 950000 * 1e6)
             answers['condenser_api.get_accounts'] = () => []

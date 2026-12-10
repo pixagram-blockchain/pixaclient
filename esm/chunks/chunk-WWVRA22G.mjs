@@ -436,7 +436,7 @@ var operationOrders = {
   custom_binary: 35,
   decline_voting_rights: 36,
   nft: 37,
-  // hardfork 32; the number of reset_account, a placeholder no block ever contained
+  // hardfork 31; the number of reset_account, a placeholder no block ever contained
   set_reset_account: 38,
   claim_reward_balance: 39,
   delegate_vesting_shares: 40,
@@ -502,9 +502,9 @@ var operationOrders = {
   proxy_cleared: 91,
   declined_voting_rights: 92,
   nft_sold: 93,
-  // hardfork 32
+  // hardfork 31
   nft_royalty: 94
-  // hardfork 32
+  // hardfork 31
 };
 function makeBitMaskFilter(allowedOperations) {
   return allowedOperations.reduce(redFunction, [0n, 0n]).map((value) => value !== 0n ? value.toString() : null);
@@ -930,6 +930,14 @@ var NFT_MAX_LICENSE_BYTES = 72 * 1024;
 var NFT_MINT_FEE_PER_EDITION = "1.000 PXS";
 var NFT_RESERVE = 0;
 var NFT_NEVER_EXPIRES = "2106-02-07T06:28:15";
+var NFT_NEVER_EXPIRES_AS_WRITTEN = "1969-12-31T23:59:59";
+var nftTime = (time) => {
+  const written = typeof time === "string" ? Date.parse(time.endsWith("Z") ? time : time + "Z") : NaN;
+  if (!Number.isFinite(written) || written >= 0 || written < -2147483648 * 1e3) {
+    return time;
+  }
+  return new Date(written + 4294967296 * 1e3).toISOString().slice(0, 19);
+};
 var NFT_LATEST_EXPIRATION = "2038-01-19T03:14:07";
 var NFT_BURN_ACCOUNT = "null";
 var NFT_FIND_LIMIT = 100;
@@ -1138,7 +1146,7 @@ var normalizeNft = (data) => {
     action.extensions = [];
   }
   if (tag === 1 && action.expiration !== void 0) {
-    const time = typeof action.expiration === "string" ? seconds(action.expiration) : NaN;
+    const time = typeof action.expiration === "string" ? seconds(nftTime(action.expiration)) : NaN;
     if (time === seconds(NFT_NEVER_EXPIRES)) {
       delete action.expiration;
     } else if (time > seconds(NFT_LATEST_EXPIRATION)) {
@@ -1505,7 +1513,7 @@ var BroadcastAPI = class {
     return this.sendOperations([op], key);
   }
   /**
-   * Broadcast an nft_operation (hardfork 32): mint, offer, withdraw an offer, buy or give away a
+   * Broadcast an nft_operation (hardfork 31): mint, offer, withdraw an offer, buy or give away a
    * copy. {@link NftAPI} (`client.nft`) builds each action and checks it first.
    * @param data `account` (the actor) and `action`, e.g. `[0, { permlink, editions, royalty, license, fee }]`.
    * @param key Private active key of `account`.
@@ -1886,10 +1894,10 @@ var HexBuffer = class _HexBuffer {
     return this.toString();
   }
 };
-var VOTING_MANA_REGENERATION_SECONDS_PRE_HF32 = 432e3;
+var VOTING_MANA_REGENERATION_SECONDS_PRE_HF31 = 432e3;
 function getVotingManaRegenerationSeconds(props) {
   const seconds2 = props ? Number(props.voting_mana_regeneration_seconds) : NaN;
-  return Number.isFinite(seconds2) && seconds2 > 0 ? seconds2 : VOTING_MANA_REGENERATION_SECONDS_PRE_HF32;
+  return Number.isFinite(seconds2) && seconds2 > 0 ? seconds2 : VOTING_MANA_REGENERATION_SECONDS_PRE_HF31;
 }
 function getVestingSharePrice(props) {
   const fund = props.total_vesting_fund_pixa !== void 0 ? props.total_vesting_fund_pixa : props.total_vesting_fund_hive;
@@ -2003,7 +2011,7 @@ var RCAPI = class {
    * Calculates the voting mana-data based on an Account - getAccounts()
    * @param props The dynamic global properties (`getDynamicGlobalProperties()`), whose
    *              `voting_mana_regeneration_seconds` is the refill time of the bar: 576,000 s
-   *              (15% a day) from hardfork 32. Without them, the 432,000 s (20% a day) of
+   *              (15% a day) from hardfork 31. Without them, the 432,000 s (20% a day) of
    *              earlier hardforks is used.
    */
   calculateVPMana(account, props) {
@@ -2025,7 +2033,7 @@ var RCAPI = class {
   /**
    * What a vote of `weight` (-10000 to 10000) costs the voter, exactly as the node computes it
    * since hardfork 28: `ceil(floor(effective vests * |weight| * 86400 / 10000) /
-   * (vote_power_reserve_rate * voting_mana_regeneration_seconds))`. From hardfork 32 a 100% vote
+   * (vote_power_reserve_rate * voting_mana_regeneration_seconds))`. From hardfork 31 a 100% vote
    * costs 3% of a full bar (2% before). A downvote is paid from the downvote bar first.
    */
   calculateVoteCost(account, weight, props) {
@@ -2096,8 +2104,16 @@ var AccountByKeyAPI = class {
 
 // src/helpers/nft.ts
 var toAsset = (value) => Asset.from(value);
-var toNft = (raw) => ({ ...raw, reserve_price: toAsset(raw.reserve_price) });
-var toEdition = (raw) => ({ ...raw, price: toAsset(raw.price) });
+var toNft = (raw) => ({
+  ...raw,
+  reserve_price: toAsset(raw.reserve_price),
+  reserve_expiration: nftTime(raw.reserve_expiration)
+});
+var toEdition = (raw) => ({
+  ...raw,
+  price: toAsset(raw.price),
+  expiration: nftTime(raw.expiration)
+});
 var resolve = (ref) => {
   if ("nft" in ref) {
     return parseNftId(ref.nft);
@@ -2737,6 +2753,8 @@ export {
   NFT_MINT_FEE_PER_EDITION,
   NFT_RESERVE,
   NFT_NEVER_EXPIRES,
+  NFT_NEVER_EXPIRES_AS_WRITTEN,
+  nftTime,
   NFT_LATEST_EXPIRATION,
   NFT_BURN_ACCOUNT,
   NFT_FIND_LIMIT,
@@ -2756,7 +2774,7 @@ export {
   BroadcastAPI,
   DatabaseAPI,
   HexBuffer,
-  VOTING_MANA_REGENERATION_SECONDS_PRE_HF32,
+  VOTING_MANA_REGENERATION_SECONDS_PRE_HF31,
   getVotingManaRegenerationSeconds,
   getVestingSharePrice,
   getVests,
@@ -2771,4 +2789,4 @@ export {
   DEFAULT_ADDRESS_PREFIX,
   Client
 };
-//# sourceMappingURL=chunk-267YZ5ST.mjs.map
+//# sourceMappingURL=chunk-WWVRA22G.mjs.map

@@ -8,7 +8,7 @@
 
 > **utf8ByteLength**(`text`): `number`
 
-Defined in: chain/nft.ts:148
+Defined in: [chain/nft.ts:169](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L169)
 
 Number of bytes of `text` in UTF-8, the unit of the license limit.
 

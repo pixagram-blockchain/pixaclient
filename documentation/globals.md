@@ -184,10 +184,11 @@
 - [NFT\_MAX\_ROYALTY](variables/NFT_MAX_ROYALTY.md)
 - [NFT\_MINT\_FEE\_PER\_EDITION](variables/NFT_MINT_FEE_PER_EDITION.md)
 - [NFT\_NEVER\_EXPIRES](variables/NFT_NEVER_EXPIRES.md)
+- [NFT\_NEVER\_EXPIRES\_AS\_WRITTEN](variables/NFT_NEVER_EXPIRES_AS_WRITTEN.md)
 - [NFT\_RESERVE](variables/NFT_RESERVE.md)
 - [Types](variables/Types.md)
 - [VERSION](variables/VERSION.md)
-- [VOTING\_MANA\_REGENERATION\_SECONDS\_PRE\_HF32](variables/VOTING_MANA_REGENERATION_SECONDS_PRE_HF32.md)
+- [VOTING\_MANA\_REGENERATION\_SECONDS\_PRE\_HF31](variables/VOTING_MANA_REGENERATION_SECONDS_PRE_HF31.md)
 
 ## Functions
 
@@ -201,6 +202,7 @@
 - [nftMintFee](functions/nftMintFee.md)
 - [nftRoyalty](functions/nftRoyalty.md)
 - [nftSaleSplit](functions/nftSaleSplit.md)
+- [nftTime](functions/nftTime.md)
 - [normalizeOperation](functions/normalizeOperation.md)
 - [normalizeTransaction](functions/normalizeTransaction.md)
 - [parseNftId](functions/parseNftId.md)

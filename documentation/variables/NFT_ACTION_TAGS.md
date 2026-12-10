@@ -8,7 +8,7 @@
 
 > `const` **NFT\_ACTION\_TAGS**: `object`
 
-Defined in: chain/nft.ts:82
+Defined in: [chain/nft.ts:103](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L103)
 
 Binary tag of each nft_operation action, its position in the node's `nft_action` variant.
 

@@ -18,7 +18,7 @@ What a vote costs (`RCAPI.calculateVoteCost`).
 
 Defined in: [chain/rc.ts:65](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/rc.ts#L65)
 
-What a 100% vote costs, as a percentage of a full bar: 3 from hardfork 32, 2 before.
+What a 100% vote costs, as a percentage of a full bar: 3 from hardfork 31, 2 before.
 
 ***
 

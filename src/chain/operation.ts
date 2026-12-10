@@ -84,7 +84,7 @@ export type OperationName =  // <id>
   | 'cancel_transfer_from_savings' // 34
   | 'custom_binary' // 35
   | 'decline_voting_rights' // 36
-  | 'nft' // 37 (hardfork 32; the number of reset_account, a placeholder no block ever contained)
+  | 'nft' // 37 (hardfork 31; the number of reset_account, a placeholder no block ever contained)
   | 'set_reset_account' // 38
   | 'claim_reward_balance' // 39
   | 'delegate_vesting_shares' // 40
@@ -150,8 +150,8 @@ export type VirtualOperationName =  // <id>
   | 'escrow_rejected' // last_regular + 41
   | 'proxy_cleared' // last_regular + 42
   | 'declined_voting_rights' // last_regular + 43
-  | 'nft_sold' // last_regular + 44 (93, hardfork 32)
-  | 'nft_royalty' // last_regular + 45 (94, hardfork 32)
+  | 'nft_sold' // last_regular + 44 (93, hardfork 31)
+  | 'nft_royalty' // last_regular + 45 (94, hardfork 31)
 
 /**
  * Generic operation.
@@ -1145,7 +1145,7 @@ export type NftActionInput =
   | { type: 'nft_transfer', value: NftTransfer }
 
 /**
- * The operation of native NFTs (hardfork 32). It carries one action; `account` is its actor (the
+ * The operation of native NFTs (hardfork 31). It carries one action; `account` is its actor (the
  * minter, the owner who lists, unlists or gives a copy, or the buyer) and signs with the active key.
  *
  * An NFT is written `@author/permlink/0` and its copy N `@author/permlink/N`. Prices, royalties and

@@ -15,11 +15,12 @@ import {
   decodeBytes,
   encodeString,
   nftActionName,
+  nftTime,
   normalizeTransaction,
   registerCrypto,
   toNftAction,
   utf8ToBytes
-} from "./chunk-267YZ5ST.mjs";
+} from "./chunk-WWVRA22G.mjs";
 
 // src/crypto.ts
 import { hmac } from "@noble/hashes/hmac.js";
@@ -689,7 +690,8 @@ var RequiredStringSerializer = (buffer, data) => {
   buffer.writeVString(data);
 };
 var RequiredDateSerializer = (buffer, data) => {
-  const time = typeof data === "string" ? new Date(data.endsWith("Z") ? data : data + "Z").getTime() : NaN;
+  const real = typeof data === "string" ? nftTime(data) : data;
+  const time = typeof real === "string" ? new Date(real.endsWith("Z") ? real : real + "Z").getTime() : NaN;
   if (!Number.isFinite(time) || time < 0 || time / 1e3 > 4294967295) {
     throw new Error(`Expected a time such as 2027-01-31T00:00:00, got ${JSON.stringify(data)}`);
   }
@@ -1784,4 +1786,4 @@ export {
   cryptoUtils,
   Memo
 };
-//# sourceMappingURL=chunk-BCTE3FZ4.mjs.map
+//# sourceMappingURL=chunk-ZUTXHZSX.mjs.map

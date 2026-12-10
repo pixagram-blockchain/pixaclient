@@ -206,7 +206,7 @@ export class Client {
     public readonly pixamind: PixamindAPI
 
     /**
-     * Native NFTs (hardfork 32): chain queries and the actions of nft_operation.
+     * Native NFTs (hardfork 31): chain queries and the actions of nft_operation.
      */
     public readonly nft: NftAPI
 

@@ -6,7 +6,7 @@
 
 # Interface: NftActionPayloads
 
-Defined in: chain/nft.ts:299
+Defined in: [chain/nft.ts:320](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L320)
 
 Payload types by action, for helpers that build actions.
 
@@ -16,7 +16,7 @@ Payload types by action, for helpers that build actions.
 
 > **nft\_buy**: [`NftBuy`](NftBuy.md)
 
-Defined in: chain/nft.ts:303
+Defined in: [chain/nft.ts:324](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L324)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: chain/nft.ts:303
 
 > **nft\_list**: [`NftList`](NftList.md)
 
-Defined in: chain/nft.ts:301
+Defined in: [chain/nft.ts:322](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L322)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: chain/nft.ts:301
 
 > **nft\_mint**: [`NftMint`](NftMint.md)
 
-Defined in: chain/nft.ts:300
+Defined in: [chain/nft.ts:321](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L321)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: chain/nft.ts:300
 
 > **nft\_transfer**: [`NftTransfer`](NftTransfer.md)
 
-Defined in: chain/nft.ts:304
+Defined in: [chain/nft.ts:325](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L325)
 
 ***
 
@@ -48,4 +48,4 @@ Defined in: chain/nft.ts:304
 
 > **nft\_unlist**: [`NftUnlist`](NftUnlist.md)
 
-Defined in: chain/nft.ts:302
+Defined in: [chain/nft.ts:323](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/nft.ts#L323)

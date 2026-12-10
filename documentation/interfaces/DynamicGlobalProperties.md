@@ -113,7 +113,7 @@ Currently elected witness.
 Defined in: [chain/misc.ts:253](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/misc.ts#L253)
 
 Seconds before vesting shares taken back from a delegation can be delegated again:
-604,800 (7 days) from hardfork 32, 432,000 (5 days) before.
+604,800 (7 days) from hardfork 31, 432,000 (5 days) before.
 
 ***
 
@@ -363,7 +363,7 @@ Defined in: [chain/misc.ts:242](https://github.com/pixagram-blockchain/pixaclien
 
 Full votes a full voting bar holds, per day of refill: a 100% vote costs
 `86400 / (vote_power_reserve_rate * voting_mana_regeneration_seconds)` of the bar.
-10 before hardfork 32 (2% per full vote), 5 from it (3%).
+10 before hardfork 31 (2% per full vote), 5 from it (3%).
 
 ***
 
@@ -374,5 +374,5 @@ Full votes a full voting bar holds, per day of refill: a 100% vote costs
 Defined in: [chain/misc.ts:248](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/misc.ts#L248)
 
 Seconds an empty voting bar takes to refill (the downvote bar too). A global property from
-hardfork 32: 576,000 (6 days 16 hours, 15% a day); older nodes leave it out, and the
+hardfork 31: 576,000 (6 days 16 hours, 15% a day); older nodes leave it out, and the
 refill time was then 432,000 (5 days, 20% a day).

@@ -11,6 +11,8 @@ import {
     NFT_LATEST_EXPIRATION,
     NFT_MAX_LICENSE_BYTES,
     NFT_NEVER_EXPIRES,
+    NFT_NEVER_EXPIRES_AS_WRITTEN,
+    nftTime,
     nftMintFee,
     nftRoyalty,
     nftSaleSplit,
@@ -35,7 +37,7 @@ function serialize(serializer: Serializer, data: any) {
 
 /*
  * Bytes printed by a probe compiled against the node's own headers (pixagram 1.31 with the
- * hardfork 32 patch): fc::raw::pack of hive::protocol::operation in the legacy pack mode, which is
+ * hardfork 31 patch): fc::raw::pack of hive::protocol::operation in the legacy pack mode, which is
  * what signatures cover. nft_wire_probe.cpp is in the checks kit next to the patch.
  */
 const NODE = {
@@ -187,6 +189,42 @@ describe('nft', function() {
             assert.throws(() => normalizeOperation(['nft', { account: 'bob', action: [1, { ...offer, expiration: '2038-01-19T03:14:08' }] }]), /up to 2038-01-19T03:14:07/)
             assert.throws(() => cryptoUtils.signTransaction({ ref_block_num: 1, ref_block_prefix: 2, expiration: '2026-11-24T12:00:00', extensions: [],
                 operations: [['nft', { account: 'bob', action: [1, { ...offer, expiration: '2040-01-01T00:00:00' }] }]] }, PrivateKey.fromSeed('nft-test')), /up to 2038/)
+        })
+
+        it('reads a time the way the node writes it', function() {
+            // printed by the node (fc::to_variant of a time_point_sec) for these seconds since 1970
+            const NODE_TIMES: Array<[number, string]> = [
+                [0, '1970-01-01T00:00:00'], [1, '1970-01-01T00:00:01'], [0x7fffffff, '2038-01-19T03:14:07'],
+                [0x80000000, '1901-12-13T20:45:52'], [0x80000001, '1901-12-13T20:45:53'],
+                [0xc0000000, '1935-12-23T10:22:56'], [0xfffffffe, '1969-12-31T23:59:58'], [0xffffffff, '1969-12-31T23:59:59']
+            ]
+            for (const [secs, written] of NODE_TIMES) {
+                assert.equal(Date.parse(nftTime(written) + 'Z') / 1000, secs, written)
+            }
+            assert.equal(nftTime(NFT_NEVER_EXPIRES_AS_WRITTEN), NFT_NEVER_EXPIRES)
+            assert.equal(nftTime('1935-12-23T10:22:56'), '2072-01-28T16:51:12')
+            assert.equal(nftTime('2027-02-01T00:00:00'), '2027-02-01T00:00:00')
+            assert.equal(nftTime(NFT_NEVER_EXPIRES), NFT_NEVER_EXPIRES)
+            assert.equal(nftTime('soon'), 'soon')
+        })
+
+        it('serializes an offer read from the node to the bytes of its block', function() {
+            const offer = { author: 'alice', permlink: 'a', edition: 3, price: '1.000 PXS' }
+            const bytes = (expiration?: string) => serialize(Types.Operation,
+                ['nft', { account: 'bob', action: [1, expiration === undefined ? offer : { ...offer, expiration }] }])
+            // the node writes the never-expiring offer 1969-12-31T23:59:59: the same bytes as no expiration
+            assert.equal(bytes(NFT_NEVER_EXPIRES_AS_WRITTEN), bytes())
+            assert.equal(bytes(NFT_NEVER_EXPIRES_AS_WRITTEN).slice(-12, -4), 'ffffffff')
+            assert.equal(bytes('1935-12-23T10:22:56').slice(-12, -4), '000000c0')
+            // and the node's form of the whole operation, as get_block and HAF give it
+            const fromNode = { type: 'nft_operation', value: { account: 'bob', extensions: [], action: { type: 'nft_list', value: {
+                author: 'alice', permlink: 'a', edition: 3, price: { amount: '1000', precision: 3, nai: '@@000000013' },
+                expiration: NFT_NEVER_EXPIRES_AS_WRITTEN, extensions: [] } } } }
+            assert.equal(serialize(Types.Operation, ['nft', fromNode.value]), bytes())
+            // sent again, it goes without expiration, as any offer that never expires
+            const again = normalizeOperation(['nft', { account: 'bob', action: [1, { ...offer, expiration: NFT_NEVER_EXPIRES_AS_WRITTEN }] }])[1]
+            assert.deepEqual(again.action, [1, { ...offer, extensions: [] }])
+            assert.throws(() => normalizeOperation(['nft', { account: 'bob', action: [1, { ...offer, expiration: '1935-12-23T10:22:56' }] }]), /up to 2038-01-19T03:14:07/)
         })
 
         it('returns what needs no change as it is, and is idempotent', function() {

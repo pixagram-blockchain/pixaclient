@@ -110,7 +110,7 @@ export class RCAPI {
      * Calculates the voting mana-data based on an Account - getAccounts()
      * @param props The dynamic global properties (`getDynamicGlobalProperties()`), whose
      *              `voting_mana_regeneration_seconds` is the refill time of the bar: 576,000 s
-     *              (15% a day) from hardfork 32. Without them, the 432,000 s (20% a day) of
+     *              (15% a day) from hardfork 31. Without them, the 432,000 s (20% a day) of
      *              earlier hardforks is used.
      */
     public calculateVPMana(account: Account, props?: Partial<DynamicGlobalProperties>): Manabar {
@@ -134,7 +134,7 @@ export class RCAPI {
     /**
      * What a vote of `weight` (-10000 to 10000) costs the voter, exactly as the node computes it
      * since hardfork 28: `ceil(floor(effective vests * |weight| * 86400 / 10000) /
-     * (vote_power_reserve_rate * voting_mana_regeneration_seconds))`. From hardfork 32 a 100% vote
+     * (vote_power_reserve_rate * voting_mana_regeneration_seconds))`. From hardfork 31 a 100% vote
      * costs 3% of a full bar (2% before). A downvote is paid from the downvote bar first.
      */
     public calculateVoteCost(account: Account, weight: number, props: Partial<DynamicGlobalProperties>): VoteCost {

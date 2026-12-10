@@ -61,6 +61,6 @@ export interface VoteCost {
     mana: number
     /** That mana as a percentage of a full bar, two decimals: 3 is 3%. */
     percentage: number
-    /** What a 100% vote costs, as a percentage of a full bar: 3 from hardfork 32, 2 before. */
+    /** What a 100% vote costs, as a percentage of a full bar: 3 from hardfork 31, 2 before. */
     full_vote_percentage: number
 }
