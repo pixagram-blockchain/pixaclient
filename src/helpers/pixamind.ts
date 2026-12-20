@@ -221,6 +221,25 @@ export class PixamindAPI {
     }
 
     /**
+     * The promotion memos the node counts, the one to write first, as it lists them:
+     * `["/category/@author/permlink", "@author/permlink"]` ({@link PROMOTION_MEMO_ADDRESS},
+     * {@link PROMOTION_MEMO_SHORT}). Empty when the node lists none: Pixamind up to 1.0.0, which
+     * counts `@author/permlink` only; a node that does not index promotions; a node without
+     * Pixamind, or one that does not answer. {@link BroadcastAPI.promote} writes the post's
+     * address only when it is listed here.
+     */
+    public async getPromotionMemos(): Promise<string[]> {
+        let info: { [key: string]: any } | undefined
+        try {
+            info = await this.getInfo()
+        } catch (_error) {
+            return [] // the node has no Pixamind, or does not answer
+        }
+        const memos = info && info.features ? info.features.promotion_memos : undefined
+        return Array.isArray(memos) ? memos.filter(memo => typeof memo === 'string') : []
+    }
+
+    /**
      * The payments behind a post, newest first, with its total.
      * @param limit 1 to 1000, default 100.
      */

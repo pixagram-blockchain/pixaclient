@@ -8,6 +8,9 @@ import {
     cryptoUtils,
     getVestingSharePrice,
     PrivateKey,
+    PROMOTION_MEMO_ADDRESS,
+    PROMOTION_MEMO_SHORT,
+    promotionMemo,
     Signature,
     utils
 } from '../src'
@@ -209,11 +212,86 @@ describe('hardfork 31 support', function() {
     })
 
     describe('client.broadcast additions', function() {
+        // what a node says of the promotion memos it counts (pixamind_api.get_info)
+        const countsTheAddress = () => ({ name: 'pixamind', version: '1.1.0', features: { promotions: true, promotion_memos: [PROMOTION_MEMO_ADDRESS, PROMOTION_MEMO_SHORT] } })
+        const pixamind100 = () => ({ name: 'pixamind', version: '1.0.0', features: { promotions: true, nfts: true } })
+
         it('promote burns PXS for a post with the exact memo', async function() {
             await client.broadcast.promote({ from: 'carol', author: 'alice', permlink: 'cat', amount: '1.500 PXS' }, key)
             assert.deepEqual(sent()[0].operations, [['transfer', { amount: '1.500 PXS', from: 'carol', memo: '@alice/cat', to: 'null' }]])
+            assert.deepEqual(requests.filter((r) => r.method === 'pixamind_api.get_info'), [], 'no category: the node is not asked')
             await assert.rejects(client.broadcast.promote({ from: 'carol', author: 'alice', permlink: 'cat', amount: '1.500 PIXA' }, key), /paid in PXS/)
             await assert.rejects(client.broadcast.promote({ from: 'carol', author: 'alice', permlink: 'cat', amount: '0.000 PXS' }, key), /at least 0.001/)
+        })
+
+        it('promote names the post by its address, category included, where the node counts that memo', async function() {
+            answers['pixamind_api.get_info'] = countsTheAddress
+            await client.broadcast.promote({ from: 'carol', author: 'saitam', permlink: 'pixelart-myself-1797545486431', category: 'pixelart', amount: '1.000 PXS' }, key)
+            const [tx] = sent()
+            assert.deepEqual(tx.operations, [['transfer', { amount: '1.000 PXS', from: 'carol', memo: '/pixelart/@saitam/pixelart-myself-1797545486431', to: 'null' }]])
+            assertSignedBy(tx, key)
+            assert.deepEqual(requests.filter((r) => r.method === 'pixamind_api.get_info'), [{ method: 'pixamind_api.get_info', params: {} }])
+        })
+
+        it('promote keeps to @author/permlink where the node does not count the address', async function() {
+            const nodes: { [name: string]: (() => any) | undefined } = {
+                'Pixamind 1.0.0': pixamind100,
+                'promotions not indexed': () => ({ name: 'pixamind', features: { promotions: false, promotion_memos: [] } }),
+                'only the short memo': () => ({ name: 'pixamind', features: { promotion_memos: [PROMOTION_MEMO_SHORT] } }),
+                'not a list': () => ({ name: 'pixamind', features: { promotion_memos: PROMOTION_MEMO_ADDRESS } }),
+                'no Pixamind': undefined // the node answers "no pixamind_api.get_info"
+            }
+            for (const name of Object.keys(nodes)) {
+                requests = []
+                if (nodes[name]) { answers['pixamind_api.get_info'] = nodes[name]! } else { delete answers['pixamind_api.get_info'] }
+                await client.broadcast.promote({ from: 'carol', author: 'alice', permlink: 'cat', category: 'pixelart', amount: '1.500 PXS' }, key)
+                assert.deepEqual(sent()[0].operations, [['transfer', { amount: '1.500 PXS', from: 'carol', memo: '@alice/cat', to: 'null' }]], name)
+            }
+        })
+
+        it('promote refuses a post it could not name, before anything is asked or sent', async function() {
+            answers['pixamind_api.get_info'] = countsTheAddress
+            const promote = (over: any) => client.broadcast.promote({ from: 'carol', author: 'alice', permlink: 'cat', category: 'pixelart', amount: '1.500 PXS', ...over }, key)
+            await assert.rejects(promote({ category: 'pixel/art' }), /"pixel\/art" is not a category/)
+            await assert.rejects(promote({ category: '@alice' }), /is not a category/)
+            await assert.rejects(promote({ category: 'pixel art' }), /is not a category/)
+            await assert.rejects(promote({ author: 'Alice' }), /"Alice" is not an account name/)
+            await assert.rejects(promote({ author: '@alice' }), /is not an account name/)
+            await assert.rejects(promote({ permlink: 'cat/2' }), /"cat\/2" is not a permlink/)
+            await assert.rejects(promote({ permlink: 'cat ' }), /is not a permlink/)
+            await assert.rejects(promote({ permlink: '' }), /author and permlink/)
+            assert.deepEqual(requests, [])
+        })
+
+        it('promotionMemo writes what Pixamind reads', function() {
+            assert.equal(promotionMemo('alice', 'cat', 'pixelart'), '/pixelart/@alice/cat')
+            assert.equal(promotionMemo('alice', 'cat', 'portal-100001'), '/portal-100001/@alice/cat')
+            assert.equal(promotionMemo('alice', 'cat'), '@alice/cat')
+            assert.equal(promotionMemo('alice', 'cat', ''), '@alice/cat')
+            assert.equal(promotionMemo('alice.b-1', 'a_Post.2', 'Pixel_Art.1'), '/Pixel_Art.1/@alice.b-1/a_Post.2')
+            assert.equal(PROMOTION_MEMO_ADDRESS, '/category/@author/permlink')
+            assert.equal(PROMOTION_MEMO_SHORT, '@author/permlink')
+            // Pixamind's rule (pixamind.promotion_memo_post): every memo written here is one it reads
+            const reads = /^\/?(?:[^/@\s][^/\s]{0,254}\/)?@([a-z0-9.-]{3,16})\/([^/\s]{1,255})$/
+            const long = 'p'.repeat(255)
+            for (const [author, permlink, category] of [['alice', 'cat', 'pixelart'], ['alice', 'cat', undefined], ['a'.repeat(16), long, long], ['abc', 'x', 'y']] as [string, string, string | undefined][]) {
+                const read = reads.exec(promotionMemo(author, permlink, category))
+                assert.deepEqual(read && [read[1], read[2]], [author, permlink])
+            }
+            for (const bad of [['al', 'cat'], ['a'.repeat(17), 'cat'], ['alice', long + 'p'], ['alice', 'cat', long + 'c'], ['alice', 'cat', '/pixelart'], ['alice', 'cat', 'pixelart/'], ['alice', 'c at'], ['alice', '']] as [string, string, string?][]) {
+                assert.throws(() => promotionMemo(bad[0], bad[1], bad[2]), /A promotion names a post/, JSON.stringify(bad).slice(0, 60))
+            }
+        })
+
+        it('getPromotionMemos lists what the node counts, and nothing when it does not say', async function() {
+            answers['pixamind_api.get_info'] = countsTheAddress
+            assert.deepEqual(await client.pixamind.getPromotionMemos(), ['/category/@author/permlink', '@author/permlink'])
+            answers['pixamind_api.get_info'] = pixamind100
+            assert.deepEqual(await client.pixamind.getPromotionMemos(), [])
+            answers['pixamind_api.get_info'] = () => ({ features: { promotion_memos: ['@author/permlink', 7, null] } })
+            assert.deepEqual(await client.pixamind.getPromotionMemos(), ['@author/permlink'])
+            delete answers['pixamind_api.get_info']
+            assert.deepEqual(await client.pixamind.getPromotionMemos(), [])
         })
 
         it('claimRewardBalance sends each amount under both names', async function() {

@@ -1,4 +1,4 @@
-/*! @pixagram/dpixa 1.7.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+/*! @pixagram/dpixa 1.8.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
 import {
   Memo,
   NETWORK_ID,
@@ -7,8 +7,8 @@ import {
   Signature,
   Types,
   cryptoUtils
-} from "./chunks/chunk-ZUTXHZSX.mjs";
-import "./chunks/chunk-WWVRA22G.mjs";
+} from "./chunks/chunk-LRM2QUNS.mjs";
+import "./chunks/chunk-2PWXDHV3.mjs";
 export {
   Memo,
   NETWORK_ID,

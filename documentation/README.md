@@ -27,6 +27,10 @@ Pixa's assets, as this library writes them:
 
 API reference generated from the source: [HTML](https://pixagram.com/dpixa), built into `docs/`, and [Markdown](https://github.com/pixagram-blockchain/pixaclient/tree/main/documentation), built into `documentation/`. Changes by version: [CHANGELOG.md](https://github.com/pixagram-blockchain/pixaclient/blob/main/CHANGELOG.md).
 
+## What's new in 1.8.0
+
+- **The memo of a promotion is the post's address.** `client.broadcast.promote` takes the category the post was posted in and writes `/category/@author/permlink`, the post's `url`, as the memo: `/pixelart/@alice/cat`, where 1.7.0 wrote `@alice/cat`. It asks the node first and writes the address only where the node counts it: a node on Pixamind 1.0.0 or earlier counts `@author/permlink` only, and PXS sent with a memo a node does not read is burned without promoting anything. `promotionMemo` builds the memo, `client.pixamind.getPromotionMemos` reads which memos a node counts. Calls written for 1.7.0 work as before. See [Promoted posts](#promoted-posts).
+
 ## What's new in 1.7.0
 
 Version 1.7.0 supports chain hardfork 31 and Pixamind's new methods:
@@ -42,6 +46,7 @@ Version 1.7.0 supports chain hardfork 31 and Pixamind's new methods:
 
 ## Table of Contents
 
+- [What's new in 1.8.0](#whats-new-in-180)
 - [What's new in 1.7.0](#whats-new-in-170)
 - [Installation](#installation)
   - [Lite and crypto entry points](#lite-and-crypto-entry-points)
@@ -1460,8 +1465,9 @@ await client.broadcast.claimRewardBalance({
 #### Promoting a Post
 
 ```js
-// Burns 1.5 PXS for @alice/cat: a transfer to null with the memo "@alice/cat" (active key)
-await client.broadcast.promote({ from: "carol", author: "alice", permlink: "cat", amount: "1.500 PXS" }, activeKey);
+// Burns 1.5 PXS for alice's post "cat", posted in pixelart: a transfer to null whose memo is
+// the post's address, "/pixelart/@alice/cat" (active key)
+await client.broadcast.promote({ from: "carol", author: "alice", permlink: "cat", category: "pixelart", amount: "1.500 PXS" }, activeKey);
 ```
 
 See [Promoted posts](#promoted-posts).
@@ -1797,6 +1803,7 @@ const notifications = await client.pixamind.getAccountNotifications({
 | `getNftLicense(id)` | `pixamind_nft.get_license` | [Reading NFTs](#reading-nfts) |
 | `getPromotedPosts(query)` | `bridge.get_ranked_posts`, sort `promoted` | [Promoted posts](#promoted-posts) |
 | `getPromotions(author, permlink)`, `getPromotionsBySender(sender)` | `pixamind_feed.get_promotions` | [Promoted posts](#promoted-posts) |
+| `getPromotionMemos()` | `pixamind_api.get_info`, `features.promotion_memos` | [Promoted posts](#promoted-posts) |
 | `getContentMetadata(author, permlink)`, `getContentMetadataBatch(posts)` | `pixamind_content.get_content_metadata` | [Post metadata and history](#post-metadata-and-history) |
 | `getPostHistory(author, permlink, options)` | `pixamind_content.get_post_history` | [Post metadata and history](#post-metadata-and-history) |
 | `getPost(author, permlink, observer?)` | `bridge.get_post` | |
@@ -2139,24 +2146,36 @@ client.rc.calculateVoteCost(account, 10000, props);
 
 ## Promoted posts
 
-Anyone can push a post up the promoted feed by burning PXS for it: a transfer to `null` with the memo `@author/permlink`. Pixamind adds the amount to the post's promoted total.
+Anyone can push a post up the promoted feed by burning PXS for it: a transfer to `null` whose memo is the post's address, `/category/@author/permlink`, with the category the post was posted in. It is the `url` every post carries. Pixamind adds the amount to the post's promoted total.
 
 ```js
+const post = await client.pixamind.getPost("alice", "cat"); // post.category: "pixelart", post.url: "/pixelart/@alice/cat"
 await client.broadcast.promote(
-  { from: "carol", author: "alice", permlink: "cat", amount: "1.500 PXS" },
+  { from: "carol", author: post.author, permlink: post.permlink, category: post.category, amount: "1.500 PXS" },
   carolActiveKey
 );
-// the same as client.broadcast.transfer({ from: "carol", to: "null", amount: "1.500 PXS", memo: "@alice/cat" }, carolActiveKey)
+// on a node that counts the address, the same as
+// client.broadcast.transfer({ from: "carol", to: "null", amount: "1.500 PXS", memo: "/pixelart/@alice/cat" }, carolActiveKey)
 ```
 
 | Rule | |
 |---|---|
 | Asset | PXS only; `promote` refuses anything else. PIXA sent to `null` burns without promoting |
 | Target | A root post that exists when the transfer is made; a reply cannot be promoted |
-| Memo | Exactly `@author/permlink`, which `promote` writes |
+| Memo | The post's address, `/category/@author/permlink`, and nothing before or after it, not even a space. Its leading slash and its category can each be left out, so `@author/permlink` counts too. The post is found by author and permlink; the category is not compared with the post's. `promote` writes the memo |
 | Amount | From 0.001 PXS; payments from any account add up |
 | Ranking | Highest total first, while the post awaits its payout (7 days); it keeps its total afterwards |
 | Refund | None: the PXS is burned whatever happens to the post |
+
+**Which memo a node counts.** Pixamind counts the address from the version after 1.0.0. Up to 1.0.0 it counts `@author/permlink` only, and PXS sent with a memo a node does not read is burned without promoting anything there. So `promote` asks the node first and writes the address when the node lists it; it writes `@author/permlink` when the node does not, and when no `category` is given.
+
+```js
+await client.pixamind.getPromotionMemos();   // ["/category/@author/permlink", "@author/permlink"]; [] up to Pixamind 1.0.0
+promotionMemo("alice", "cat", "pixelart");   // "/pixelart/@alice/cat"
+promotionMemo("alice", "cat");               // "@alice/cat"
+```
+
+`promotionMemo` (exported with `PROMOTION_MEMO_ADDRESS` and `PROMOTION_MEMO_SHORT`, the two names a node lists) is for whoever sends the transfer some other way. It throws when a part could not be read back from the memo, such as a category with a slash in it.
 
 Reading it:
 

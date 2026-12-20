@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.8.0 — 2026-12-20
+
+The memo of a promotion is the post's address, with the category the post was posted in:
+`/pixelart/@alice/cat`, where 1.7.0 wrote `@alice/cat`. Nothing that worked in 1.7.0 needs a change.
+
+- `client.broadcast.promote` takes `category` and writes `/category/@author/permlink`, the `url`
+  of the post, as the memo. It asks the node first (`pixamind_api.get_info`) and writes the
+  address only where the node counts it: Pixamind counted `@author/permlink` only up to 1.0.0, and
+  PXS sent with a memo a node does not read is burned without promoting anything. Without
+  `category`, and on such a node, the memo is `@author/permlink` as in 1.7.0.
+- `promote` now refuses an author, a permlink or a category that could not be read back from the
+  memo (an upper-case account name, a slash or a space in a permlink) instead of burning the PXS
+  for nothing.
+- `promotionMemo(author, permlink, category?)` builds the memo; `PROMOTION_MEMO_ADDRESS` and
+  `PROMOTION_MEMO_SHORT` are the names under which a node lists the memos it counts.
+- `client.pixamind.getPromotionMemos()` reads that list (`features.promotion_memos`), empty when
+  the node lists none.
+
 ## 1.7.0 — 2026-11-24
 
 Support for chain hardfork 31 (native NFTs, the new voting bar) and Pixamind's NFT, promotion and

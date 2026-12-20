@@ -1,5 +1,5 @@
-/*! @pixagram/dpixa 1.7.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
-import "./chunks/chunk-ZZ5XX3CY.mjs";
+/*! @pixagram/dpixa 1.8.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+import "./chunks/chunk-F53R56NO.mjs";
 import {
   AccountByKeyAPI,
   Asset,
@@ -24,6 +24,8 @@ import {
   NFT_NEVER_EXPIRES_AS_WRITTEN,
   NFT_RESERVE,
   NftAPI,
+  PROMOTION_MEMO_ADDRESS,
+  PROMOTION_MEMO_SHORT,
   PixamindAPI,
   Price,
   RCAPI,
@@ -44,11 +46,12 @@ import {
   normalizeOperation,
   normalizeTransaction,
   parseNftId,
+  promotionMemo,
   symbolOfNai,
   toNftAction,
   utf8ByteLength,
   utils_exports
-} from "./chunks/chunk-WWVRA22G.mjs";
+} from "./chunks/chunk-2PWXDHV3.mjs";
 export {
   AccountByKeyAPI,
   Asset,
@@ -73,6 +76,8 @@ export {
   NFT_NEVER_EXPIRES_AS_WRITTEN,
   NFT_RESERVE,
   NftAPI,
+  PROMOTION_MEMO_ADDRESS,
+  PROMOTION_MEMO_SHORT,
   PixamindAPI,
   Price,
   RCAPI,
@@ -93,6 +98,7 @@ export {
   normalizeOperation,
   normalizeTransaction,
   parseNftId,
+  promotionMemo,
   symbolOfNai,
   toNftAction,
   utf8ByteLength,
