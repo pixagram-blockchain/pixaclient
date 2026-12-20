@@ -1,4 +1,4 @@
-/*! @pixagram/dpixa 1.7.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+/*! @pixagram/dpixa 1.8.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
 import {
   Asset,
   BBuffer,
@@ -20,7 +20,7 @@ import {
   registerCrypto,
   toNftAction,
   utf8ToBytes
-} from "./chunk-WWVRA22G.mjs";
+} from "./chunk-2PWXDHV3.mjs";
 
 // src/crypto.ts
 import { hmac } from "@noble/hashes/hmac.js";
@@ -1786,4 +1786,4 @@ export {
   cryptoUtils,
   Memo
 };
-//# sourceMappingURL=chunk-ZUTXHZSX.mjs.map
+//# sourceMappingURL=chunk-LRM2QUNS.mjs.map

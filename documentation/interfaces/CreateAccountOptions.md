@@ -6,7 +6,7 @@
 
 # Interface: CreateAccountOptions
 
-Defined in: [helpers/broadcast.ts:65](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L65)
+Defined in: [helpers/broadcast.ts:66](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L66)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [helpers/broadcast.ts:65](https://github.com/pixagram-blockchain/pix
 
 > `optional` **auths?**: `object`
 
-Defined in: [helpers/broadcast.ts:78](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L78)
+Defined in: [helpers/broadcast.ts:79](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L79)
 
 Account authorities, used to manually set account keys.
 Can not be used together with the password option.
@@ -41,7 +41,7 @@ Can not be used together with the password option.
 
 > **creator**: `string`
 
-Defined in: [helpers/broadcast.ts:88](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L88)
+Defined in: [helpers/broadcast.ts:89](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L89)
 
 Creator account, fee will be deducted from this and the key to sign
 the transaction must be the creators active key.
@@ -52,7 +52,7 @@ the transaction must be the creators active key.
 
 > `optional` **delegation?**: `string` \| `number` \| [`Asset`](../classes/Asset.md)
 
-Defined in: [helpers/broadcast.ts:98](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L98)
+Defined in: [helpers/broadcast.ts:99](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L99)
 
 Account delegation, amount of VESTS to delegate to the new account.
 If omitted the delegation amount will be the lowest possible based
@@ -64,7 +64,7 @@ on the fee. Can be set to zero to disable delegation.
 
 > `optional` **fee?**: `string` \| `number` \| [`Asset`](../classes/Asset.md)
 
-Defined in: [helpers/broadcast.ts:92](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L92)
+Defined in: [helpers/broadcast.ts:93](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L93)
 
 Account creation fee. If omitted fee will be set to lowest possible.
 
@@ -74,7 +74,7 @@ Account creation fee. If omitted fee will be set to lowest possible.
 
 > `optional` **metadata?**: `object`
 
-Defined in: [helpers/broadcast.ts:102](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L102)
+Defined in: [helpers/broadcast.ts:103](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L103)
 
 Optional account meta-data.
 
@@ -88,7 +88,7 @@ Optional account meta-data.
 
 > `optional` **password?**: `string`
 
-Defined in: [helpers/broadcast.ts:73](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L73)
+Defined in: [helpers/broadcast.ts:74](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L74)
 
 Password for the new account, if set, all keys will be derived from this.
 
@@ -98,6 +98,6 @@ Password for the new account, if set, all keys will be derived from this.
 
 > **username**: `string`
 
-Defined in: [helpers/broadcast.ts:69](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L69)
+Defined in: [helpers/broadcast.ts:70](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L70)
 
 Username for the new account.

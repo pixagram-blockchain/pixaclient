@@ -1,4 +1,4 @@
-/*! @pixagram/dpixa 1.7.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+/*! @pixagram/dpixa 1.8.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all)
@@ -1190,6 +1190,25 @@ var normalizeTransaction = (transaction) => {
   return changed ? { ...transaction, operations } : transaction;
 };
 
+// src/chain/pixamind.ts
+var PROMOTION_MEMO_ADDRESS = "/category/@author/permlink";
+var PROMOTION_MEMO_SHORT = "@author/permlink";
+var promotionMemo = (author, permlink, category) => {
+  if (typeof author !== "string" || !/^[a-z0-9.-]{3,16}$/.test(author)) {
+    throw new Error(`A promotion names a post: ${JSON.stringify(author)} is not an account name`);
+  }
+  if (typeof permlink !== "string" || !/^[^/\s]{1,255}$/.test(permlink)) {
+    throw new Error(`A promotion names a post: ${JSON.stringify(permlink)} is not a permlink`);
+  }
+  if (category === void 0 || category === null || category === "") {
+    return `@${author}/${permlink}`;
+  }
+  if (typeof category !== "string" || !/^[^/@\s][^/\s]{0,254}$/.test(category)) {
+    throw new Error(`A promotion names a post: ${JSON.stringify(category)} is not a category`);
+  }
+  return `/${category}/@${author}/${permlink}`;
+};
+
 // src/bbuffer.ts
 var HEX_CHARS = "0123456789abcdef";
 function bytesToHex(bytes, start = 0, end = bytes.length) {
@@ -1523,11 +1542,18 @@ var BroadcastAPI = class {
     return this.sendOperations([op], key);
   }
   /**
-   * Promote a post: burn PXS for it by sending it to `null` with the memo `@author/permlink`.
+   * Promote a post: burn PXS for it by sending it to `null`, the memo naming the post.
    * Pixamind adds the amount to the post's promoted total, which ranks the promoted feed while
    * the post awaits its payout. Only a root post can be promoted, only PXS counts, and the PXS is
    * burned whatever happens to the post.
-   * @param data `from` pays, `author`/`permlink` name the post, `amount` in PXS (from 0.001).
+   *
+   * The memo is the post's address, `/category/@author/permlink` (its `url`), when `category`
+   * is given and the node counts that memo ({@link PixamindAPI.getPromotionMemos}, asked
+   * first); otherwise `@author/permlink`, which every Pixamind counts. A node on Pixamind 1.0.0
+   * or earlier does not read the address, and PXS sent with a memo it does not read is burned
+   * without promoting anything: hence the question. {@link promotionMemo} is the memo itself.
+   * @param data `from` pays, `author`/`permlink` name the post, `category` is the category it
+   *             was posted in (the post's `category`), `amount` in PXS (from 0.001).
    * @param key Private active key of `from`.
    */
   async promote(data, key) {
@@ -1541,10 +1567,15 @@ var BroadcastAPI = class {
     if (!data.author || !data.permlink) {
       throw new Error("A promotion names a post: author and permlink");
     }
-    const op = [
-      "transfer",
-      { amount, from: data.from, memo: `@${data.author}/${data.permlink}`, to: "null" }
-    ];
+    const short = promotionMemo(data.author, data.permlink);
+    let memo = short;
+    if (data.category) {
+      const address = promotionMemo(data.author, data.permlink, data.category);
+      if ((await this.client.pixamind.getPromotionMemos()).includes(PROMOTION_MEMO_ADDRESS)) {
+        memo = address;
+      }
+    }
+    const op = ["transfer", { amount, from: data.from, memo, to: "null" }];
     return this.sendOperations([op], key);
   }
   /**
@@ -2411,6 +2442,24 @@ var PixamindAPI = class {
     return this.call("get_ranked_posts", { ...query, sort: "promoted" });
   }
   /**
+   * The promotion memos the node counts, the one to write first, as it lists them:
+   * `["/category/@author/permlink", "@author/permlink"]` ({@link PROMOTION_MEMO_ADDRESS},
+   * {@link PROMOTION_MEMO_SHORT}). Empty when the node lists none: Pixamind up to 1.0.0, which
+   * counts `@author/permlink` only; a node that does not index promotions; a node without
+   * Pixamind, or one that does not answer. {@link BroadcastAPI.promote} writes the post's
+   * address only when it is listed here.
+   */
+  async getPromotionMemos() {
+    let info;
+    try {
+      info = await this.getInfo();
+    } catch (_error) {
+      return [];
+    }
+    const memos = info && info.features ? info.features.promotion_memos : void 0;
+    return Array.isArray(memos) ? memos.filter((memo) => typeof memo === "string") : [];
+  }
+  /**
    * The payments behind a post, newest first, with its total.
    * @param limit 1 to 1000, default 100.
    */
@@ -2573,7 +2622,7 @@ var VError = class extends Error {
 VError.prototype.name = "VError";
 
 // src/version.ts
-var version_default = "1.7.0";
+var version_default = "1.8.0";
 
 // src/parameters.ts
 var MAINNET_HEX_CHAIN_ID = "706978616772616d000000000000000000000000000000000000000000000000";
@@ -2771,6 +2820,9 @@ export {
   nftActionName,
   normalizeOperation,
   normalizeTransaction,
+  PROMOTION_MEMO_ADDRESS,
+  PROMOTION_MEMO_SHORT,
+  promotionMemo,
   BroadcastAPI,
   DatabaseAPI,
   HexBuffer,
@@ -2789,4 +2841,4 @@ export {
   DEFAULT_ADDRESS_PREFIX,
   Client
 };
-//# sourceMappingURL=chunk-WWVRA22G.mjs.map
+//# sourceMappingURL=chunk-2PWXDHV3.mjs.map

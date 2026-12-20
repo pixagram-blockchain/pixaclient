@@ -39,6 +39,7 @@ import { BBuffer as Buffer } from '../bbuffer'
 import { Authority, AuthorityType } from '../chain/account'
 import { Asset } from '../chain/asset'
 import { normalizeTransaction } from '../chain/normalize'
+import { PROMOTION_MEMO_ADDRESS, promotionMemo } from '../chain/pixamind'
 import {
   AccountUpdateOperation,
   ClaimAccountOperation,
@@ -200,15 +201,22 @@ export class BroadcastAPI {
   }
 
   /**
-   * Promote a post: burn PXS for it by sending it to `null` with the memo `@author/permlink`.
+   * Promote a post: burn PXS for it by sending it to `null`, the memo naming the post.
    * Pixamind adds the amount to the post's promoted total, which ranks the promoted feed while
    * the post awaits its payout. Only a root post can be promoted, only PXS counts, and the PXS is
    * burned whatever happens to the post.
-   * @param data `from` pays, `author`/`permlink` name the post, `amount` in PXS (from 0.001).
+   *
+   * The memo is the post's address, `/category/@author/permlink` (its `url`), when `category`
+   * is given and the node counts that memo ({@link PixamindAPI.getPromotionMemos}, asked
+   * first); otherwise `@author/permlink`, which every Pixamind counts. A node on Pixamind 1.0.0
+   * or earlier does not read the address, and PXS sent with a memo it does not read is burned
+   * without promoting anything: hence the question. {@link promotionMemo} is the memo itself.
+   * @param data `from` pays, `author`/`permlink` name the post, `category` is the category it
+   *             was posted in (the post's `category`), `amount` in PXS (from 0.001).
    * @param key Private active key of `from`.
    */
   public async promote(
-      data: { from: string, author: string, permlink: string, amount: string | Asset },
+      data: { from: string, author: string, permlink: string, amount: string | Asset, category?: string },
       key: PrivateKey | PrivateKey[]
   ) {
     const amount = Asset.from(data.amount)
@@ -221,10 +229,16 @@ export class BroadcastAPI {
     if (!data.author || !data.permlink) {
       throw new Error('A promotion names a post: author and permlink')
     }
-    const op: TransferOperation = [
-      'transfer',
-      { amount, from: data.from, memo: `@${data.author}/${data.permlink}`, to: 'null' }
-    ]
+    // both memos are checked before the node is asked which one it counts
+    const short = promotionMemo(data.author, data.permlink)
+    let memo = short
+    if (data.category) {
+      const address = promotionMemo(data.author, data.permlink, data.category)
+      if ((await this.client.pixamind.getPromotionMemos()).includes(PROMOTION_MEMO_ADDRESS)) {
+        memo = address
+      }
+    }
+    const op: TransferOperation = ['transfer', { amount, from: data.from, memo, to: 'null' }]
     return this.sendOperations([op], key)
   }
 

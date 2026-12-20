@@ -245,3 +245,40 @@ export interface Promotions {
         timestamp: string
     }[]
 }
+
+/**
+ * The memo that names a post by its address, as a node lists the promotion memos it counts
+ * (`features.promotion_memos` of `pixamind_api.get_info`, {@link PixamindAPI.getPromotionMemos}).
+ */
+export const PROMOTION_MEMO_ADDRESS = '/category/@author/permlink'
+
+/** The memo without the category: Steem's, and the only one Pixamind counted up to 1.0.0. */
+export const PROMOTION_MEMO_SHORT = '@author/permlink'
+
+/**
+ * The memo of a promotion: a transfer of PXS to `null` names its post there.
+ *
+ * With the category the post was posted in, the post's address, which is what the API prints
+ * as its `url`: `promotionMemo('alice', 'cat', 'pixelart')` is `/pixelart/@alice/cat`. Without
+ * it, `@alice/cat`. Pixamind counts both from the version after 1.0.0; up to 1.0.0 it counts
+ * the second one only, and the PXS of a memo a node does not read is burned without promoting
+ * anything there. {@link BroadcastAPI.promote} asks the node before it writes the address.
+ *
+ * Throws when a part could not be read back from the memo: an author that is not an account
+ * name, a permlink or a category with a slash or a space in it, a category that begins with `@`.
+ */
+export const promotionMemo = (author: string, permlink: string, category?: string): string => {
+    if (typeof author !== 'string' || !/^[a-z0-9.-]{3,16}$/.test(author)) {
+        throw new Error(`A promotion names a post: ${JSON.stringify(author)} is not an account name`)
+    }
+    if (typeof permlink !== 'string' || !/^[^/\s]{1,255}$/.test(permlink)) {
+        throw new Error(`A promotion names a post: ${JSON.stringify(permlink)} is not a permlink`)
+    }
+    if (category === undefined || category === null || category === '') {
+        return `@${author}/${permlink}`
+    }
+    if (typeof category !== 'string' || !/^[^/@\s][^/\s]{0,254}$/.test(category)) {
+        throw new Error(`A promotion names a post: ${JSON.stringify(category)} is not a category`)
+    }
+    return `/${category}/@${author}/${permlink}`
+}

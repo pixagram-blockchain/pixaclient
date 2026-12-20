@@ -6,7 +6,7 @@
 
 # Class: BroadcastAPI
 
-Defined in: [helpers/broadcast.ts:113](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L113)
+Defined in: [helpers/broadcast.ts:114](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L114)
 
 Broadcast API helper.
 
@@ -21,7 +21,7 @@ compute transaction ids throw a descriptive error until it is.
 
 > **new BroadcastAPI**(`client`): `BroadcastAPI`
 
-Defined in: [helpers/broadcast.ts:120](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L120)
+Defined in: [helpers/broadcast.ts:121](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L121)
 
 #### Parameters
 
@@ -39,7 +39,7 @@ Defined in: [helpers/broadcast.ts:120](https://github.com/pixagram-blockchain/pi
 
 > `readonly` **client**: [`Client`](Client.md)
 
-Defined in: [helpers/broadcast.ts:120](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L120)
+Defined in: [helpers/broadcast.ts:121](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L121)
 
 ***
 
@@ -47,7 +47,7 @@ Defined in: [helpers/broadcast.ts:120](https://github.com/pixagram-blockchain/pi
 
 > **expireTime**: `number`
 
-Defined in: [helpers/broadcast.ts:118](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L118)
+Defined in: [helpers/broadcast.ts:119](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L119)
 
 How many milliseconds in the future to set the expiry time to when
 broadcasting a transaction, defaults to 1 minute.
@@ -58,7 +58,7 @@ broadcasting a transaction, defaults to 1 minute.
 
 > **call**(`method`, `params?`): `Promise`\<`any`\>
 
-Defined in: [helpers/broadcast.ts:437](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L437)
+Defined in: [helpers/broadcast.ts:451](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L451)
 
 Convenience for calling `condenser_api`.
 
@@ -82,7 +82,7 @@ Convenience for calling `condenser_api`.
 
 > **claimRewardBalance**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:186](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L186)
+Defined in: [helpers/broadcast.ts:187](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L187)
 
 Claim pending rewards into the account's balances.
 
@@ -137,7 +137,7 @@ Private posting key of the account.
 
 > **comment**(`comment`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:127](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L127)
+Defined in: [helpers/broadcast.ts:128](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L128)
 
 Broadcast a comment, also used to create a new top level post.
 
@@ -191,7 +191,7 @@ Private posting key of comment author.
 
 > **commentWithOptions**(`comment`, `options`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:138](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L138)
+Defined in: [helpers/broadcast.ts:139](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L139)
 
 Broadcast a comment and set the options.
 
@@ -292,7 +292,7 @@ Private posting key of comment author.
 
 > **createTestAccount**(`options`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:236](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L236)
+Defined in: [helpers/broadcast.ts:250](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L250)
 
 Create a new account on testnet.
 
@@ -320,7 +320,7 @@ Private active key of account creator.
 
 > **delegateVestingShares**(`options`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:362](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L362)
+Defined in: [helpers/broadcast.ts:376](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L376)
 
 Delegate vesting shares from one account to the other. The vesting shares are still owned
 by the original account, but content voting rights and bandwidth allocation are transferred
@@ -370,7 +370,7 @@ Private active key of the delegator.
 
 > **json**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:175](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L175)
+Defined in: [helpers/broadcast.ts:176](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L176)
 
 Broadcast custom JSON.
 
@@ -416,7 +416,7 @@ Private posting or active key.
 
 > **nft**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:197](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L197)
+Defined in: [helpers/broadcast.ts:198](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L198)
 
 Broadcast an nft_operation (hardfork 31): mint, offer, withdraw an offer, buy or give away a
 copy. [NftAPI](NftAPI.md) (`client.nft`) builds each action and checks it first.
@@ -459,24 +459,35 @@ Private active key of `account`.
 
 > **promote**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:210](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L210)
+Defined in: [helpers/broadcast.ts:218](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L218)
 
-Promote a post: burn PXS for it by sending it to `null` with the memo `@author/permlink`.
+Promote a post: burn PXS for it by sending it to `null`, the memo naming the post.
 Pixamind adds the amount to the post's promoted total, which ranks the promoted feed while
 the post awaits its payout. Only a root post can be promoted, only PXS counts, and the PXS is
 burned whatever happens to the post.
+
+The memo is the post's address, `/category/@author/permlink` (its `url`), when `category`
+is given and the node counts that memo ([PixamindAPI.getPromotionMemos](PixamindAPI.md#getpromotionmemos), asked
+first); otherwise `@author/permlink`, which every Pixamind counts. A node on Pixamind 1.0.0
+or earlier does not read the address, and PXS sent with a memo it does not read is burned
+without promoting anything: hence the question. [promotionMemo](../functions/promotionMemo.md) is the memo itself.
 
 #### Parameters
 
 ##### data
 
-`from` pays, `author`/`permlink` name the post, `amount` in PXS (from 0.001).
+`from` pays, `author`/`permlink` name the post, `category` is the category it
+            was posted in (the post's `category`), `amount` in PXS (from 0.001).
 
 ###### amount
 
 `string` \| [`Asset`](Asset.md)
 
 ###### author
+
+`string`
+
+###### category?
 
 `string`
 
@@ -504,7 +515,7 @@ Private active key of `from`.
 
 > **send**(`transaction`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:426](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L426)
+Defined in: [helpers/broadcast.ts:440](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L440)
 
 Broadcast a signed transaction to the network.
 
@@ -528,7 +539,7 @@ transaction id, and `client.transaction.findTransaction(id)` tells when it is in
 
 > **sendOperations**(`operations`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:375](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L375)
+Defined in: [helpers/broadcast.ts:389](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L389)
 
 Sign and broadcast transaction with operations to the network. Throws if the transaction expires.
 
@@ -556,7 +567,7 @@ Private key(s) used to sign transaction.
 
 > **sign**(`transaction`, `key`): [`SignedTransaction`](../interfaces/SignedTransaction.md)
 
-Defined in: [helpers/broadcast.ts:412](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L412)
+Defined in: [helpers/broadcast.ts:426](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L426)
 
 Sign a transaction with key(s).
 
@@ -580,7 +591,7 @@ Sign a transaction with key(s).
 
 > **transfer**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:165](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L165)
+Defined in: [helpers/broadcast.ts:166](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L166)
 
 Broadcast a transfer.
 
@@ -630,7 +641,7 @@ Private active key of sender.
 
 > **updateAccount**(`data`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:345](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L345)
+Defined in: [helpers/broadcast.ts:359](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L359)
 
 Update account.
 
@@ -681,7 +692,7 @@ The private key of the account affected, should be the corresponding
 
 > **vote**(`vote`, `key`): `Promise`\<[`TransactionConfirmation`](../interfaces/TransactionConfirmation.md)\>
 
-Defined in: [helpers/broadcast.ts:155](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L155)
+Defined in: [helpers/broadcast.ts:156](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/broadcast.ts#L156)
 
 Broadcast a vote.
 

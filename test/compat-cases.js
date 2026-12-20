@@ -31,6 +31,9 @@
  *  - exports: the NFT, normalization and voting bar additions, and the
  *    BroadcastAPI and TransactionStatusAPI classes behind client.broadcast and
  *    client.transaction.
+ *
+ * 1.8.0 adds three exports and changes nothing else: promotionMemo,
+ * PROMOTION_MEMO_ADDRESS and PROMOTION_MEMO_SHORT (the memo of a promotion).
  */
 
 const hex = (b) => Buffer.from(b).toString('hex')
