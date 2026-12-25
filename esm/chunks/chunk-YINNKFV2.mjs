@@ -1,4 +1,4 @@
-/*! @pixagram/dpixa 1.8.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+/*! @pixagram/dpixa 1.9.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all)
@@ -1191,6 +1191,8 @@ var normalizeTransaction = (transaction) => {
 };
 
 // src/chain/pixamind.ts
+var NFT_NOTIFICATION_TYPES = ["nft_sold", "nft_royalty", "nft_transfer"];
+var isNftNotification = (notification) => NFT_NOTIFICATION_TYPES.includes(notification.type);
 var PROMOTION_MEMO_ADDRESS = "/category/@author/permlink";
 var PROMOTION_MEMO_SHORT = "@author/permlink";
 var promotionMemo = (author, permlink, category) => {
@@ -1868,6 +1870,12 @@ var DatabaseAPI = class {
    *   op.fill_order,
    *   op.claim_reward_balance,
    * ])
+   * @example
+   * // The NFT operations of an account. The node files `nft` (37) under the account that signed it
+   * // and under the receiver of a gift, `nft_sold` (93) under the seller, the buyer and the creator
+   * // of the NFT, and `nft_royalty` (94) under the creator and the seller.
+   * const nftOnly = dpixa.utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty])
+   * const history = await client.database.getAccountHistory('alice', -1, 100, nftOnly)
    */
   getAccountHistory(account, from, limit, operation_bitmask) {
     let params = [account, from, limit];
@@ -2399,11 +2407,27 @@ var PixamindAPI = class {
     return this.call("list_all_subscriptions", account);
   }
   /**
-   * Get particular account notifications feed
+   * The notifications of an account, newest first: votes, replies, follows, reblogs, mentions,
+   * community events and, for NFTs, sales, royalties and gifts ({@link NFT_NOTIFICATION_TYPES}).
+   * The node keeps 90 days of them, and answers `null`, not an empty list, when there is none.
    * @param options
    */
   getAccountNotifications(options) {
     return this.call("account_notifications", options);
+  }
+  /**
+   * The notifications about one post, newest first; `null` when there is none. For a minted post
+   * they include what happened to its copies: sales, royalties and gifts.
+   */
+  getPostNotifications(options) {
+    return this.call("post_notifications", options);
+  }
+  /**
+   * How many notifications an account has not read yet, and when it last marked them read.
+   * @param min_score Leave out the notifications that weigh less: 0 to 100, default 25.
+   */
+  getUnreadNotifications(account, min_score) {
+    return this.call("unread_notifications", min_score === void 0 ? { account } : { account, min_score });
   }
   /**
    * List all available communities on pixamind
@@ -2622,7 +2646,7 @@ var VError = class extends Error {
 VError.prototype.name = "VError";
 
 // src/version.ts
-var version_default = "1.8.0";
+var version_default = "1.9.0";
 
 // src/parameters.ts
 var MAINNET_HEX_CHAIN_ID = "706978616772616d000000000000000000000000000000000000000000000000";
@@ -2820,6 +2844,8 @@ export {
   nftActionName,
   normalizeOperation,
   normalizeTransaction,
+  NFT_NOTIFICATION_TYPES,
+  isNftNotification,
   PROMOTION_MEMO_ADDRESS,
   PROMOTION_MEMO_SHORT,
   promotionMemo,
@@ -2841,4 +2867,4 @@ export {
   DEFAULT_ADDRESS_PREFIX,
   Client
 };
-//# sourceMappingURL=chunk-2PWXDHV3.mjs.map
+//# sourceMappingURL=chunk-YINNKFV2.mjs.map

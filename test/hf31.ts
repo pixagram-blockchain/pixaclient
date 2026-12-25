@@ -7,6 +7,8 @@ import {
     Client,
     cryptoUtils,
     getVestingSharePrice,
+    isNftNotification,
+    NFT_NOTIFICATION_TYPES,
     PrivateKey,
     PROMOTION_MEMO_ADDRESS,
     PROMOTION_MEMO_SHORT,
@@ -368,6 +370,57 @@ describe('hardfork 31 support', function() {
                 ['bridge.get_ranked_posts', { tag: 'my', observer: 'dave', limit: 20, sort: 'promoted' }],
                 ['bridge.get_post', { author: 'alice', permlink: 'cat', observer: 'dave' }],
                 ['pixamind_api.get_info', {}]
+            ])
+        })
+    })
+
+    describe('NFT operations in notifications and in account history', function() {
+        it('reads notifications, those of NFTs included, and pages with the id as it came', async function() {
+            const sold = { id: '88418781923115009', type: 'nft_sold', score: 50, date: '2027-01-10T12:02:03',
+                msg: '@bob bought your copy 4 for 10.000 PXS', url: '@alice/cat' }
+            const vote = { id: '88418775409360898', type: 'vote', score: 75, date: '2027-01-10T12:01:00',
+                msg: '@carol voted on your post ($1.78)', url: '@alice/cat' }
+            answers['bridge.account_notifications'] = (params: any) => (params.account === 'alice' ? [sold, vote] : null)
+            answers['bridge.post_notifications'] = () => [sold]
+            answers['bridge.unread_notifications'] = () => ({ lastread: '1970-01-01 00:00:00', unread: 2 })
+
+            const list = await client.pixamind.getAccountNotifications({ account: 'alice', limit: 2 })
+            assert.deepEqual(list!.map((n) => [n.type, isNftNotification(n)]), [['nft_sold', true], ['vote', false]])
+            // an id has more digits than a number keeps: it is a string, and goes back as it came
+            assert.notEqual(String(Number(list![0].id)), list![0].id)
+            await client.pixamind.getAccountNotifications({ account: 'alice', last_id: list![1].id, min_score: 0 })
+            // the node answers null, not an empty list, for an account without notifications
+            assert.equal(await client.pixamind.getAccountNotifications({ account: 'nobody' }), null)
+            assert.deepEqual(await client.pixamind.getPostNotifications({ author: 'alice', permlink: 'cat', limit: 5 }), [sold])
+            assert.deepEqual(await client.pixamind.getUnreadNotifications('alice'), { lastread: '1970-01-01 00:00:00', unread: 2 })
+            await client.pixamind.getUnreadNotifications('alice', 50)
+            assert.deepEqual(requests.map((r) => [r.method, r.params]), [
+                ['bridge.account_notifications', { account: 'alice', limit: 2 }],
+                ['bridge.account_notifications', { account: 'alice', last_id: '88418775409360898', min_score: 0 }],
+                ['bridge.account_notifications', { account: 'nobody' }],
+                ['bridge.post_notifications', { author: 'alice', permlink: 'cat', limit: 5 }],
+                ['bridge.unread_notifications', { account: 'alice' }],
+                ['bridge.unread_notifications', { account: 'alice', min_score: 50 }]
+            ])
+            assert.deepEqual([...NFT_NOTIFICATION_TYPES], ['nft_sold', 'nft_royalty', 'nft_transfer'])
+            assert.equal(isNftNotification({ type: 'nft_royalty' }), true)
+            assert.equal(isNftNotification({ type: 'nft_minted' }), false)
+        })
+
+        it('getAccountHistory takes the filter makeBitMaskFilter builds', async function() {
+            answers['condenser_api.get_account_history'] = () => []
+            const op = utils.operationOrders
+            // the NFT operations of an account; this call did not compile before 1.9.0
+            await client.database.getAccountHistory('alice', -1, 100, utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty]))
+            // only virtual operations: the first half selects nothing and is sent as null, which the node reads
+            await client.database.getAccountHistory('alice', -1, 100, utils.makeBitMaskFilter([op.nft_sold]))
+            await client.database.getAccountHistory('alice', -1, 100, utils.makeBitMaskFilter([op.nft]))
+            await client.database.getAccountHistory('alice', -1, 100)
+            assert.deepEqual(requests.map((r) => r.params), [
+                ['alice', -1, 100, (1n << 37n).toString(), ((1n << 29n) | (1n << 30n)).toString()],
+                ['alice', -1, 100, null, (1n << 29n).toString()],
+                ['alice', -1, 100, (1n << 37n).toString(), null],
+                ['alice', -1, 100]
             ])
         })
     })

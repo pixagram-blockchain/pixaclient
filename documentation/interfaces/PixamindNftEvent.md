@@ -6,7 +6,7 @@
 
 # Interface: PixamindNftEvent
 
-Defined in: [chain/pixamind.ts:140](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L140)
+Defined in: [chain/pixamind.ts:190](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L190)
 
 One event of an NFT's history (`get_history`): mint, list, unlist, sale, transfer or burn.
 
@@ -16,7 +16,7 @@ One event of an NFT's history (`get_history`): mint, list, unlist, sale, transfe
 
 > **account**: `string`
 
-Defined in: [chain/pixamind.ts:152](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L152)
+Defined in: [chain/pixamind.ts:202](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L202)
 
 The actor: minter, owner, buyer, giver.
 
@@ -26,7 +26,7 @@ The actor: minter, owner, buyer, giver.
 
 > **author**: `string`
 
-Defined in: [chain/pixamind.ts:147](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L147)
+Defined in: [chain/pixamind.ts:197](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L197)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: [chain/pixamind.ts:147](https://github.com/pixagram-blockchain/pixac
 
 > **block\_num**: `number`
 
-Defined in: [chain/pixamind.ts:143](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L143)
+Defined in: [chain/pixamind.ts:193](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L193)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [chain/pixamind.ts:143](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **edition?**: `number`
 
-Defined in: [chain/pixamind.ts:150](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L150)
+Defined in: [chain/pixamind.ts:200](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L200)
 
 Absent for the mint and the reserve.
 
@@ -52,7 +52,7 @@ Absent for the mint and the reserve.
 
 > `optional` **editions?**: `number`
 
-Defined in: [chain/pixamind.ts:162](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L162)
+Defined in: [chain/pixamind.ts:212](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L212)
 
 Mint only.
 
@@ -62,7 +62,7 @@ Mint only.
 
 > `optional` **expiration?**: `string`
 
-Defined in: [chain/pixamind.ts:160](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L160)
+Defined in: [chain/pixamind.ts:210](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L210)
 
 ***
 
@@ -70,7 +70,7 @@ Defined in: [chain/pixamind.ts:160](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **fee?**: `string`
 
-Defined in: [chain/pixamind.ts:166](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L166)
+Defined in: [chain/pixamind.ts:216](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L216)
 
 ***
 
@@ -78,7 +78,7 @@ Defined in: [chain/pixamind.ts:166](https://github.com/pixagram-blockchain/pixac
 
 > **id**: `string`
 
-Defined in: [chain/pixamind.ts:142](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L142)
+Defined in: [chain/pixamind.ts:192](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L192)
 
 Event id (an operation id, as a string).
 
@@ -88,7 +88,7 @@ Event id (an operation id, as a string).
 
 > `optional` **license\_sha256?**: `string`
 
-Defined in: [chain/pixamind.ts:165](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L165)
+Defined in: [chain/pixamind.ts:215](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L215)
 
 ***
 
@@ -96,7 +96,7 @@ Defined in: [chain/pixamind.ts:165](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **license\_size?**: `number`
 
-Defined in: [chain/pixamind.ts:164](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L164)
+Defined in: [chain/pixamind.ts:214](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L214)
 
 ***
 
@@ -104,7 +104,7 @@ Defined in: [chain/pixamind.ts:164](https://github.com/pixagram-blockchain/pixac
 
 > **nft\_id**: `string`
 
-Defined in: [chain/pixamind.ts:146](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L146)
+Defined in: [chain/pixamind.ts:196](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L196)
 
 ***
 
@@ -112,7 +112,7 @@ Defined in: [chain/pixamind.ts:146](https://github.com/pixagram-blockchain/pixac
 
 > **permlink**: `string`
 
-Defined in: [chain/pixamind.ts:148](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L148)
+Defined in: [chain/pixamind.ts:198](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L198)
 
 ***
 
@@ -120,7 +120,7 @@ Defined in: [chain/pixamind.ts:148](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **price?**: `string`
 
-Defined in: [chain/pixamind.ts:157](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L157)
+Defined in: [chain/pixamind.ts:207](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L207)
 
 ***
 
@@ -128,7 +128,7 @@ Defined in: [chain/pixamind.ts:157](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **royalty?**: `string`
 
-Defined in: [chain/pixamind.ts:159](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L159)
+Defined in: [chain/pixamind.ts:209](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L209)
 
 Sale: the part paid to the creator.
 
@@ -138,7 +138,7 @@ Sale: the part paid to the creator.
 
 > `optional` **royalty\_rate?**: `number`
 
-Defined in: [chain/pixamind.ts:163](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L163)
+Defined in: [chain/pixamind.ts:213](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L213)
 
 ***
 
@@ -146,7 +146,7 @@ Defined in: [chain/pixamind.ts:163](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **seller?**: `string`
 
-Defined in: [chain/pixamind.ts:154](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L154)
+Defined in: [chain/pixamind.ts:204](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L204)
 
 Sale: the previous owner.
 
@@ -156,7 +156,7 @@ Sale: the previous owner.
 
 > **timestamp**: `string`
 
-Defined in: [chain/pixamind.ts:144](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L144)
+Defined in: [chain/pixamind.ts:194](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L194)
 
 ***
 
@@ -164,7 +164,7 @@ Defined in: [chain/pixamind.ts:144](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **to?**: `string`
 
-Defined in: [chain/pixamind.ts:156](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L156)
+Defined in: [chain/pixamind.ts:206](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L206)
 
 Transfer: the receiver.
 
@@ -174,4 +174,4 @@ Transfer: the receiver.
 
 > **type**: `"transfer"` \| `"mint"` \| `"list"` \| `"unlist"` \| `"sale"` \| `"burn"`
 
-Defined in: [chain/pixamind.ts:145](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L145)
+Defined in: [chain/pixamind.ts:195](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L195)

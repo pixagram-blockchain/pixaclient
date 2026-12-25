@@ -6,7 +6,7 @@
 
 # Interface: Promotions
 
-Defined in: [chain/pixamind.ts:227](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L227)
+Defined in: [chain/pixamind.ts:277](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L277)
 
 The promotion payments behind a post (`author`, `permlink`, `promoted`), or what an account spent
 on promotion (`sender`, `total`), newest first. Amounts are in PXS, e.g. `"1.750 PXS"`.
@@ -17,7 +17,7 @@ on promotion (`sender`, `total`), newest first. Amounts are in PXS, e.g. `"1.750
 
 > `optional` **author?**: `string`
 
-Defined in: [chain/pixamind.ts:228](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L228)
+Defined in: [chain/pixamind.ts:278](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L278)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [chain/pixamind.ts:228](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **permlink?**: `string`
 
-Defined in: [chain/pixamind.ts:229](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L229)
+Defined in: [chain/pixamind.ts:279](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L279)
 
 ***
 
@@ -33,7 +33,7 @@ Defined in: [chain/pixamind.ts:229](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **promoted?**: `string`
 
-Defined in: [chain/pixamind.ts:231](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L231)
+Defined in: [chain/pixamind.ts:281](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L281)
 
 Total burned for the post.
 
@@ -43,7 +43,7 @@ Total burned for the post.
 
 > **promotions**: `object`[]
 
-Defined in: [chain/pixamind.ts:235](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L235)
+Defined in: [chain/pixamind.ts:285](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L285)
 
 #### amount
 
@@ -85,7 +85,7 @@ Payments behind a post: who paid.
 
 > `optional` **sender?**: `string`
 
-Defined in: [chain/pixamind.ts:232](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L232)
+Defined in: [chain/pixamind.ts:282](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L282)
 
 ***
 
@@ -93,6 +93,6 @@ Defined in: [chain/pixamind.ts:232](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **total?**: `string`
 
-Defined in: [chain/pixamind.ts:234](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L234)
+Defined in: [chain/pixamind.ts:284](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L284)
 
 Total the sender burned.

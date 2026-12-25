@@ -23,6 +23,12 @@ Pixa's assets, as this library writes them:
 
 API reference generated from the source: [HTML](https://pixagram.com/dpixa), built into `docs/`, and [Markdown](https://github.com/pixagram-blockchain/pixaclient/tree/main/documentation), built into `documentation/`. Changes by version: [CHANGELOG.md](https://github.com/pixagram-blockchain/pixaclient/blob/main/CHANGELOG.md).
 
+## What's new in 1.9.0
+
+- **NFT sales, royalties and gifts are notifications.** Pixamind now tells the seller of a copy, the creator who is paid a royalty and the receiver of a gift, in the notifications every account already has: the types `nft_sold`, `nft_royalty` and `nft_transfer`. A node says whether it writes them (`features.nft_notifications` of `client.pixamind.getInfo()`); Pixamind 1.0.0 does not. `NFT_NOTIFICATION_TYPES` and `isNftNotification` name them; `client.pixamind.getPostNotifications` and `getUnreadNotifications` are new. See [NFT notifications and history](#nft-notifications-and-history).
+- **The filter of `getAccountHistory` has the type `makeBitMaskFilter` returns.** In TypeScript, `client.database.getAccountHistory(account, -1, 100, utils.makeBitMaskFilter([...]))` did not compile without a cast. Nothing changes in JavaScript.
+- **Types corrected**: a notification's `id` is a string, the query of `getAccountNotifications` takes `min_score` and `last_id` (the node refuses the `type` it used to list), and the answer is `null` for an account without notifications.
+
 ## What's new in 1.8.0
 
 - **The memo of a promotion is the post's address.** `client.broadcast.promote` takes the category the post was posted in and writes `/category/@author/permlink`, the post's `url`, as the memo: `/pixelart/@alice/cat`, where 1.7.0 wrote `@alice/cat`. It asks the node first and writes the address only where the node counts it: a node on Pixamind 1.0.0 or earlier counts `@author/permlink` only, and PXS sent with a memo a node does not read is burned without promoting anything. `promotionMemo` builds the memo, `client.pixamind.getPromotionMemos` reads which memos a node counts. Calls written for 1.7.0 work as before. See [Promoted posts](#promoted-posts).
@@ -42,6 +48,7 @@ Version 1.7.0 supports chain hardfork 31 and Pixamind's new methods:
 
 ## Table of Contents
 
+- [What's new in 1.9.0](#whats-new-in-190)
 - [What's new in 1.8.0](#whats-new-in-180)
 - [What's new in 1.7.0](#whats-new-in-170)
 - [Installation](#installation)
@@ -62,6 +69,7 @@ Version 1.7.0 supports chain hardfork 31 and Pixamind's new methods:
   - [The reserve: every untouched copy at one price](#the-reserve-every-untouched-copy-at-one-price)
   - [Gifts and burns](#gifts-and-burns)
   - [Reading NFTs](#reading-nfts)
+  - [NFT notifications and history](#nft-notifications-and-history)
   - [NFT helpers](#nft-helpers)
   - [The nft operation](#the-nft-operation)
 - [Voting bar (hardfork 31)](#voting-bar-hardfork-31)
@@ -935,7 +943,7 @@ Returns account operation history.
 | `account` | `string` | Account name |
 | `from` | `number` | Start index (-1 for most recent) |
 | `limit` | `number` | Number of operations (max 1000) |
-| `operation_bitmask` | `[number, number]` | Optional: filter by operation types |
+| `operation_bitmask` | `utils.OperationBitmask` | Optional: filter by operation types, as `utils.makeBitMaskFilter` builds it |
 
 **Returns:** `Promise<[[number,` [`AppliedOperation`](#-appliedoperation-interface)`]]>`
 
@@ -1747,16 +1755,43 @@ for (const sub of subs) {
 
 #### `getAccountNotifications(options)`
 
-Get notifications for an account.
+The notifications of an account, newest first: what other accounts did that concerns it. The node keeps 90 days of them.
 
-**Returns:** `Promise<`[`Notifications[]`](#-notifications-interface)`>`
+| Option | Type | Description |
+|--------|------|-------------|
+| `account` | `string` | Account name |
+| `limit` | `number` | 1 to 100 (default 100) |
+| `min_score` | `number` | Leave out the notifications that weigh less: 0 to 100 (default 25) |
+| `last_id` | `string` | Paging: the `id` of the last notification of the previous page, passed as the string it came as |
+
+**Returns:** `Promise<`[`Notifications[]`](#-notifications-interface)` | null>`: `null`, not an empty list, when there is none.
 
 ```js
 const notifications = await client.pixamind.getAccountNotifications({
   account: "alice",
   limit: 50
+}) || [];
+
+// the next page
+const older = await client.pixamind.getAccountNotifications({
+  account: "alice",
+  limit: 50,
+  last_id: notifications[notifications.length - 1].id
 });
 ```
+
+| `type` | `msg` |
+|--------|-------|
+| `vote` | `@bob voted on your post ($0.05)` |
+| `reply`, `reply_comment` | `@bob replied to your post`, `@bob replied to your comment` |
+| `mention` | `@bob mentioned you and 2 others` |
+| `follow`, `reblog` | `@bob followed you`, `@bob reblogged your post` |
+| `nft_sold` | `@bob bought your copy 4 for 10.000 PXS` |
+| `nft_royalty` | `@eve paid you a royalty of 2.000 PXS on copy 4` |
+| `nft_transfer` | `@carol gave you copy 4 of an NFT` |
+| `new_community`, `set_role`, `set_props`, `set_title`, `mute_post`, `unmute_post`, `pin_post`, `unpin_post`, `flag_post`, `subscribe`, `error` | community events |
+
+The three NFT types are described in [NFT notifications and history](#nft-notifications-and-history).
 
 <details>
 <summary><strong>📤 Example Response</strong></summary>
@@ -1764,25 +1799,49 @@ const notifications = await client.pixamind.getAccountNotifications({
 ```js
 [
   {
-    id: 12345,
-    type: "vote",
+    id: "88418781923115009",
+    type: "nft_sold",
     score: 50,
-    date: "2024-01-15T12:30:00",
-    msg: "@bob voted on your post",
-    url: "@alice/my-post"
+    date: "2027-01-10T12:02:03",
+    msg: "@bob bought your copy 4 for 10.000 PXS",
+    url: "@alice/cat"
   },
   {
-    id: 12344,
-    type: "reply",
-    score: 100,
-    date: "2024-01-15T12:25:00",
-    msg: "@charlie replied to your post",
-    url: "@alice/my-post#@charlie/re-alice-my-post"
+    id: "88418775409360898",
+    type: "vote",
+    score: 75,
+    date: "2027-01-10T12:01:00",
+    msg: "@carol voted on your post ($1.78)",
+    url: "@alice/cat"
   }
 ]
 ```
 
 </details>
+
+---
+
+#### `getPostNotifications(options)`
+
+The notifications about one post, newest first: votes, replies, reblogs and, for a minted post, the sales, royalties and gifts of its copies. Options: `author`, `permlink`, and `limit`, `min_score`, `last_id` as above.
+
+**Returns:** `Promise<`[`Notifications[]`](#-notifications-interface)` | null>`
+
+```js
+const activity = await client.pixamind.getPostNotifications({ author: "alice", permlink: "cat" }) || [];
+```
+
+---
+
+#### `getUnreadNotifications(account, min_score?)`
+
+How many notifications an account has not read yet, and when it last marked them read.
+
+**Returns:** `Promise<{ lastread: string, unread: number }>`
+
+```js
+const { unread } = await client.pixamind.getUnreadNotifications("alice");
+```
 
 ---
 
@@ -2017,6 +2076,58 @@ Pixamind lists return `next_start` and `has_more`: pass `next_start` back as `st
 
 To check that a license text is the one minted, compare the `license_sha256` of `client.pixamind.getNftLicense(id)` with the chain's, from `client.nft.getNft(author, permlink)`.
 
+### NFT notifications and history
+
+**Notifications.** Pixamind tells an account about an NFT operation that concerns it and that it did not sign. They are notifications like the others, read with [`getAccountNotifications`](#getaccountnotificationsoptions), counted by `getUnreadNotifications`, and listed for the minted post by `getPostNotifications`:
+
+| Type | For | Message |
+|---|---|---|
+| `nft_sold` | the seller of a copy | `@bob bought your copy 4 for 10.000 PXS` |
+| `nft_royalty` | the creator of the NFT, when a resale pays a royalty | `@eve paid you a royalty of 2.000 PXS on copy 4` |
+| `nft_transfer` | the receiver of a gift | `@carol gave you copy 4 of an NFT` |
+
+A mint, an offer, its withdrawal and a burn notify nobody. The copies of one NFT that an account buys from, or gives to, the same account in one block make one notification, which counts them: `@bob bought 3 of your copies for 30.000 PXS`. `url` is the minted post, `@author/permlink`. Their `score` is 50, and an account that mutes the sender is not told.
+
+A node writes them when `features.nft_notifications` of `client.pixamind.getInfo()` is true. Pixamind 1.0.0 has no such field and writes none: there, the node's account history (below) is where a sale or a gift shows.
+
+```js
+import { isNftNotification, NFT_NOTIFICATION_TYPES } from "@pixagram/dpixa";
+
+const notifications = await client.pixamind.getAccountNotifications({ account: "alice" }) || [];
+const aboutNfts = notifications.filter(isNftNotification);
+// NFT_NOTIFICATION_TYPES: ["nft_sold", "nft_royalty", "nft_transfer"]
+```
+
+**An account's NFT history.** Two sources give it:
+
+| | `client.database.getAccountHistory(account, …, nftOnly)` | `client.pixamind.getNftHistory({ account })` |
+|---|---|---|
+| Comes from | the node's account history | Pixamind |
+| Holds | every NFT operation the node files under the account | the events the account took part in: what it signed, the copies it was given, the copies it sold |
+| A purchase is | `nft` (the `nft_buy` action), `nft_sold`, and `nft_royalty` when a royalty is paid | one `sale` entry, with `seller`, `price` and `royalty` |
+| Paging | `from` and `limit` | `start`, with `next_start` |
+
+The node files each operation under the accounts it concerns:
+
+| Operation | Filed under |
+|---|---|
+| `nft` (37): a mint, an offer, its withdrawal, a purchase | the account that signed it |
+| `nft` (37): a gift | the giver and the receiver (`null` for a burn) |
+| `nft_sold` (93) | the seller, the buyer and the creator of the NFT |
+| `nft_royalty` (94) | the creator and the seller |
+
+```js
+// from the node: the operations themselves
+const op = utils.operationOrders;
+const nftOnly = utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty]);
+const operations = await client.database.getAccountHistory("alice", -1, 100, nftOnly);
+
+// from Pixamind: one entry for each event, newest first
+const { history, next_start } = await client.pixamind.getNftHistory({ account: "alice", limit: 50 });
+```
+
+A sale of a copy between two other accounts is in the creator's account history on the node (`nft_sold`, and `nft_royalty` with what it paid the creator), not in the creator's `getNftHistory({ account })`. `getNftHistory({ nft })` lists every sale of the NFT.
+
 ### NFT helpers
 
 ```js
@@ -2093,7 +2204,7 @@ A purchase produces two virtual operations:
 | 93 | `nft_sold` | `seller`, `buyer`, `author`, `permlink`, `edition` (the copy sold; for a purchase from the reserve, the copy the buyer got), `price`, `royalty` (zero when the creator sold) |
 | 94 | `nft_royalty` | `creator`, `seller`, `buyer`, `permlink`, `edition`, `royalty`; only when a royalty was paid |
 
-An account's NFT activity, from its history:
+An account's NFT operations, from the node's account history (the accounts each operation is filed under: [NFT notifications and history](#nft-notifications-and-history)):
 
 ```js
 const op = utils.operationOrders;
@@ -3655,16 +3766,16 @@ interface CommunityDetail {
 <details>
 <summary><strong>📋 <a id="-notifications-interface"></a>Notifications Interface</strong></summary>
 
-Returned by: [`pixamind.getAccountNotifications()`](#getaccountnotificationsoptions)
+Returned by: [`pixamind.getAccountNotifications()`](#getaccountnotificationsoptions), [`pixamind.getPostNotifications()`](#getpostnotificationsoptions)
 
 ```typescript
 interface Notifications {
-  id: number;
-  type: string;      // "vote", "reply", "mention", "follow", "reblog", etc.
-  score: number;
+  id: string;        // more digits than a number keeps; pass it back as `last_id` as it came
+  type: string;      // "vote", "reply", "mention", "follow", "reblog", "nft_sold", "nft_royalty", "nft_transfer", ... (NotificationType)
+  score: number;     // 0 to 100
   date: string;
-  msg: string;
-  url: string;
+  msg: string;       // in English, starting with the sender: "@bob followed you"
+  url: string;       // "@author/permlink", "c/community" or "@account"
 }
 ```
 

@@ -6,7 +6,7 @@
 
 # Interface: CommunityQuery
 
-Defined in: [helpers/pixamind.ts:96](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L96)
+Defined in: [helpers/pixamind.ts:97](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L97)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [helpers/pixamind.ts:96](https://github.com/pixagram-blockchain/pixa
 
 > **name**: `string`
 
-Defined in: [helpers/pixamind.ts:97](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L97)
+Defined in: [helpers/pixamind.ts:98](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L98)
 
 ***
 
@@ -22,4 +22,4 @@ Defined in: [helpers/pixamind.ts:97](https://github.com/pixagram-blockchain/pixa
 
 > **observer**: `string`
 
-Defined in: [helpers/pixamind.ts:98](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L98)
+Defined in: [helpers/pixamind.ts:99](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L99)

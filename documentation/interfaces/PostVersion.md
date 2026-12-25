@@ -6,7 +6,7 @@
 
 # Interface: PostVersion
 
-Defined in: [chain/pixamind.ts:198](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L198)
+Defined in: [chain/pixamind.ts:248](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L248)
 
 One version of a post or comment (`pixamind_content.get_post_history`).
 
@@ -16,7 +16,7 @@ One version of a post or comment (`pixamind_content.get_post_history`).
 
 > **block\_num**: `number`
 
-Defined in: [chain/pixamind.ts:200](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L200)
+Defined in: [chain/pixamind.ts:250](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L250)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [chain/pixamind.ts:200](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **body?**: `string`
 
-Defined in: [chain/pixamind.ts:209](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L209)
+Defined in: [chain/pixamind.ts:259](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L259)
 
 Left out with `bodies: false`.
 
@@ -34,7 +34,7 @@ Left out with `bodies: false`.
 
 > **changed**: `string`[]
 
-Defined in: [chain/pixamind.ts:206](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L206)
+Defined in: [chain/pixamind.ts:256](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L256)
 
 Fields this version changed: `title`, `body`, `json_metadata`.
 
@@ -44,7 +44,7 @@ Fields this version changed: `title`, `body`, `json_metadata`.
 
 > **created**: `boolean`
 
-Defined in: [chain/pixamind.ts:204](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L204)
+Defined in: [chain/pixamind.ts:254](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L254)
 
 True for the creation, false for an edit.
 
@@ -54,7 +54,7 @@ True for the creation, false for an edit.
 
 > **json\_metadata**: `string`
 
-Defined in: [chain/pixamind.ts:210](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L210)
+Defined in: [chain/pixamind.ts:260](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L260)
 
 ***
 
@@ -62,7 +62,7 @@ Defined in: [chain/pixamind.ts:210](https://github.com/pixagram-blockchain/pixac
 
 > **op\_id**: `string`
 
-Defined in: [chain/pixamind.ts:202](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L202)
+Defined in: [chain/pixamind.ts:252](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L252)
 
 ***
 
@@ -70,7 +70,7 @@ Defined in: [chain/pixamind.ts:202](https://github.com/pixagram-blockchain/pixac
 
 > **timestamp**: `string`
 
-Defined in: [chain/pixamind.ts:201](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L201)
+Defined in: [chain/pixamind.ts:251](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L251)
 
 ***
 
@@ -78,7 +78,7 @@ Defined in: [chain/pixamind.ts:201](https://github.com/pixagram-blockchain/pixac
 
 > **title**: `string`
 
-Defined in: [chain/pixamind.ts:207](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L207)
+Defined in: [chain/pixamind.ts:257](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L257)
 
 ***
 
@@ -86,4 +86,4 @@ Defined in: [chain/pixamind.ts:207](https://github.com/pixagram-blockchain/pixac
 
 > **version**: `number`
 
-Defined in: [chain/pixamind.ts:199](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L199)
+Defined in: [chain/pixamind.ts:249](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L249)

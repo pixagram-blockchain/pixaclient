@@ -6,7 +6,7 @@
 
 # Interface: PixamindNft
 
-Defined in: [chain/pixamind.ts:101](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L101)
+Defined in: [chain/pixamind.ts:151](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L151)
 
 An NFT with its terms and the market summary an NFT page needs.
 
@@ -20,7 +20,7 @@ An NFT with its terms and the market summary an NFT page needs.
 
 > **author**: `string`
 
-Defined in: [chain/pixamind.ts:46](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L46)
+Defined in: [chain/pixamind.ts:96](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L96)
 
 #### Inherited from
 
@@ -32,7 +32,7 @@ Defined in: [chain/pixamind.ts:46](https://github.com/pixagram-blockchain/pixacl
 
 > **burned**: `number`
 
-Defined in: [chain/pixamind.ts:111](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L111)
+Defined in: [chain/pixamind.ts:161](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L161)
 
 Copies given to `null`.
 
@@ -42,7 +42,7 @@ Copies given to `null`.
 
 > **copies**: `number`
 
-Defined in: [chain/pixamind.ts:103](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L103)
+Defined in: [chain/pixamind.ts:153](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L153)
 
 Number of copies (the same as `editions`).
 
@@ -52,7 +52,7 @@ Number of copies (the same as `editions`).
 
 > **editions**: `number`
 
-Defined in: [chain/pixamind.ts:51](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L51)
+Defined in: [chain/pixamind.ts:101](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L101)
 
 #### Inherited from
 
@@ -64,7 +64,7 @@ Defined in: [chain/pixamind.ts:51](https://github.com/pixagram-blockchain/pixacl
 
 > `optional` **floor?**: `object`
 
-Defined in: [chain/pixamind.ts:123](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L123)
+Defined in: [chain/pixamind.ts:173](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L173)
 
 The lowest price a copy can be bought at now, how many copies sell at it, and the ids to buy
 them with (at most 100; `@author/permlink/0` is the reserve, which gives `reserve_offer.next`).
@@ -87,7 +87,7 @@ them with (at most 100; `@author/permlink/0` is the reserve, which gives `reserv
 
 > **for\_sale**: `number`
 
-Defined in: [chain/pixamind.ts:105](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L105)
+Defined in: [chain/pixamind.ts:155](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L155)
 
 Copies that can be bought now: each copy offered on its own, plus the whole reserve while offered.
 
@@ -97,7 +97,7 @@ Copies that can be bought now: each copy offered on its own, plus the whole rese
 
 > **held\_by\_creator**: `number`
 
-Defined in: [chain/pixamind.ts:113](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L113)
+Defined in: [chain/pixamind.ts:163](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L163)
 
 Copies the creator still holds: the reserve, plus copies offered on their own or got back.
 
@@ -107,7 +107,7 @@ Copies the creator still holds: the reserve, plus copies offered on their own or
 
 > `optional` **last\_sale?**: `object`
 
-Defined in: [chain/pixamind.ts:125](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L125)
+Defined in: [chain/pixamind.ts:175](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L175)
 
 The most recent sale of any copy.
 
@@ -129,7 +129,7 @@ The most recent sale of any copy.
 
 > **license\_sha256**: `string`
 
-Defined in: [chain/pixamind.ts:60](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L60)
+Defined in: [chain/pixamind.ts:110](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L110)
 
 SHA-256 of the license text, as the chain keeps it.
 
@@ -143,7 +143,7 @@ SHA-256 of the license text, as the chain keeps it.
 
 > **license\_size**: `number`
 
-Defined in: [chain/pixamind.ts:58](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L58)
+Defined in: [chain/pixamind.ts:108](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L108)
 
 Bytes of the license text; the text itself: [PixamindAPI.getNftLicense](../classes/PixamindAPI.md#getnftlicense).
 
@@ -157,7 +157,7 @@ Bytes of the license text; the text itself: [PixamindAPI.getNftLicense](../class
 
 > **listed**: `number`
 
-Defined in: [chain/pixamind.ts:107](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L107)
+Defined in: [chain/pixamind.ts:157](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L157)
 
 Copies offered on their own.
 
@@ -167,7 +167,7 @@ Copies offered on their own.
 
 > **mint\_block**: `number`
 
-Defined in: [chain/pixamind.ts:50](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L50)
+Defined in: [chain/pixamind.ts:100](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L100)
 
 #### Inherited from
 
@@ -179,7 +179,7 @@ Defined in: [chain/pixamind.ts:50](https://github.com/pixagram-blockchain/pixacl
 
 > **mint\_fee**: `string`
 
-Defined in: [chain/pixamind.ts:56](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L56)
+Defined in: [chain/pixamind.ts:106](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L106)
 
 #### Inherited from
 
@@ -191,7 +191,7 @@ Defined in: [chain/pixamind.ts:56](https://github.com/pixagram-blockchain/pixacl
 
 > **minted**: `string`
 
-Defined in: [chain/pixamind.ts:49](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L49)
+Defined in: [chain/pixamind.ts:99](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L99)
 
 Mint time, e.g. `2027-01-10T12:02:03`.
 
@@ -205,7 +205,7 @@ Mint time, e.g. `2027-01-10T12:02:03`.
 
 > **nft\_id**: `string`
 
-Defined in: [chain/pixamind.ts:45](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L45)
+Defined in: [chain/pixamind.ts:95](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L95)
 
 `@author/permlink/0`
 
@@ -219,7 +219,7 @@ Defined in: [chain/pixamind.ts:45](https://github.com/pixagram-blockchain/pixacl
 
 > **permlink**: `string`
 
-Defined in: [chain/pixamind.ts:47](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L47)
+Defined in: [chain/pixamind.ts:97](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L97)
 
 #### Inherited from
 
@@ -231,7 +231,7 @@ Defined in: [chain/pixamind.ts:47](https://github.com/pixagram-blockchain/pixacl
 
 > **post\_exists**: `boolean`
 
-Defined in: [chain/pixamind.ts:62](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L62)
+Defined in: [chain/pixamind.ts:112](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L112)
 
 False when the minted post was removed from Pixamind's index.
 
@@ -245,7 +245,7 @@ False when the minted post was removed from Pixamind's index.
 
 > **reserve**: `number`
 
-Defined in: [chain/pixamind.ts:109](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L109)
+Defined in: [chain/pixamind.ts:159](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L159)
 
 Copies in the creator's reserve: never left the creator, no offer of their own.
 
@@ -255,7 +255,7 @@ Copies in the creator's reserve: never left the creator, no offer of their own.
 
 > `optional` **reserve\_offer?**: [`PixamindNftEdition`](PixamindNftEdition.md)
 
-Defined in: [chain/pixamind.ts:118](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L118)
+Defined in: [chain/pixamind.ts:168](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L168)
 
 The reserve offer, when copy 0 can be bought now.
 
@@ -265,7 +265,7 @@ The reserve offer, when copy 0 can be bought now.
 
 > **royalties**: `string`
 
-Defined in: [chain/pixamind.ts:116](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L116)
+Defined in: [chain/pixamind.ts:166](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L166)
 
 ***
 
@@ -273,7 +273,7 @@ Defined in: [chain/pixamind.ts:116](https://github.com/pixagram-blockchain/pixac
 
 > **royalty**: `number`
 
-Defined in: [chain/pixamind.ts:53](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L53)
+Defined in: [chain/pixamind.ts:103](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L103)
 
 Basis points of each later sale paid to the creator.
 
@@ -287,7 +287,7 @@ Basis points of each later sale paid to the creator.
 
 > **royalty\_percent**: `string`
 
-Defined in: [chain/pixamind.ts:55](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L55)
+Defined in: [chain/pixamind.ts:105](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L105)
 
 The royalty as a percentage with two decimals, e.g. `"10.00"`.
 
@@ -301,7 +301,7 @@ The royalty as a percentage with two decimals, e.g. `"10.00"`.
 
 > **sales**: `number`
 
-Defined in: [chain/pixamind.ts:114](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L114)
+Defined in: [chain/pixamind.ts:164](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L164)
 
 ***
 
@@ -309,4 +309,4 @@ Defined in: [chain/pixamind.ts:114](https://github.com/pixagram-blockchain/pixac
 
 > **volume**: `string`
 
-Defined in: [chain/pixamind.ts:115](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L115)
+Defined in: [chain/pixamind.ts:165](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L165)

@@ -1,5 +1,5 @@
-/*! @pixagram/dpixa 1.8.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
-import "./chunks/chunk-F53R56NO.mjs";
+/*! @pixagram/dpixa 1.9.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+import "./chunks/chunk-5ZBSTJVZ.mjs";
 import {
   Memo,
   NETWORK_ID,
@@ -8,7 +8,7 @@ import {
   Signature,
   Types,
   cryptoUtils
-} from "./chunks/chunk-LRM2QUNS.mjs";
+} from "./chunks/chunk-NK2LUHSY.mjs";
 import {
   AccountByKeyAPI,
   Asset,
@@ -31,6 +31,7 @@ import {
   NFT_MINT_FEE_PER_EDITION,
   NFT_NEVER_EXPIRES,
   NFT_NEVER_EXPIRES_AS_WRITTEN,
+  NFT_NOTIFICATION_TYPES,
   NFT_RESERVE,
   NftAPI,
   PROMOTION_MEMO_ADDRESS,
@@ -47,6 +48,7 @@ import {
   getVests,
   getVotingManaRegenerationSeconds,
   isNftId,
+  isNftNotification,
   nftActionName,
   nftMintFee,
   nftRoyalty,
@@ -60,7 +62,7 @@ import {
   toNftAction,
   utf8ByteLength,
   utils_exports
-} from "./chunks/chunk-2PWXDHV3.mjs";
+} from "./chunks/chunk-YINNKFV2.mjs";
 export {
   AccountByKeyAPI,
   Asset,
@@ -85,6 +87,7 @@ export {
   NFT_MINT_FEE_PER_EDITION,
   NFT_NEVER_EXPIRES,
   NFT_NEVER_EXPIRES_AS_WRITTEN,
+  NFT_NOTIFICATION_TYPES,
   NFT_RESERVE,
   NftAPI,
   PROMOTION_MEMO_ADDRESS,
@@ -106,6 +109,7 @@ export {
   getVests,
   getVotingManaRegenerationSeconds,
   isNftId,
+  isNftNotification,
   nftActionName,
   nftMintFee,
   nftRoyalty,

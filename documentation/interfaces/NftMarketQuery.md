@@ -6,7 +6,7 @@
 
 # Interface: NftMarketQuery
 
-Defined in: [helpers/pixamind.ts:76](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L76)
+Defined in: [helpers/pixamind.ts:77](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L77)
 
 Query of `pixamind_nft.list_market`.
 
@@ -16,7 +16,7 @@ Query of `pixamind_nft.list_market`.
 
 > `optional` **creator?**: `string`
 
-Defined in: [helpers/pixamind.ts:80](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L80)
+Defined in: [helpers/pixamind.ts:81](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L81)
 
 Keep one creator's NFTs.
 
@@ -26,7 +26,7 @@ Keep one creator's NFTs.
 
 > `optional` **limit?**: `number`
 
-Defined in: [helpers/pixamind.ts:81](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L81)
+Defined in: [helpers/pixamind.ts:82](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L82)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: [helpers/pixamind.ts:81](https://github.com/pixagram-blockchain/pixa
 
 > `optional` **sort?**: `"price"` \| `"recent"`
 
-Defined in: [helpers/pixamind.ts:78](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L78)
+Defined in: [helpers/pixamind.ts:79](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L79)
 
 `recent`: latest offers first (the default). `price`: cheapest first.
 
@@ -44,4 +44,4 @@ Defined in: [helpers/pixamind.ts:78](https://github.com/pixagram-blockchain/pixa
 
 > `optional` **start?**: `string`
 
-Defined in: [helpers/pixamind.ts:82](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L82)
+Defined in: [helpers/pixamind.ts:83](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L83)

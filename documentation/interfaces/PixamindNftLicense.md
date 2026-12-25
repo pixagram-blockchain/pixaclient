@@ -6,7 +6,7 @@
 
 # Interface: PixamindNftLicense
 
-Defined in: [chain/pixamind.ts:170](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L170)
+Defined in: [chain/pixamind.ts:220](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L220)
 
 The full license text of an NFT (`get_license`).
 
@@ -16,7 +16,7 @@ The full license text of an NFT (`get_license`).
 
 > **license**: `string`
 
-Defined in: [chain/pixamind.ts:172](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L172)
+Defined in: [chain/pixamind.ts:222](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L222)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [chain/pixamind.ts:172](https://github.com/pixagram-blockchain/pixac
 
 > **license\_sha256**: `string`
 
-Defined in: [chain/pixamind.ts:174](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L174)
+Defined in: [chain/pixamind.ts:224](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L224)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [chain/pixamind.ts:174](https://github.com/pixagram-blockchain/pixac
 
 > **license\_size**: `number`
 
-Defined in: [chain/pixamind.ts:173](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L173)
+Defined in: [chain/pixamind.ts:223](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L223)
 
 ***
 
@@ -40,4 +40,4 @@ Defined in: [chain/pixamind.ts:173](https://github.com/pixagram-blockchain/pixac
 
 > **nft\_id**: `string`
 
-Defined in: [chain/pixamind.ts:171](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L171)
+Defined in: [chain/pixamind.ts:221](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L221)

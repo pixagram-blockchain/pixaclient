@@ -2907,10 +2907,22 @@ declare module 'dpixa/src/utils' {
 	    nft_royalty: number;
 	};
 	/**
-	 * Make bitmask filter to be used with getAccountHistory call
-	 * @param allowedOperations Array of operations index numbers
+	 * The filter of `getAccountHistory`: one bit for each operation number, the operations 0 to 63 in
+	 * the first half and 64 to 127 in the second. {@link makeBitMaskFilter} writes each half as a
+	 * decimal string (a half can exceed what a JavaScript number holds) and null where it selects
+	 * nothing; the node reads both, and plain numbers too.
 	 */
-	export function makeBitMaskFilter(allowedOperations: number[]): (string | null)[];
+	export type OperationBitmask = [string | number | null, string | number | null];
+	/**
+	 * Make bitmask filter to be used with getAccountHistory call
+	 * @param allowedOperations Array of operations index numbers ({@link operationOrders})
+	 * @example
+	 * // an account's NFT operations: what it signed, the copies it was given, the sales of its copies and NFTs
+	 * const op = utils.operationOrders
+	 * const nftOnly = utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty])
+	 * const history = await client.database.getAccountHistory('alice', -1, 100, nftOnly)
+	 */
+	export function makeBitMaskFilter(allowedOperations: number[]): [string | null, string | null];
 
 }
 declare module 'dpixa/src/helpers/blockchain' {
@@ -3040,13 +3052,55 @@ declare module 'dpixa/src/chain/pixamind' {
 	    team?: string[];
 	    admins?: string[];
 	}
+	/**
+	 * The notification types of an NFT (hardfork 31). A node writes them when
+	 * `features.nft_notifications` of {@link PixamindAPI.getInfo} is true; Pixamind 1.0.0 has no such
+	 * field and writes none. An account is told about an NFT operation that concerns it and that it did
+	 * not sign:
+	 *
+	 * - `nft_sold`, for the seller: `@bob bought your copy 4 for 10.000 PXS`
+	 * - `nft_royalty`, for the creator of the NFT, when a resale pays a royalty:
+	 *   `@eve paid you a royalty of 2.000 PXS on copy 4`
+	 * - `nft_transfer`, for the receiver of a gift: `@carol gave you copy 4 of an NFT`
+	 *
+	 * The copies of one NFT that an account buys from, or gives to, the same account in one block make
+	 * one notification, which counts them (`@bob bought 3 of your copies for 30.000 PXS`). `url` is the
+	 * minted post; the copies, prices and royalties are in {@link PixamindAPI.getNftHistory} of that
+	 * NFT.
+	 */
+	export const NFT_NOTIFICATION_TYPES: readonly ["nft_sold", "nft_royalty", "nft_transfer"];
+	/** Type of a notification about an NFT. */
+	export type NftNotificationType = typeof NFT_NOTIFICATION_TYPES[number];
+	/** The notification types a node writes today (`type` of {@link Notifications}). */
+	export type NotificationType = 'new_community' | 'set_role' | 'set_props' | 'set_title' | 'mute_post' | 'unmute_post' | 'pin_post' | 'unpin_post' | 'flag_post' | 'error' | 'subscribe' | 'reply' | 'reply_comment' | 'reblog' | 'follow' | 'mention' | 'vote' | NftNotificationType;
+	/**
+	 * One notification of `bridge.account_notifications` or `bridge.post_notifications`: something
+	 * another account did that concerns this one.
+	 */
 	export interface Notifications {
-	    id: number;
+	    /** Sorts with the time of the notification. A string: the number exceeds 2^53. */
+	    id: string;
+	    /** One of {@link NotificationType}; a node newer than this library can write others. */
 	    type: string;
+	    /** 0 to 100: how much the notification weighs (the sender's reputation, the value of a vote; 50 for an NFT). */
 	    score: number;
+	    /** Time of the notification, e.g. `2027-01-10T12:02:03`. */
 	    date: string;
+	    /** The message in English, starting with the sender: `@bob voted on your post ($0.05)`. */
 	    msg: string;
+	    /** What it is about: a post (`@author/permlink`), a community (`c/name`) or an account (`@name`). */
 	    url: string;
+	}
+	/** Whether a notification is about an NFT: a sale, a royalty or a gift ({@link NFT_NOTIFICATION_TYPES}). */
+	export const isNftNotification: (notification: {
+	    type: string;
+	}) => boolean;
+	/** What `bridge.unread_notifications` answers. */
+	export interface UnreadNotifications {
+	    /** When the account last marked its notifications read, e.g. `2027-01-10 12:02:03`. */
+	    lastread: string;
+	    /** Notifications since then, of the last 90 days, that weigh at least `min_score`. */
+	    unread: number;
 	}
 	/**
 	 * A page of a Pixamind list: pass `next_start` back as `start` to get the next page (treat it as
@@ -3547,6 +3601,7 @@ declare module 'dpixa/src/helpers/database' {
 	import { AppliedOperation } from 'dpixa/src/chain/operation';
 	import { SignedTransaction } from 'dpixa/src/chain/transaction';
 	import { Client } from 'dpixa/src/client';
+	import type { OperationBitmask } from 'dpixa/src/utils';
 	/**
 	 * Possible categories for `get_discussions_by_*`.
 	 */
@@ -3674,8 +3729,14 @@ declare module 'dpixa/src/helpers/database' {
 	     *   op.fill_order,
 	     *   op.claim_reward_balance,
 	     * ])
+	     * @example
+	     * // The NFT operations of an account. The node files `nft` (37) under the account that signed it
+	     * // and under the receiver of a gift, `nft_sold` (93) under the seller, the buyer and the creator
+	     * // of the NFT, and `nft_royalty` (94) under the creator and the seller.
+	     * const nftOnly = dpixa.utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty])
+	     * const history = await client.database.getAccountHistory('alice', -1, 100, nftOnly)
 	     */
-	    getAccountHistory(account: string, from: number, limit: number, operation_bitmask?: [number, number]): Promise<[[number, AppliedOperation]]>;
+	    getAccountHistory(account: string, from: number, limit: number, operation_bitmask?: OperationBitmask): Promise<[[number, AppliedOperation]]>;
 	    /**
 	     * Verify signed transaction.
 	     */
@@ -3941,7 +4002,7 @@ declare module 'dpixa/src/helpers/pixamind' {
 	 */
 	import { Account } from 'dpixa/src/chain/account';
 	import { Discussion } from 'dpixa/src/chain/comment';
-	import { CommunityDetail, ContentMetadata, Notifications, PixamindNft, PixamindNftEdition, PixamindNftEvent, PixamindNftLicense, PixamindOwnedNft, PixamindPage, PostHistory, Promotions } from 'dpixa/src/chain/pixamind';
+	import { CommunityDetail, ContentMetadata, Notifications, PixamindNft, PixamindNftEdition, PixamindNftEvent, PixamindNftLicense, PixamindOwnedNft, PixamindPage, PostHistory, Promotions, UnreadNotifications } from 'dpixa/src/chain/pixamind';
 	import { Client } from 'dpixa/src/client';
 	export interface PostsQuery {
 	    /**
@@ -4021,10 +4082,29 @@ declare module 'dpixa/src/helpers/pixamind' {
 	    name: string;
 	    observer: string;
 	}
+	/** Query of `bridge.account_notifications`. */
 	export interface AccountNotifsQuery {
 	    account: Account['name'];
-	    limit: number;
-	    type?: 'new_community' | 'pin_post';
+	    /** 1 to 100, default 100. */
+	    limit?: number;
+	    /** Leave out the notifications that weigh less: 0 to 100, default 25. */
+	    min_score?: number;
+	    /**
+	     * Paging: the `id` of the last notification of the previous page. Pass the string as it came:
+	     * an id exceeds 2^53, and as a JavaScript number it would lose its last digits.
+	     */
+	    last_id?: string | number;
+	}
+	/** Query of `bridge.post_notifications`: the notifications about one post. */
+	export interface PostNotifsQuery {
+	    author: Account['name'];
+	    permlink: string;
+	    /** 1 to 100, default 100. */
+	    limit?: number;
+	    /** 0 to 100, default 25. */
+	    min_score?: number;
+	    /** Paging, as in {@link AccountNotifsQuery}. */
+	    last_id?: string | number;
 	}
 	export interface ListCommunitiesQuery {
 	    /**
@@ -4077,10 +4157,22 @@ declare module 'dpixa/src/helpers/pixamind' {
 	     */
 	    listAllSubscriptions(account: Account['name'] | object): Promise<Discussion[]>;
 	    /**
-	     * Get particular account notifications feed
+	     * The notifications of an account, newest first: votes, replies, follows, reblogs, mentions,
+	     * community events and, for NFTs, sales, royalties and gifts ({@link NFT_NOTIFICATION_TYPES}).
+	     * The node keeps 90 days of them, and answers `null`, not an empty list, when there is none.
 	     * @param options
 	     */
-	    getAccountNotifications(options?: AccountNotifsQuery): Promise<Notifications[]>;
+	    getAccountNotifications(options?: AccountNotifsQuery): Promise<Notifications[] | null>;
+	    /**
+	     * The notifications about one post, newest first; `null` when there is none. For a minted post
+	     * they include what happened to its copies: sales, royalties and gifts.
+	     */
+	    getPostNotifications(options: PostNotifsQuery): Promise<Notifications[] | null>;
+	    /**
+	     * How many notifications an account has not read yet, and when it last marked them read.
+	     * @param min_score Leave out the notifications that weigh less: 0 to 100, default 25.
+	     */
+	    getUnreadNotifications(account: Account['name'], min_score?: number): Promise<UnreadNotifications>;
 	    /**
 	     * List all available communities on pixamind
 	     * @param options
