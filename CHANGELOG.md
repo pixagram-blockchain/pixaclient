@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.9.0 — 2026-12-25
+
+NFT sales, royalties and gifts in notifications, and the filter of an account's history in
+TypeScript. Nothing that worked in 1.8.0 changes at run time; the type changes are listed under
+Breaking (types only).
+
+### Notifications
+
+- Pixamind tells the accounts an NFT operation concerns: the seller of a copy (`nft_sold`), the
+  creator who is paid a royalty (`nft_royalty`) and the receiver of a gift (`nft_transfer`). They
+  are notifications like the others, so `client.pixamind.getAccountNotifications` returns them from
+  a node that writes them: `features.nft_notifications` of `client.pixamind.getInfo()` says so, and
+  Pixamind 1.0.0 writes none.
+- `NFT_NOTIFICATION_TYPES` lists the three types and `isNftNotification(notification)` tells them
+  from the others. `NotificationType` lists the types a node writes today.
+- `client.pixamind.getPostNotifications({ author, permlink })`: the notifications about one post;
+  for a minted post, the sales, royalties and gifts of its copies.
+- `client.pixamind.getUnreadNotifications(account, min_score?)`: how many are unread, and since when.
+- `AccountNotifsQuery` takes `min_score` and `last_id`, and `limit` is optional. `last_id` is the
+  `id` of the last notification of the previous page, passed as the string it came as: an id has
+  more digits than a JavaScript number keeps.
+
+### Account history
+
+- `client.database.getAccountHistory` takes the filter `utils.makeBitMaskFilter` returns
+  (`utils.OperationBitmask`). In TypeScript the two did not fit: the documented way to read an
+  account's NFT operations, `getAccountHistory(account, -1, 100, makeBitMaskFilter([op.nft,
+  op.nft_sold, op.nft_royalty]))`, needed a cast. What is sent is unchanged.
+
+### Breaking (types only)
+
+- `Notifications.id` is a `string`, as the node always answered it; it was typed `number`.
+- `AccountNotifsQuery.type` is removed: the node refuses the parameter.
+- `getAccountNotifications` resolves to `Notifications[] | null`: the node answers `null`, not an
+  empty list, for an account without notifications.
+
+### Documentation
+
+- README: the notification types with their messages, the three notification methods, and a
+  section on NFT notifications and on an account's NFT history: the accounts the node files each
+  NFT operation under, and what `getNftHistory({ account })` holds.
+- `docs/` and `documentation/` regenerated.
+
 ## 1.8.0 — 2026-12-20
 
 The memo of a promotion is the post's address, with the category the post was posted in:

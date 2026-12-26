@@ -6,7 +6,7 @@
 
 # Interface: PostHistory
 
-Defined in: [chain/pixamind.ts:214](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L214)
+Defined in: [chain/pixamind.ts:264](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L264)
 
 The recorded versions of a post or comment, oldest first.
 
@@ -16,7 +16,7 @@ The recorded versions of a post or comment, oldest first.
 
 > **author**: `string`
 
-Defined in: [chain/pixamind.ts:215](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L215)
+Defined in: [chain/pixamind.ts:265](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L265)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [chain/pixamind.ts:215](https://github.com/pixagram-blockchain/pixac
 
 > **complete**: `boolean`
 
-Defined in: [chain/pixamind.ts:219](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L219)
+Defined in: [chain/pixamind.ts:269](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L269)
 
 False when the history only starts partway (the post predates the recording).
 
@@ -34,7 +34,7 @@ False when the history only starts partway (the post predates the recording).
 
 > **permlink**: `string`
 
-Defined in: [chain/pixamind.ts:216](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L216)
+Defined in: [chain/pixamind.ts:266](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L266)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [chain/pixamind.ts:216](https://github.com/pixagram-blockchain/pixac
 
 > **total**: `number`
 
-Defined in: [chain/pixamind.ts:217](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L217)
+Defined in: [chain/pixamind.ts:267](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L267)
 
 ***
 
@@ -50,4 +50,4 @@ Defined in: [chain/pixamind.ts:217](https://github.com/pixagram-blockchain/pixac
 
 > **versions**: [`PostVersion`](PostVersion.md)[]
 
-Defined in: [chain/pixamind.ts:220](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L220)
+Defined in: [chain/pixamind.ts:270](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L270)

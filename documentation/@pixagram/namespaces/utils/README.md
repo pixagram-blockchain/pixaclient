@@ -11,6 +11,10 @@
 - [EventEmitterLike](interfaces/EventEmitterLike.md)
 - [WitnessProps](interfaces/WitnessProps.md)
 
+## Type Aliases
+
+- [OperationBitmask](type-aliases/OperationBitmask.md)
+
 ## Variables
 
 - [operationOrders](variables/operationOrders.md)

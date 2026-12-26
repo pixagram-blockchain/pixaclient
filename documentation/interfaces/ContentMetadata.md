@@ -6,7 +6,7 @@
 
 # Interface: ContentMetadata
 
-Defined in: [chain/pixamind.ts:178](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L178)
+Defined in: [chain/pixamind.ts:228](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L228)
 
 Metadata of a post (`pixamind_content.get_content_metadata`). A field that does not apply is left out.
 
@@ -16,7 +16,7 @@ Metadata of a post (`pixamind_content.get_content_metadata`). A field that does 
 
 > **author**: `string`
 
-Defined in: [chain/pixamind.ts:179](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L179)
+Defined in: [chain/pixamind.ts:229](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L229)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [chain/pixamind.ts:179](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **category?**: `string`
 
-Defined in: [chain/pixamind.ts:182](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L182)
+Defined in: [chain/pixamind.ts:232](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L232)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [chain/pixamind.ts:182](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **community?**: `string`
 
-Defined in: [chain/pixamind.ts:183](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L183)
+Defined in: [chain/pixamind.ts:233](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L233)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [chain/pixamind.ts:183](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **content?**: `object`
 
-Defined in: [chain/pixamind.ts:188](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L188)
+Defined in: [chain/pixamind.ts:238](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L238)
 
 Format, app, tags, license and, for an artwork, the picture's size, read from json_metadata and the body.
 
@@ -54,7 +54,7 @@ Format, app, tags, license and, for an artwork, the picture's size, read from js
 
 > **created**: `string`
 
-Defined in: [chain/pixamind.ts:184](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L184)
+Defined in: [chain/pixamind.ts:234](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L234)
 
 ***
 
@@ -62,7 +62,7 @@ Defined in: [chain/pixamind.ts:184](https://github.com/pixagram-blockchain/pixac
 
 > **depth**: `number`
 
-Defined in: [chain/pixamind.ts:181](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L181)
+Defined in: [chain/pixamind.ts:231](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L231)
 
 ***
 
@@ -70,7 +70,7 @@ Defined in: [chain/pixamind.ts:181](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **nft?**: [`PixamindNft`](PixamindNft.md)
 
-Defined in: [chain/pixamind.ts:194](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L194)
+Defined in: [chain/pixamind.ts:244](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L244)
 
 Terms and market summary, when the post is minted.
 
@@ -80,7 +80,7 @@ Terms and market summary, when the post is minted.
 
 > **permlink**: `string`
 
-Defined in: [chain/pixamind.ts:180](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L180)
+Defined in: [chain/pixamind.ts:230](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L230)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: [chain/pixamind.ts:180](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **promoted?**: `string`
 
-Defined in: [chain/pixamind.ts:190](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L190)
+Defined in: [chain/pixamind.ts:240](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L240)
 
 Total burned to promote the post, e.g. `"1.750 PXS"`; only when something was.
 
@@ -98,7 +98,7 @@ Total burned to promote the post, e.g. `"1.750 PXS"`; only when something was.
 
 > `optional` **title?**: `string`
 
-Defined in: [chain/pixamind.ts:186](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L186)
+Defined in: [chain/pixamind.ts:236](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L236)
 
 ***
 
@@ -106,7 +106,7 @@ Defined in: [chain/pixamind.ts:186](https://github.com/pixagram-blockchain/pixac
 
 > **updated**: `string`
 
-Defined in: [chain/pixamind.ts:185](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L185)
+Defined in: [chain/pixamind.ts:235](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L235)
 
 ***
 
@@ -114,6 +114,6 @@ Defined in: [chain/pixamind.ts:185](https://github.com/pixagram-blockchain/pixac
 
 > `optional` **versions?**: `number`
 
-Defined in: [chain/pixamind.ts:192](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L192)
+Defined in: [chain/pixamind.ts:242](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L242)
 
 Number of recorded versions (the creation and each edit); only when the history is recorded.

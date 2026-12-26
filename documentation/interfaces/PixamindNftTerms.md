@@ -6,7 +6,7 @@
 
 # Interface: PixamindNftTerms
 
-Defined in: [chain/pixamind.ts:43](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L43)
+Defined in: [chain/pixamind.ts:93](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L93)
 
 Terms of an NFT, fixed at mint. Amounts are strings such as `"5.000 PXS"`.
 
@@ -20,7 +20,7 @@ Terms of an NFT, fixed at mint. Amounts are strings such as `"5.000 PXS"`.
 
 > **author**: `string`
 
-Defined in: [chain/pixamind.ts:46](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L46)
+Defined in: [chain/pixamind.ts:96](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L96)
 
 ***
 
@@ -28,7 +28,7 @@ Defined in: [chain/pixamind.ts:46](https://github.com/pixagram-blockchain/pixacl
 
 > **editions**: `number`
 
-Defined in: [chain/pixamind.ts:51](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L51)
+Defined in: [chain/pixamind.ts:101](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L101)
 
 ***
 
@@ -36,7 +36,7 @@ Defined in: [chain/pixamind.ts:51](https://github.com/pixagram-blockchain/pixacl
 
 > **license\_sha256**: `string`
 
-Defined in: [chain/pixamind.ts:60](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L60)
+Defined in: [chain/pixamind.ts:110](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L110)
 
 SHA-256 of the license text, as the chain keeps it.
 
@@ -46,7 +46,7 @@ SHA-256 of the license text, as the chain keeps it.
 
 > **license\_size**: `number`
 
-Defined in: [chain/pixamind.ts:58](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L58)
+Defined in: [chain/pixamind.ts:108](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L108)
 
 Bytes of the license text; the text itself: [PixamindAPI.getNftLicense](../classes/PixamindAPI.md#getnftlicense).
 
@@ -56,7 +56,7 @@ Bytes of the license text; the text itself: [PixamindAPI.getNftLicense](../class
 
 > **mint\_block**: `number`
 
-Defined in: [chain/pixamind.ts:50](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L50)
+Defined in: [chain/pixamind.ts:100](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L100)
 
 ***
 
@@ -64,7 +64,7 @@ Defined in: [chain/pixamind.ts:50](https://github.com/pixagram-blockchain/pixacl
 
 > **mint\_fee**: `string`
 
-Defined in: [chain/pixamind.ts:56](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L56)
+Defined in: [chain/pixamind.ts:106](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L106)
 
 ***
 
@@ -72,7 +72,7 @@ Defined in: [chain/pixamind.ts:56](https://github.com/pixagram-blockchain/pixacl
 
 > **minted**: `string`
 
-Defined in: [chain/pixamind.ts:49](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L49)
+Defined in: [chain/pixamind.ts:99](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L99)
 
 Mint time, e.g. `2027-01-10T12:02:03`.
 
@@ -82,7 +82,7 @@ Mint time, e.g. `2027-01-10T12:02:03`.
 
 > **nft\_id**: `string`
 
-Defined in: [chain/pixamind.ts:45](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L45)
+Defined in: [chain/pixamind.ts:95](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L95)
 
 `@author/permlink/0`
 
@@ -92,7 +92,7 @@ Defined in: [chain/pixamind.ts:45](https://github.com/pixagram-blockchain/pixacl
 
 > **permlink**: `string`
 
-Defined in: [chain/pixamind.ts:47](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L47)
+Defined in: [chain/pixamind.ts:97](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L97)
 
 ***
 
@@ -100,7 +100,7 @@ Defined in: [chain/pixamind.ts:47](https://github.com/pixagram-blockchain/pixacl
 
 > **post\_exists**: `boolean`
 
-Defined in: [chain/pixamind.ts:62](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L62)
+Defined in: [chain/pixamind.ts:112](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L112)
 
 False when the minted post was removed from Pixamind's index.
 
@@ -110,7 +110,7 @@ False when the minted post was removed from Pixamind's index.
 
 > **royalty**: `number`
 
-Defined in: [chain/pixamind.ts:53](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L53)
+Defined in: [chain/pixamind.ts:103](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L103)
 
 Basis points of each later sale paid to the creator.
 
@@ -120,6 +120,6 @@ Basis points of each later sale paid to the creator.
 
 > **royalty\_percent**: `string`
 
-Defined in: [chain/pixamind.ts:55](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L55)
+Defined in: [chain/pixamind.ts:105](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L105)
 
 The royalty as a percentage with two decimals, e.g. `"10.00"`.

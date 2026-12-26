@@ -8,7 +8,7 @@
 
 > **promotionMemo**(`author`, `permlink`, `category?`): `string`
 
-Defined in: [chain/pixamind.ts:270](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L270)
+Defined in: [chain/pixamind.ts:320](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/pixamind.ts#L320)
 
 The memo of a promotion: a transfer of PXS to `null` names its post there.
 

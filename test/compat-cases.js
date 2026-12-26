@@ -34,6 +34,9 @@
  *
  * 1.8.0 adds three exports and changes nothing else: promotionMemo,
  * PROMOTION_MEMO_ADDRESS and PROMOTION_MEMO_SHORT (the memo of a promotion).
+ *
+ * 1.9.0 adds two exports and changes nothing else: NFT_NOTIFICATION_TYPES and
+ * isNftNotification (the notifications of NFT sales, royalties and gifts).
  */
 
 const hex = (b) => Buffer.from(b).toString('hex')

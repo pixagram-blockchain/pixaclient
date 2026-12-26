@@ -6,7 +6,7 @@
 
 # Interface: ListCommunitiesQuery
 
-Defined in: [helpers/pixamind.ts:107](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L107)
+Defined in: [helpers/pixamind.ts:128](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L128)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [helpers/pixamind.ts:107](https://github.com/pixagram-blockchain/pix
 
 > `optional` **last?**: `string`
 
-Defined in: [helpers/pixamind.ts:111](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L111)
+Defined in: [helpers/pixamind.ts:132](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L132)
 
 Paginating last
 
@@ -24,7 +24,7 @@ Paginating last
 
 > **limit**: `number`
 
-Defined in: [helpers/pixamind.ts:115](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L115)
+Defined in: [helpers/pixamind.ts:136](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L136)
 
 Number of communities to fetch
 
@@ -34,7 +34,7 @@ Number of communities to fetch
 
 > `optional` **observer?**: `string`
 
-Defined in: [helpers/pixamind.ts:124](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L124)
+Defined in: [helpers/pixamind.ts:145](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L145)
 
 Observer account
 
@@ -44,7 +44,7 @@ Observer account
 
 > `optional` **query?**: `any`
 
-Defined in: [helpers/pixamind.ts:120](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L120)
+Defined in: [helpers/pixamind.ts:141](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L141)
 
 To be developed, not ready yet. Currently always a string; typed as
 `any` to allow richer query objects in future without a breaking change.

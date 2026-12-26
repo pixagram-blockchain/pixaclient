@@ -438,13 +438,26 @@ export const operationOrders = {
 }
 
 /**
- * Make bitmask filter to be used with getAccountHistory call
- * @param allowedOperations Array of operations index numbers
+ * The filter of `getAccountHistory`: one bit for each operation number, the operations 0 to 63 in
+ * the first half and 64 to 127 in the second. {@link makeBitMaskFilter} writes each half as a
+ * decimal string (a half can exceed what a JavaScript number holds) and null where it selects
+ * nothing; the node reads both, and plain numbers too.
  */
-export function makeBitMaskFilter(allowedOperations: number[]): (string | null)[] {
+export type OperationBitmask = [string | number | null, string | number | null]
+
+/**
+ * Make bitmask filter to be used with getAccountHistory call
+ * @param allowedOperations Array of operations index numbers ({@link operationOrders})
+ * @example
+ * // an account's NFT operations: what it signed, the copies it was given, the sales of its copies and NFTs
+ * const op = utils.operationOrders
+ * const nftOnly = utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty])
+ * const history = await client.database.getAccountHistory('alice', -1, 100, nftOnly)
+ */
+export function makeBitMaskFilter(allowedOperations: number[]): [string | null, string | null] {
   return allowedOperations
     .reduce(redFunction, [0n, 0n])
-    .map(value => (value !== 0n ? value.toString() : null))
+    .map(value => (value !== 0n ? value.toString() : null)) as [string | null, string | null]
 }
 
 const redFunction = ([low, high]: bigint[], allowedOperation: number): bigint[] => {

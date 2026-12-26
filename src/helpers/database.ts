@@ -45,6 +45,7 @@ import {
   SignedTransaction
 } from '../chain/transaction'
 import { Client } from '../client'
+import type { OperationBitmask } from '../utils'
 
 /**
  * Possible categories for `get_discussions_by_*`.
@@ -233,14 +234,20 @@ export class DatabaseAPI {
    *   op.fill_order,
    *   op.claim_reward_balance,
    * ])
+   * @example
+   * // The NFT operations of an account. The node files `nft` (37) under the account that signed it
+   * // and under the receiver of a gift, `nft_sold` (93) under the seller, the buyer and the creator
+   * // of the NFT, and `nft_royalty` (94) under the creator and the seller.
+   * const nftOnly = dpixa.utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty])
+   * const history = await client.database.getAccountHistory('alice', -1, 100, nftOnly)
    */
   public getAccountHistory(
     account: string,
     from: number,
     limit: number,
-    operation_bitmask?: [number, number]
+    operation_bitmask?: OperationBitmask
   ): Promise<[[number, AppliedOperation]]> {
-    let params = [account, from, limit]
+    let params: (string | number | null)[] = [account, from, limit]
     if (operation_bitmask && Array.isArray(operation_bitmask)) {
       if (operation_bitmask.length !== 2) {
         throw Error(

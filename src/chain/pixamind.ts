@@ -20,13 +20,63 @@ export interface CommunityDetail {
     admins?: string[]
 }
 
+/**
+ * The notification types of an NFT (hardfork 31). A node writes them when
+ * `features.nft_notifications` of {@link PixamindAPI.getInfo} is true; Pixamind 1.0.0 has no such
+ * field and writes none. An account is told about an NFT operation that concerns it and that it did
+ * not sign:
+ *
+ * - `nft_sold`, for the seller: `@bob bought your copy 4 for 10.000 PXS`
+ * - `nft_royalty`, for the creator of the NFT, when a resale pays a royalty:
+ *   `@eve paid you a royalty of 2.000 PXS on copy 4`
+ * - `nft_transfer`, for the receiver of a gift: `@carol gave you copy 4 of an NFT`
+ *
+ * The copies of one NFT that an account buys from, or gives to, the same account in one block make
+ * one notification, which counts them (`@bob bought 3 of your copies for 30.000 PXS`). `url` is the
+ * minted post; the copies, prices and royalties are in {@link PixamindAPI.getNftHistory} of that
+ * NFT.
+ */
+export const NFT_NOTIFICATION_TYPES = ['nft_sold', 'nft_royalty', 'nft_transfer'] as const
+
+/** Type of a notification about an NFT. */
+export type NftNotificationType = typeof NFT_NOTIFICATION_TYPES[number]
+
+/** The notification types a node writes today (`type` of {@link Notifications}). */
+export type NotificationType =
+    | 'new_community' | 'set_role' | 'set_props' | 'set_title' | 'mute_post' | 'unmute_post'
+    | 'pin_post' | 'unpin_post' | 'flag_post' | 'error' | 'subscribe'
+    | 'reply' | 'reply_comment' | 'reblog' | 'follow' | 'mention' | 'vote'
+    | NftNotificationType
+
+/**
+ * One notification of `bridge.account_notifications` or `bridge.post_notifications`: something
+ * another account did that concerns this one.
+ */
 export interface Notifications {
-    id: number
+    /** Sorts with the time of the notification. A string: the number exceeds 2^53. */
+    id: string
+    /** One of {@link NotificationType}; a node newer than this library can write others. */
     type: string
+    /** 0 to 100: how much the notification weighs (the sender's reputation, the value of a vote; 50 for an NFT). */
     score: number
+    /** Time of the notification, e.g. `2027-01-10T12:02:03`. */
     date: string
+    /** The message in English, starting with the sender: `@bob voted on your post ($0.05)`. */
     msg: string
+    /** What it is about: a post (`@author/permlink`), a community (`c/name`) or an account (`@name`). */
     url: string
+}
+
+/** Whether a notification is about an NFT: a sale, a royalty or a gift ({@link NFT_NOTIFICATION_TYPES}). */
+export const isNftNotification = (notification: { type: string }): boolean =>
+    (NFT_NOTIFICATION_TYPES as readonly string[]).includes(notification.type)
+
+/** What `bridge.unread_notifications` answers. */
+export interface UnreadNotifications {
+    /** When the account last marked its notifications read, e.g. `2027-01-10 12:02:03`. */
+    lastread: string
+    /** Notifications since then, of the last 90 days, that weigh at least `min_score`. */
+    unread: number
 }
 
 

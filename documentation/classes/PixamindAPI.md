@@ -6,7 +6,7 @@
 
 # Class: PixamindAPI
 
-Defined in: [helpers/pixamind.ts:127](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L127)
+Defined in: [helpers/pixamind.ts:148](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L148)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: [helpers/pixamind.ts:127](https://github.com/pixagram-blockchain/pix
 
 > **new PixamindAPI**(`client`): `PixamindAPI`
 
-Defined in: [helpers/pixamind.ts:128](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L128)
+Defined in: [helpers/pixamind.ts:149](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L149)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: [helpers/pixamind.ts:128](https://github.com/pixagram-blockchain/pix
 
 > `readonly` **client**: [`Client`](Client.md)
 
-Defined in: [helpers/pixamind.ts:128](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L128)
+Defined in: [helpers/pixamind.ts:149](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L149)
 
 ## Methods
 
@@ -40,7 +40,7 @@ Defined in: [helpers/pixamind.ts:128](https://github.com/pixagram-blockchain/pix
 
 > **call**(`method`, `params?`): `Promise`\<`any`\>
 
-Defined in: [helpers/pixamind.ts:135](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L135)
+Defined in: [helpers/pixamind.ts:156](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L156)
 
 Convenience of calling pixamind api
 
@@ -64,7 +64,7 @@ Convenience of calling pixamind api
 
 > **callNamespace**(`namespace`, `method`, `params?`): `Promise`\<`any`\>
 
-Defined in: [helpers/pixamind.ts:193](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L193)
+Defined in: [helpers/pixamind.ts:232](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L232)
 
 Call a method of another Pixamind namespace: `pixamind_api`, `pixamind_content`,
 `pixamind_feed`, `pixamind_graph` or `pixamind_nft`.
@@ -91,11 +91,13 @@ Call a method of another Pixamind namespace: `pixamind_api`, `pixamind_content`,
 
 ### getAccountNotifications()
 
-> **getAccountNotifications**(`options?`): `Promise`\<[`Notifications`](../interfaces/Notifications.md)[]\>
+> **getAccountNotifications**(`options?`): `Promise`\<[`Notifications`](../interfaces/Notifications.md)[] \| `null`\>
 
-Defined in: [helpers/pixamind.ts:177](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L177)
+Defined in: [helpers/pixamind.ts:200](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L200)
 
-Get particular account notifications feed
+The notifications of an account, newest first: votes, replies, follows, reblogs, mentions,
+community events and, for NFTs, sales, royalties and gifts ([NFT\_NOTIFICATION\_TYPES](../variables/NFT_NOTIFICATION_TYPES.md)).
+The node keeps 90 days of them, and answers `null`, not an empty list, when there is none.
 
 #### Parameters
 
@@ -105,7 +107,7 @@ Get particular account notifications feed
 
 #### Returns
 
-`Promise`\<[`Notifications`](../interfaces/Notifications.md)[]\>
+`Promise`\<[`Notifications`](../interfaces/Notifications.md)[] \| `null`\>
 
 ***
 
@@ -113,7 +115,7 @@ Get particular account notifications feed
 
 > **getAccountPosts**(`options`): `Promise`\<[`Discussion`](../interfaces/Discussion.md)[]\>
 
-Defined in: [helpers/pixamind.ts:151](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L151)
+Defined in: [helpers/pixamind.ts:172](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L172)
 
 Get posts by particular account from Pixamind
 
@@ -133,7 +135,7 @@ Get posts by particular account from Pixamind
 
 > **getCommunity**(`options`): `Promise`\<[`CommunityDetail`](../interfaces/CommunityDetail.md)[]\>
 
-Defined in: [helpers/pixamind.ts:160](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L160)
+Defined in: [helpers/pixamind.ts:181](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L181)
 
 Get community details such as who are the admin,
 moderators, how many subscribers, etc..
@@ -154,7 +156,7 @@ moderators, how many subscribers, etc..
 
 > **getContentMetadata**(`author`, `permlink`): `Promise`\<[`ContentMetadata`](../interfaces/ContentMetadata.md)\>
 
-Defined in: [helpers/pixamind.ts:267](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L267)
+Defined in: [helpers/pixamind.ts:306](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L306)
 
 Metadata of a post: format, tags, license, picture size, and when they apply `promoted`,
 `versions` (recorded edits) and `nft` (terms and market summary of a minted post).
@@ -180,7 +182,7 @@ Throws when the post does not exist.
 
 > **getContentMetadataBatch**(`posts`): `Promise`\<([`ContentMetadata`](../interfaces/ContentMetadata.md) \| `null`)[]\>
 
-Defined in: [helpers/pixamind.ts:274](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L274)
+Defined in: [helpers/pixamind.ts:313](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L313)
 
 Metadata of up to 100 posts in one call, in the order asked; `null` for a post that does not exist.
 
@@ -200,7 +202,7 @@ Metadata of up to 100 posts in one call, in the order asked; `null` for a post t
 
 > **getInfo**(): `Promise`\<\{\[`key`: `string`\]: `any`; \}\>
 
-Defined in: [helpers/pixamind.ts:201](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L201)
+Defined in: [helpers/pixamind.ts:240](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L240)
 
 What the Pixamind node is: version, indexed block, enabled features (`nfts`, `promotions`,
 `post_history`, …) and namespaces.
@@ -215,7 +217,7 @@ What the Pixamind node is: version, indexed block, enabled features (`nfts`, `pr
 
 > **getNft**(`author`, `permlink`): `Promise`\<[`PixamindNft`](../interfaces/PixamindNft.md) \| `undefined`\>
 
-Defined in: [helpers/pixamind.ts:315](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L315)
+Defined in: [helpers/pixamind.ts:354](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L354)
 
 One NFT with its terms and market summary; undefined when the post is not minted.
 
@@ -239,7 +241,7 @@ One NFT with its terms and market summary; undefined when the post is not minted
 
 > **getNftHistory**(`query`): `Promise`\<[`PixamindPage`](../interfaces/PixamindPage.md) & `object`\>
 
-Defined in: [helpers/pixamind.ts:366](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L366)
+Defined in: [helpers/pixamind.ts:405](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L405)
 
 History of an NFT (`…/0`: every copy), of one copy (`…/N`: that copy and the mint), or of an
 account, newest first: mints, offers, sales, gifts and burns. `limit` up to 1,000.
@@ -260,7 +262,7 @@ account, newest first: mints, offers, sales, gifts and burns. `limit` up to 1,00
 
 > **getNftLicense**(`id`): `Promise`\<[`PixamindNftLicense`](../interfaces/PixamindNftLicense.md) \| `undefined`\>
 
-Defined in: [helpers/pixamind.ts:375](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L375)
+Defined in: [helpers/pixamind.ts:414](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L414)
 
 The full license text of an NFT (any copy id names it), with its size and SHA-256; undefined
 when the post is not minted. Compare `license_sha256` with the chain's
@@ -282,7 +284,7 @@ when the post is not minted. Compare `license_sha256` with the chain's
 
 > **getNfts**(`ids`): `Promise`\<([`PixamindNftEdition`](../interfaces/PixamindNftEdition.md) \| [`PixamindNft`](../interfaces/PixamindNft.md))[]\>
 
-Defined in: [helpers/pixamind.ts:304](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L304)
+Defined in: [helpers/pixamind.ts:343](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L343)
 
 NFTs and copies by id, at most 100: for `@author/permlink/0` the NFT with its terms and
 market summary (copies, for_sale, floor, reserve, reserve_offer, …), for `@author/permlink/N`
@@ -305,7 +307,7 @@ answer means "not minted".
 
 > **getPost**(`author`, `permlink`, `observer?`): `Promise`\<[`Discussion`](../interfaces/Discussion.md)\>
 
-Defined in: [helpers/pixamind.ts:208](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L208)
+Defined in: [helpers/pixamind.ts:247](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L247)
 
 One post with its bridge fields, `nft_minted` and `promoted` included.
 
@@ -333,7 +335,7 @@ One post with its bridge fields, `nft_minted` and `promoted` included.
 
 > **getPostHistory**(`author`, `permlink`, `options?`): `Promise`\<[`PostHistory`](../interfaces/PostHistory.md)\>
 
-Defined in: [helpers/pixamind.ts:288](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L288)
+Defined in: [helpers/pixamind.ts:327](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L327)
 
 Every recorded version of a post or comment, oldest first: the creation, then each edit, with
 the fields it changed. `bodies: false` leaves the bodies out.
@@ -370,11 +372,32 @@ the fields it changed. `bodies: false` leaves the bodies out.
 
 ***
 
+### getPostNotifications()
+
+> **getPostNotifications**(`options`): `Promise`\<[`Notifications`](../interfaces/Notifications.md)[] \| `null`\>
+
+Defined in: [helpers/pixamind.ts:208](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L208)
+
+The notifications about one post, newest first; `null` when there is none. For a minted post
+they include what happened to its copies: sales, royalties and gifts.
+
+#### Parameters
+
+##### options
+
+[`PostNotifsQuery`](../interfaces/PostNotifsQuery.md)
+
+#### Returns
+
+`Promise`\<[`Notifications`](../interfaces/Notifications.md)[] \| `null`\>
+
+***
+
 ### getPromotedPosts()
 
 > **getPromotedPosts**(`query?`): `Promise`\<[`Discussion`](../interfaces/Discussion.md)[]\>
 
-Defined in: [helpers/pixamind.ts:219](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L219)
+Defined in: [helpers/pixamind.ts:258](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L258)
 
 The promoted feed: root posts awaiting payout that PXS was burned for, highest total first
 (newest first on a tie), each with `promoted`. `tag` can be a tag, a community or `my` with
@@ -396,7 +419,7 @@ an observer. To promote a post: [BroadcastAPI.promote](BroadcastAPI.md#promote).
 
 > **getPromotionMemos**(): `Promise`\<`string`[]\>
 
-Defined in: [helpers/pixamind.ts:231](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L231)
+Defined in: [helpers/pixamind.ts:270](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L270)
 
 The promotion memos the node counts, the one to write first, as it lists them:
 `["/category/@author/permlink", "@author/permlink"]` ([PROMOTION\_MEMO\_ADDRESS](../variables/PROMOTION_MEMO_ADDRESS.md),
@@ -415,7 +438,7 @@ address only when it is listed here.
 
 > **getPromotions**(`author`, `permlink`, `limit?`): `Promise`\<[`Promotions`](../interfaces/Promotions.md)\>
 
-Defined in: [helpers/pixamind.ts:246](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L246)
+Defined in: [helpers/pixamind.ts:285](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L285)
 
 The payments behind a post, newest first, with its total.
 
@@ -445,7 +468,7 @@ The payments behind a post, newest first, with its total.
 
 > **getPromotionsBySender**(`sender`, `limit?`): `Promise`\<[`Promotions`](../interfaces/Promotions.md)\>
 
-Defined in: [helpers/pixamind.ts:255](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L255)
+Defined in: [helpers/pixamind.ts:294](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L294)
 
 What an account burned to promote posts, newest first, with its total.
 
@@ -471,7 +494,7 @@ What an account burned to promote posts, newest first, with its total.
 
 > **getRankedPosts**(`options`): `Promise`\<[`Discussion`](../interfaces/Discussion.md)[]\>
 
-Defined in: [helpers/pixamind.ts:143](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L143)
+Defined in: [helpers/pixamind.ts:164](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L164)
 
 Get trending, hot, recent community posts from Pixamind
 
@@ -487,11 +510,37 @@ Get trending, hot, recent community posts from Pixamind
 
 ***
 
+### getUnreadNotifications()
+
+> **getUnreadNotifications**(`account`, `min_score?`): `Promise`\<[`UnreadNotifications`](../interfaces/UnreadNotifications.md)\>
+
+Defined in: [helpers/pixamind.ts:216](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L216)
+
+How many notifications an account has not read yet, and when it last marked them read.
+
+#### Parameters
+
+##### account
+
+`string`
+
+##### min\_score?
+
+`number`
+
+Leave out the notifications that weigh less: 0 to 100, default 25.
+
+#### Returns
+
+`Promise`\<[`UnreadNotifications`](../interfaces/UnreadNotifications.md)\>
+
+***
+
 ### listAllSubscriptions()
 
 > **listAllSubscriptions**(`account`): `Promise`\<[`Discussion`](../interfaces/Discussion.md)[]\>
 
-Defined in: [helpers/pixamind.ts:169](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L169)
+Defined in: [helpers/pixamind.ts:190](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L190)
 
 List all subscriptions by particular account
 
@@ -515,7 +564,7 @@ return role, what community the account joined
 
 > **listCommunities**(`options`): `Promise`\<[`CommunityDetail`](../interfaces/CommunityDetail.md)[]\>
 
-Defined in: [helpers/pixamind.ts:185](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L185)
+Defined in: [helpers/pixamind.ts:224](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L224)
 
 List all available communities on pixamind
 
@@ -535,7 +584,7 @@ List all available communities on pixamind
 
 > **listCreatedNfts**(`account`, `options?`): `Promise`\<[`PixamindPage`](../interfaces/PixamindPage.md) & `object`\>
 
-Defined in: [helpers/pixamind.ts:333](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L333)
+Defined in: [helpers/pixamind.ts:372](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L372)
 
 NFTs an account minted, newest first, each with its summary, and their `total`.
 
@@ -565,7 +614,7 @@ NFTs an account minted, newest first, each with its summary, and their `total`.
 
 > **listNftEditions**(`query`): `Promise`\<[`PixamindPage`](../interfaces/PixamindPage.md) & `object`\>
 
-Defined in: [helpers/pixamind.ts:324](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L324)
+Defined in: [helpers/pixamind.ts:363](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L363)
 
 The copies of one NFT, page by page: by number (every copy, reserve included) or by price
 (what can be bought now, cheapest first, the offered reserve as copy 0).
@@ -586,7 +635,7 @@ The copies of one NFT, page by page: by number (every copy, reserve included) or
 
 > **listNftMarket**(`query?`): `Promise`\<[`PixamindPage`](../interfaces/PixamindPage.md) & `object`\>
 
-Defined in: [helpers/pixamind.ts:356](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L356)
+Defined in: [helpers/pixamind.ts:395](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L395)
 
 What can be bought now across all NFTs, each with the terms of its NFT: copies offered on their
 own, and offered reserves as one entry each (copy 0, `reserve: true`, `copies`, `next`).
@@ -607,7 +656,7 @@ own, and offered reserves as one entry each (copy 0, `reserve: true`, `copies`, 
 
 > **listOwnedNfts**(`account`, `options?`): `Promise`\<[`PixamindPage`](../interfaces/PixamindPage.md) & `object`\>
 
-Defined in: [helpers/pixamind.ts:345](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L345)
+Defined in: [helpers/pixamind.ts:384](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/pixamind.ts#L384)
 
 NFTs an account holds copies of, latest acquisition first: the terms, how many it holds and
 how many of those are for sale. A creator holds the copies it never parted with;

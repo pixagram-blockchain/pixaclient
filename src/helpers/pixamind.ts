@@ -16,7 +16,8 @@ import {
     PixamindOwnedNft,
     PixamindPage,
     PostHistory,
-    Promotions
+    Promotions,
+    UnreadNotifications
 } from '../chain/pixamind'
 import { Client } from '../client'
 
@@ -98,10 +99,30 @@ export interface CommunityQuery {
     observer: string
 }
 
+/** Query of `bridge.account_notifications`. */
 export interface AccountNotifsQuery {
     account: Account['name']
-    limit: number
-    type?: 'new_community' | 'pin_post'
+    /** 1 to 100, default 100. */
+    limit?: number
+    /** Leave out the notifications that weigh less: 0 to 100, default 25. */
+    min_score?: number
+    /**
+     * Paging: the `id` of the last notification of the previous page. Pass the string as it came:
+     * an id exceeds 2^53, and as a JavaScript number it would lose its last digits.
+     */
+    last_id?: string | number
+}
+
+/** Query of `bridge.post_notifications`: the notifications about one post. */
+export interface PostNotifsQuery {
+    author: Account['name']
+    permlink: string
+    /** 1 to 100, default 100. */
+    limit?: number
+    /** 0 to 100, default 25. */
+    min_score?: number
+    /** Paging, as in {@link AccountNotifsQuery}. */
+    last_id?: string | number
 }
 
 export interface ListCommunitiesQuery {
@@ -171,11 +192,29 @@ export class PixamindAPI {
     }
 
     /**
-     * Get particular account notifications feed
+     * The notifications of an account, newest first: votes, replies, follows, reblogs, mentions,
+     * community events and, for NFTs, sales, royalties and gifts ({@link NFT_NOTIFICATION_TYPES}).
+     * The node keeps 90 days of them, and answers `null`, not an empty list, when there is none.
      * @param options
      */
-    public getAccountNotifications(options?: AccountNotifsQuery): Promise<Notifications[]> {
+    public getAccountNotifications(options?: AccountNotifsQuery): Promise<Notifications[] | null> {
         return this.call('account_notifications', options)
+    }
+
+    /**
+     * The notifications about one post, newest first; `null` when there is none. For a minted post
+     * they include what happened to its copies: sales, royalties and gifts.
+     */
+    public getPostNotifications(options: PostNotifsQuery): Promise<Notifications[] | null> {
+        return this.call('post_notifications', options)
+    }
+
+    /**
+     * How many notifications an account has not read yet, and when it last marked them read.
+     * @param min_score Leave out the notifications that weigh less: 0 to 100, default 25.
+     */
+    public getUnreadNotifications(account: Account['name'], min_score?: number): Promise<UnreadNotifications> {
+        return this.call('unread_notifications', min_score === undefined ? { account } : { account, min_score })
     }
 
     /**
