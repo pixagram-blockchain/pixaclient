@@ -6,7 +6,7 @@
 
 # Interface: CustomOperation
 
-Defined in: [chain/operation.ts:380](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L380)
+Defined in: [chain/operation.ts:382](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L382)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"custom"`
 
-Defined in: [chain/operation.ts:381](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L381)
+Defined in: [chain/operation.ts:383](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L383)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:381](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:382](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L382)
+Defined in: [chain/operation.ts:384](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L384)
 
 #### data
 

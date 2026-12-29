@@ -6,7 +6,7 @@
 
 # Interface: NftList
 
-Defined in: [chain/operation.ts:1058](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1058)
+Defined in: [chain/operation.ts:1060](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1060)
 
 nft_list, action 1: offers a copy at a fixed price in PXS, or replaces its offer. Only the owner
 can. Edition 0 offers the author's reserve: every copy that never left the author and has no
@@ -18,7 +18,7 @@ offer of its own, at one price, each buyer getting the lowest-numbered copy stil
 
 > **author**: `string`
 
-Defined in: [chain/operation.ts:1060](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1060)
+Defined in: [chain/operation.ts:1062](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1062)
 
 Author of the minted post.
 
@@ -28,7 +28,7 @@ Author of the minted post.
 
 > **edition**: `number`
 
-Defined in: [chain/operation.ts:1063](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1063)
+Defined in: [chain/operation.ts:1065](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1065)
 
 The copy, 1 to the number of copies; 0 for the reserve.
 
@@ -38,7 +38,7 @@ The copy, 1 to the number of copies; 0 for the reserve.
 
 > `optional` **expiration?**: `string`
 
-Defined in: [chain/operation.ts:1070](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1070)
+Defined in: [chain/operation.ts:1072](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1072)
 
 The offer cannot be taken at or after this time. Leave it out for an offer that never expires.
 At most 2038-01-19T03:14:07: the node refuses later times in JSON.
@@ -49,7 +49,7 @@ At most 2038-01-19T03:14:07: the node refuses later times in JSON.
 
 > `optional` **extensions?**: `any`[]
 
-Defined in: [chain/operation.ts:1072](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1072)
+Defined in: [chain/operation.ts:1074](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1074)
 
 Not used; `[]` when omitted.
 
@@ -59,7 +59,7 @@ Not used; `[]` when omitted.
 
 > **permlink**: `string`
 
-Defined in: [chain/operation.ts:1061](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1061)
+Defined in: [chain/operation.ts:1063](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1063)
 
 ***
 
@@ -67,6 +67,6 @@ Defined in: [chain/operation.ts:1061](https://github.com/pixagram-blockchain/pix
 
 > **price**: `string` \| [`Asset`](../classes/Asset.md)
 
-Defined in: [chain/operation.ts:1065](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1065)
+Defined in: [chain/operation.ts:1067](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1067)
 
 Asking price, in PXS.

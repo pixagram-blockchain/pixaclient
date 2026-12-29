@@ -713,6 +713,7 @@ declare module 'dpixa/src/witness' {
 	 * library. `utils.buildWitnessUpdateOp` forwards to it.
 	 */
 	import type { Asset, PriceType } from 'dpixa/src/chain/asset';
+	import { BlacklistChanges } from 'dpixa/src/chain/blacklist';
 	import type { WitnessSetPropertiesOperation } from 'dpixa/src/chain/operation';
 	import type { PublicKey } from 'dpixa/src/crypto';
 	export interface WitnessProps {
@@ -730,9 +731,25 @@ declare module 'dpixa/src/witness' {
 	    hbd_exchange_rate?: PriceType;
 	    /** Same as `pxs_interest_rate`, under the node's name. */
 	    hbd_interest_rate?: number;
+	    /** Accounts to put on the witness's transfer blacklist (hardfork 32), at most 400 with the next. */
+	    transfer_blacklist_add?: string[];
+	    /** Accounts to take off the witness's transfer blacklist. */
+	    transfer_blacklist_remove?: string[];
+	    /** Accounts to put on the witness's vote blacklist (hardfork 32), at most 400 with the next. */
+	    vote_blacklist_add?: string[];
+	    /** Accounts to take off the witness's vote blacklist. */
+	    vote_blacklist_remove?: string[];
 	    url?: string;
 	}
 	export const buildWitnessUpdateOp: (owner: string, props: WitnessProps) => WitnessSetPropertiesOperation;
+	/**
+	 * The operations that change the lists of a witness (hardfork 32): one for up to 400 names per list,
+	 * more when there are more names. All of them go in one transaction, signed with the block signing
+	 * key of the witness; `client.blacklist.publish` does it all.
+	 * @param owner The witness.
+	 * @param signingKey Its current block signing key (the public one).
+	 */
+	export const buildBlacklistOps: (owner: string, signingKey: PublicKey | string, changes: BlacklistChanges) => WitnessSetPropertiesOperation[];
 
 }
 declare module 'dpixa/src/crypto-registry' {
@@ -747,13 +764,16 @@ declare module 'dpixa/src/crypto-registry' {
 	 * soon as it is evaluated, so loading `@pixagram/dpixa/crypto` (or the full
 	 * `@pixagram/dpixa`) anywhere in the app is enough to enable them.
 	 */
-	import type { cryptoUtils, PrivateKey, PublicKey } from 'dpixa/src/crypto';
-	import type { buildWitnessUpdateOp } from 'dpixa/src/witness';
+	import type { cryptoUtils, PrivateKey, PublicKey, Signature } from 'dpixa/src/crypto';
+	import type { buildBlacklistOps, buildWitnessUpdateOp } from 'dpixa/src/witness';
 	export interface CryptoProvider {
 	    PrivateKey: typeof PrivateKey;
 	    PublicKey: typeof PublicKey;
+	    Signature: typeof Signature;
 	    signTransaction: typeof cryptoUtils.signTransaction;
 	    generateTrxId: typeof cryptoUtils.generateTrxId;
+	    transactionDigest: typeof cryptoUtils.transactionDigest;
+	    buildBlacklistOps: typeof buildBlacklistOps;
 	    buildWitnessUpdateOp: typeof buildWitnessUpdateOp;
 	}
 	/**
@@ -1242,6 +1262,280 @@ declare module 'dpixa/src/chain/serializer' {
 	};
 
 }
+declare module 'dpixa/src/iterator-stream' {
+	/**
+	 * @file Small object-mode readable stream for environments without Node's
+	 * `stream` module (browsers, web workers).
+	 *
+	 * `utils.iteratorStream()` returns a real `stream.PassThrough` under Node.
+	 * Elsewhere it used to need the `stream-browserify` polyfill, which brings
+	 * readable-stream, events, buffer, process, util and string_decoder into the
+	 * bundle. This class covers what callers of the block/operation streams use:
+	 *
+	 *   - on / addListener / once / off / removeListener / removeAllListeners / emit
+	 *   - 'data', 'end', 'error' and 'close' events
+	 *   - pause() / resume() / isPaused()
+	 *   - pipe(destination) with backpressure (waits for 'drain' when write()
+	 *     returns false) and destroy()
+	 *   - async iteration (`for await (const item of stream)`)
+	 *
+	 * Like a Node Readable it starts paused and begins pulling from the iterator
+	 * once a 'data' listener is added, or on resume() / pipe().
+	 */
+	type Listener = (...args: any[]) => void;
+	/** What pipe() needs from a destination (a Node Writable fits). */
+	interface PipeDestination {
+	    write(chunk: any): boolean | void;
+	    end?(): void;
+	    once?(event: string, listener: Listener): unknown;
+	}
+	export class IteratorStream<T = any> {
+	    private readonly iterator;
+	    readable: boolean;
+	    destroyed: boolean;
+	    private readonly listeners;
+	    private flowing;
+	    private pausedByUser;
+	    private started;
+	    private wake;
+	    constructor(iterator: AsyncIterator<T>);
+	    on(event: string | symbol, listener: Listener): this;
+	    addListener(event: string | symbol, listener: Listener): this;
+	    once(event: string | symbol, listener: Listener): this;
+	    off(event: string | symbol, listener: Listener): this;
+	    removeListener(event: string | symbol, listener: Listener): this;
+	    removeAllListeners(event?: string | symbol): this;
+	    listenerCount(event: string | symbol): number;
+	    emit(event: string | symbol, ...args: any[]): boolean;
+	    pause(): this;
+	    resume(): this;
+	    isPaused(): boolean;
+	    pipe<W extends PipeDestination>(destination: W, options?: {
+	        end?: boolean;
+	    }): W;
+	    destroy(error?: Error): this;
+	    [Symbol.asyncIterator](): AsyncIterator<T>;
+	    private signal;
+	    private waitUntilFlowing;
+	    private pump;
+	}
+	export {};
+
+}
+declare module 'dpixa/src/utils' {
+	/**
+	 * @file Misc utility functions.
+	 * @author Johan Nordberg <code@johan-nordberg.com> / Matias Affolter
+	 * @license
+	 * Copyright (c) 2017 Johan Nordberg. All Rights Reserved.
+	 * Copyright (c) 2025 Matias Affolter. All Rights Reserved.
+	 *
+	 * Redistribution and use in source and binary forms, with or without modification,
+	 * are permitted provided that the following conditions are met:
+	 *
+	 *  1. Redistribution of source code must retain the above copyright notice, this
+	 *     list of conditions and the following disclaimer.
+	 *
+	 *  2. Redistribution in binary form must reproduce the above copyright notice,
+	 *     this list of conditions and the following disclaimer in the documentation
+	 *     and/or other materials provided with the distribution.
+	 *
+	 *  3. Neither the name of the copyright holder nor the names of its contributors
+	 *     may be used to endorse or promote products derived from this software without
+	 *     specific prior written permission.
+	 *
+	 * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+	 * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+	 * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+	 * IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+	 * INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+	 * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+	 * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+	 * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+	 * OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+	 * OF THE POSSIBILITY OF SUCH DAMAGE.
+	 *
+	 * You acknowledge that this software is not designed, licensed or intended for use
+	 * in the design, construction, operation or maintenance of any military facility.
+	 */
+	import type { BlacklistChanges } from 'dpixa/src/chain/blacklist';
+	import type { WitnessSetPropertiesOperation } from 'dpixa/src/chain/operation';
+	import type { PublicKey } from 'dpixa/src/crypto';
+	import type { WitnessProps } from 'dpixa/src/witness';
+	export type { WitnessProps } from 'dpixa/src/witness';
+	/**
+	 * Anything with an EventEmitter-style `once()`.
+	 */
+	export interface EventEmitterLike {
+	    once(eventName: string | symbol, listener: (...args: any[]) => void): unknown;
+	}
+	/**
+	 * Return a promise that will resove when a specific event is emitted.
+	 */
+	export function waitForEvent<T>(emitter: EventEmitterLike, eventName: string | symbol): Promise<T>;
+	/**
+	 * Sleep for N milliseconds.
+	 */
+	export function sleep(ms: number): Promise<void>;
+	/**
+	 * Return a stream that emits iterator values.
+	 *
+	 * Under Node.js this is an object-mode `stream.PassThrough`, as before. In
+	 * browsers it is a lightweight `IteratorStream` (src/iterator-stream.ts) with the same
+	 * on('data' | 'end' | 'error') / pipe() / pause() / resume() surface; for
+	 * new browser code prefer the async iterators (`getBlocks()` etc.) directly.
+	 */
+	export function iteratorStream<T>(iterator: AsyncIterableIterator<T>): NodeJS.ReadableStream;
+	/**
+	 * Return a deep copy of a JSON-serializable object.
+	 */
+	export function copy<T>(object: T): T;
+	/**
+	 * Fetch API wrapper that retries until timeout is reached.
+	 *
+	 * Uses the platform `fetch` (browsers, Node.js, workers) — no
+	 * cross-fetch / node-fetch / whatwg-fetch polyfills.
+	 */
+	export function retryingFetch(currentAddress: string, allAddresses: string | string[], opts: any, timeout: number, failoverThreshold: number, consoleOnFailover: boolean, backoff: (attempt: number) => number, fetchTimeout?: (attempt: number) => number): Promise<{
+	    response: any;
+	    currentAddress: string;
+	}>;
+	/**
+	 * Build a `witness_set_properties` operation with hex-serialized props.
+	 *
+	 * Needs the serializer, so it lives with the crypto code (see witness.ts);
+	 * this wrapper keeps it on `utils` for the lite entry point and works as soon
+	 * as `@pixagram/dpixa/crypto` (or the full build) has been loaded.
+	 */
+	export const buildWitnessUpdateOp: (owner: string, props: WitnessProps) => WitnessSetPropertiesOperation;
+	/**
+	 * The operations that change the two blacklists of a witness (hardfork 32), to sign with its block
+	 * signing key: one for up to 400 names per list. `client.blacklist.publish` builds, checks and sends
+	 * them. Needs the crypto code, like {@link buildWitnessUpdateOp}.
+	 */
+	export const buildBlacklistOps: (owner: string, signingKey: PublicKey | string, changes: BlacklistChanges) => WitnessSetPropertiesOperation[];
+	export const operationOrders: {
+	    vote: number;
+	    comment: number;
+	    transfer: number;
+	    transfer_to_vesting: number;
+	    withdraw_vesting: number;
+	    limit_order_create: number;
+	    limit_order_cancel: number;
+	    feed_publish: number;
+	    convert: number;
+	    account_create: number;
+	    account_update: number;
+	    witness_update: number;
+	    account_witness_vote: number;
+	    account_witness_proxy: number;
+	    pow: number;
+	    custom: number;
+	    report_over_production: number;
+	    delete_comment: number;
+	    custom_json: number;
+	    comment_options: number;
+	    set_withdraw_vesting_route: number;
+	    limit_order_create2: number;
+	    claim_account: number;
+	    create_claimed_account: number;
+	    request_account_recovery: number;
+	    recover_account: number;
+	    change_recovery_account: number;
+	    escrow_transfer: number;
+	    escrow_dispute: number;
+	    escrow_release: number;
+	    pow2: number;
+	    escrow_approve: number;
+	    transfer_to_savings: number;
+	    transfer_from_savings: number;
+	    cancel_transfer_from_savings: number;
+	    custom_binary: number;
+	    decline_voting_rights: number;
+	    nft: number;
+	    set_reset_account: number;
+	    claim_reward_balance: number;
+	    delegate_vesting_shares: number;
+	    account_create_with_delegation: number;
+	    witness_set_properties: number;
+	    account_update2: number;
+	    create_proposal: number;
+	    update_proposal_votes: number;
+	    remove_proposal: number;
+	    update_proposal: number;
+	    collateralized_convert: number;
+	    recurrent_transfer: number;
+	    fill_convert_request: number;
+	    author_reward: number;
+	    curation_reward: number;
+	    comment_reward: number;
+	    liquidity_reward: number;
+	    interest: number;
+	    fill_vesting_withdraw: number;
+	    fill_order: number;
+	    shutdown_witness: number;
+	    fill_transfer_from_savings: number;
+	    hardfork: number;
+	    comment_payout_update: number;
+	    return_vesting_delegation: number;
+	    comment_benefactor_reward: number;
+	    producer_reward: number;
+	    clear_null_account_balance: number;
+	    proposal_pay: number;
+	    dhf_funding: number;
+	    sps_fund: number;
+	    hardfork_hive: number;
+	    hardfork_pixa: number;
+	    hardfork_hive_restore: number;
+	    hardfork_pixa_restore: number;
+	    delayed_voting: number;
+	    consolidate_treasury_balance: number;
+	    effective_comment_vote: number;
+	    ineffective_delete_comment: number;
+	    dhf_conversion: number;
+	    sps_convert: number;
+	    expired_account_notification: number;
+	    changed_recovery_account: number;
+	    transfer_to_vesting_completed: number;
+	    pow_reward: number;
+	    vesting_shares_split: number;
+	    account_created: number;
+	    fill_collateralized_convert_request: number;
+	    system_warning: number;
+	    fill_recurrent_transfer: number;
+	    failed_recurrent_transfer: number;
+	    limit_order_cancelled: number;
+	    producer_missed: number;
+	    proposal_fee: number;
+	    collateralized_convert_immediate_conversion: number;
+	    escrow_approved: number;
+	    escrow_rejected: number;
+	    proxy_cleared: number;
+	    declined_voting_rights: number;
+	    nft_sold: number;
+	    nft_royalty: number;
+	    convert_request_returned: number;
+	    account_restriction_changed: number;
+	};
+	/**
+	 * The filter of `getAccountHistory`: one bit for each operation number, the operations 0 to 63 in
+	 * the first half and 64 to 127 in the second. {@link makeBitMaskFilter} writes each half as a
+	 * decimal string (a half can exceed what a JavaScript number holds) and null where it selects
+	 * nothing; the node reads both, and plain numbers too.
+	 */
+	export type OperationBitmask = [string | number | null, string | number | null];
+	/**
+	 * Make bitmask filter to be used with getAccountHistory call
+	 * @param allowedOperations Array of operations index numbers ({@link operationOrders})
+	 * @example
+	 * // an account's NFT operations: what it signed, the copies it was given, the sales of its copies and NFTs
+	 * const op = utils.operationOrders
+	 * const nftOnly = utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty])
+	 * const history = await client.database.getAccountHistory('alice', -1, 100, nftOnly)
+	 */
+	export function makeBitMaskFilter(allowedOperations: number[]): [string | null, string | null];
+
+}
 declare module 'dpixa/src/crypto' {
 	/**
 	 * @file Hive crypto helpers.
@@ -1342,6 +1636,10 @@ declare module 'dpixa/src/crypto' {
 	     * Create a new instance from a seed.
 	     */
 	    static fromSeed(seed: string): PrivateKey;
+	    /**
+	     * Create a new key at random, with the random numbers of the system (`crypto.getRandomValues`).
+	     */
+	    static random(): PrivateKey;
 	    /**
 	     * Create key from username and password.
 	     */
@@ -1671,7 +1969,7 @@ declare module 'dpixa/src/chain/operation' {
 	 * `hardfork_hive_restore` and `dhf_conversion`; `sps_fund`, `hardfork_pixa`,
 	 * `hardfork_pixa_restore` and `sps_convert` are the names earlier dpixa versions used.
 	 */
-	export type VirtualOperationName = 'fill_convert_request' | 'author_reward' | 'curation_reward' | 'comment_reward' | 'liquidity_reward' | 'interest' | 'fill_vesting_withdraw' | 'fill_order' | 'shutdown_witness' | 'fill_transfer_from_savings' | 'hardfork' | 'comment_payout_update' | 'return_vesting_delegation' | 'comment_benefactor_reward' | 'producer_reward' | 'clear_null_account_balance' | 'proposal_pay' | 'dhf_funding' | 'sps_fund' | 'hardfork_hive' | 'hardfork_pixa' | 'hardfork_hive_restore' | 'hardfork_pixa_restore' | 'delayed_voting' | 'consolidate_treasury_balance' | 'effective_comment_vote' | 'ineffective_delete_comment' | 'dhf_conversion' | 'sps_convert' | 'expired_account_notification' | 'changed_recovery_account' | 'transfer_to_vesting_completed' | 'pow_reward' | 'vesting_shares_split' | 'account_created' | 'fill_collateralized_convert_request' | 'system_warning' | 'fill_recurrent_transfer' | 'failed_recurrent_transfer' | 'limit_order_cancelled' | 'producer_missed' | 'proposal_fee' | 'collateralized_convert_immediate_conversion' | 'escrow_approved' | 'escrow_rejected' | 'proxy_cleared' | 'declined_voting_rights' | 'nft_sold' | 'nft_royalty';
+	export type VirtualOperationName = 'fill_convert_request' | 'author_reward' | 'curation_reward' | 'comment_reward' | 'liquidity_reward' | 'interest' | 'fill_vesting_withdraw' | 'fill_order' | 'shutdown_witness' | 'fill_transfer_from_savings' | 'hardfork' | 'comment_payout_update' | 'return_vesting_delegation' | 'comment_benefactor_reward' | 'producer_reward' | 'clear_null_account_balance' | 'proposal_pay' | 'dhf_funding' | 'sps_fund' | 'hardfork_hive' | 'hardfork_pixa' | 'hardfork_hive_restore' | 'hardfork_pixa_restore' | 'delayed_voting' | 'consolidate_treasury_balance' | 'effective_comment_vote' | 'ineffective_delete_comment' | 'dhf_conversion' | 'sps_convert' | 'expired_account_notification' | 'changed_recovery_account' | 'transfer_to_vesting_completed' | 'pow_reward' | 'vesting_shares_split' | 'account_created' | 'fill_collateralized_convert_request' | 'system_warning' | 'fill_recurrent_transfer' | 'failed_recurrent_transfer' | 'limit_order_cancelled' | 'producer_missed' | 'proposal_fee' | 'collateralized_convert_immediate_conversion' | 'escrow_approved' | 'escrow_rejected' | 'proxy_cleared' | 'declined_voting_rights' | 'nft_sold' | 'nft_royalty' | 'convert_request_returned' | 'account_restriction_changed';
 	/**
 	 * Generic operation.
 	 */
@@ -2659,75 +2957,43 @@ declare module 'dpixa/src/chain/operation' {
 	        royalty: Asset | string;
 	    };
 	}
-
-}
-declare module 'dpixa/src/iterator-stream' {
 	/**
-	 * @file Small object-mode readable stream for environments without Node's
-	 * `stream` module (browsers, web workers).
-	 *
-	 * `utils.iteratorStream()` returns a real `stream.PassThrough` under Node.
-	 * Elsewhere it used to need the `stream-browserify` polyfill, which brings
-	 * readable-stream, events, buffer, process, util and string_decoder into the
-	 * bundle. This class covers what callers of the block/operation streams use:
-	 *
-	 *   - on / addListener / once / off / removeListener / removeAllListeners / emit
-	 *   - 'data', 'end', 'error' and 'close' events
-	 *   - pause() / resume() / isPaused()
-	 *   - pipe(destination) with backpressure (waits for 'drain' when write()
-	 *     returns false) and destroy()
-	 *   - async iteration (`for await (const item of stream)`)
-	 *
-	 * Like a Node Readable it starts paused and begins pulling from the iterator
-	 * once a 'data' listener is added, or on resume() / pipe().
+	 * Virtual operation 95 (hardfork 32): PXS that waited in a `convert` request come back to their owner
+	 * without being converted, always at the end of the 3.5 days of the request. All of them come back when
+	 * the request was made before the hardfork and still waited at it, or when the owner is on the transfer
+	 * blacklist by then. A part comes back, next to `fill_convert_request`, when PIXA fell since the request
+	 * and not all PXS were needed.
 	 */
-	type Listener = (...args: any[]) => void;
-	/** What pipe() needs from a destination (a Node Writable fits). */
-	interface PipeDestination {
-	    write(chunk: any): boolean | void;
-	    end?(): void;
-	    once?(event: string, listener: Listener): unknown;
+	export interface ConvertRequestReturnedOperation extends Operation {
+	    0: 'convert_request_returned';
+	    1: {
+	        owner: string;
+	        requestid: number;
+	        /** The PXS that came back. */
+	        amount: Asset | string;
+	    };
 	}
-	export class IteratorStream<T = any> {
-	    private readonly iterator;
-	    readable: boolean;
-	    destroyed: boolean;
-	    private readonly listeners;
-	    private flowing;
-	    private pausedByUser;
-	    private started;
-	    private wake;
-	    constructor(iterator: AsyncIterator<T>);
-	    on(event: string | symbol, listener: Listener): this;
-	    addListener(event: string | symbol, listener: Listener): this;
-	    once(event: string | symbol, listener: Listener): this;
-	    off(event: string | symbol, listener: Listener): this;
-	    removeListener(event: string | symbol, listener: Listener): this;
-	    removeAllListeners(event?: string | symbol): this;
-	    listenerCount(event: string | symbol): number;
-	    emit(event: string | symbol, ...args: any[]): boolean;
-	    pause(): this;
-	    resume(): this;
-	    isPaused(): boolean;
-	    pipe<W extends PipeDestination>(destination: W, options?: {
-	        end?: boolean;
-	    }): W;
-	    destroy(error?: Error): this;
-	    [Symbol.asyncIterator](): AsyncIterator<T>;
-	    private signal;
-	    private waitUntilFlowing;
-	    private pump;
+	/**
+	 * Virtual operation 96 (hardfork 32): the witnesses' restriction of an account starts or ends. When
+	 * the one on votes starts, the witness votes of the account are removed without another operation.
+	 */
+	export interface AccountRestrictionChangedOperation extends Operation {
+	    0: 'account_restriction_changed';
+	    1: {
+	        account: string;
+	        /** `transfer`: no value leaves the account; `vote`: the account cannot vote. */
+	        blacklist: 'transfer' | 'vote';
+	        restricted: boolean;
+	    };
 	}
-	export {};
 
 }
-declare module 'dpixa/src/utils' {
+declare module 'dpixa/src/chain/blacklist' {
 	/**
-	 * @file Misc utility functions.
-	 * @author Johan Nordberg <code@johan-nordberg.com> / Matias Affolter
+	 * @file The two blacklists of the witnesses (hardfork 32): names, limits and checks.
+	 * @author Matias Affolter
 	 * @license
-	 * Copyright (c) 2017 Johan Nordberg. All Rights Reserved.
-	 * Copyright (c) 2025 Matias Affolter. All Rights Reserved.
+	 * Copyright (c) 2026 Matias Affolter. All Rights Reserved.
 	 *
 	 * Redistribution and use in source and binary forms, with or without modification,
 	 * are permitted provided that the following conditions are met:
@@ -2757,172 +3023,246 @@ declare module 'dpixa/src/utils' {
 	 * You acknowledge that this software is not designed, licensed or intended for use
 	 * in the design, construction, operation or maintenance of any military facility.
 	 */
-	import type { WitnessSetPropertiesOperation } from 'dpixa/src/chain/operation';
-	import type { WitnessProps } from 'dpixa/src/witness';
-	export type { WitnessProps } from 'dpixa/src/witness';
-	/**
-	 * Anything with an EventEmitter-style `once()`.
-	 */
-	export interface EventEmitterLike {
-	    once(eventName: string | symbol, listener: (...args: any[]) => void): unknown;
+	import type { Operation } from 'dpixa/src/chain/operation';
+	/** One of the two lists of a witness. */
+	export type BlacklistName = 'transfer' | 'vote';
+	/** Both lists, in the order of their properties. */
+	export const BLACKLIST_NAMES: BlacklistName[];
+	/** Most names one operation can carry for each list, added and removed together. */
+	export const BLACKLIST_MAX_NAMES_PER_OPERATION = 400;
+	/** Most names a witness can hold on each list. */
+	export const BLACKLIST_MAX_NAMES = 5000;
+	/** Accounts the chain refuses on a list: the treasury and the technical accounts. */
+	export const BLACKLIST_PROTECTED_ACCOUNTS: string[];
+	/** The hardfork that brings the lists: 1.32.0. */
+	export const BLACKLIST_HARDFORK = 32;
+	/** Names to add to a list and names to take off it. */
+	export interface BlacklistChange {
+	    add?: string[];
+	    remove?: string[];
+	}
+	/** What a witness changes, list by list. */
+	export interface BlacklistChanges {
+	    /** List 1: no value leaves these accounts. */
+	    transfer?: BlacklistChange;
+	    /** List 2: these accounts cannot vote. */
+	    vote?: BlacklistChange;
+	}
+	/** The list changes one `witness_set_properties` operation holds, see {@link readBlacklists}. */
+	export interface WitnessBlacklists {
+	    witness: string;
+	    transfer: Required<BlacklistChange>;
+	    vote: Required<BlacklistChange>;
 	}
 	/**
-	 * Return a promise that will resove when a specific event is emitted.
+	 * Whether `name` can be an account name, by the node's rule: 3 to 16 characters, in parts of at least
+	 * 3 separated by dots; a part starts with a letter, ends with a letter or a digit and holds letters,
+	 * digits and dashes. Lower case only.
 	 */
-	export function waitForEvent<T>(emitter: EventEmitterLike, eventName: string | symbol): Promise<T>;
+	export const isValidAccountName: (name: string) => boolean;
 	/**
-	 * Sleep for N milliseconds.
+	 * The change of one list in the form it is signed in: each name once, in byte order. Throws when the
+	 * node would refuse it: a malformed name, a name both added and removed, or a protected account.
+	 * The number of names is not checked here: {@link splitBlacklistChanges} spreads them over operations.
 	 */
-	export function sleep(ms: number): Promise<void>;
+	export const checkBlacklistChange: (list: BlacklistName, change: BlacklistChange | undefined) => Required<BlacklistChange>;
 	/**
-	 * Return a stream that emits iterator values.
+	 * The changes, checked and cut into pieces that fit one operation each (400 names per list, added and
+	 * removed together). Names are taken off first, so that a nearly full list has room for the new ones.
+	 * Throws when there is nothing to change.
+	 */
+	export const splitBlacklistChanges: (changes: BlacklistChanges) => BlacklistChanges[];
+	/** Every name of the changes, once. */
+	export const blacklistAccounts: (changes: BlacklistChanges) => string[];
+	/**
+	 * What an operation changes on the lists of a witness, or undefined when it changes nothing there.
+	 * Use it to show what a transaction signs, or what a block holds. Throws when a list property cannot
+	 * be read (the node ignores such a property before hardfork 32 and refuses it from then on), and when
+	 * a property is given twice: the node uses the first one, so the other would hide it from the reader.
+	 */
+	export const readBlacklists: (operation: Operation) => WitnessBlacklists | undefined;
+
+}
+declare module 'dpixa/src/helpers/blacklist' {
+	/**
+	 * @file Blacklists of the witnesses (hardfork 32): reading them and publishing a witness's own.
+	 * @author Matias Affolter
+	 * @license
+	 * Copyright (c) 2026 Matias Affolter. All Rights Reserved.
 	 *
-	 * Under Node.js this is an object-mode `stream.PassThrough`, as before. In
-	 * browsers it is a lightweight `IteratorStream` (src/iterator-stream.ts) with the same
-	 * on('data' | 'end' | 'error') / pipe() / pause() / resume() surface; for
-	 * new browser code prefer the async iterators (`getBlocks()` etc.) directly.
-	 */
-	export function iteratorStream<T>(iterator: AsyncIterableIterator<T>): NodeJS.ReadableStream;
-	/**
-	 * Return a deep copy of a JSON-serializable object.
-	 */
-	export function copy<T>(object: T): T;
-	/**
-	 * Fetch API wrapper that retries until timeout is reached.
+	 * Redistribution and use in source and binary forms, with or without modification,
+	 * are permitted provided that the following conditions are met:
 	 *
-	 * Uses the platform `fetch` (browsers, Node.js, workers) — no
-	 * cross-fetch / node-fetch / whatwg-fetch polyfills.
-	 */
-	export function retryingFetch(currentAddress: string, allAddresses: string | string[], opts: any, timeout: number, failoverThreshold: number, consoleOnFailover: boolean, backoff: (attempt: number) => number, fetchTimeout?: (attempt: number) => number): Promise<{
-	    response: any;
-	    currentAddress: string;
-	}>;
-	/**
-	 * Build a `witness_set_properties` operation with hex-serialized props.
+	 *  1. Redistribution of source code must retain the above copyright notice, this
+	 *     list of conditions and the following disclaimer.
 	 *
-	 * Needs the serializer, so it lives with the crypto code (see witness.ts);
-	 * this wrapper keeps it on `utils` for the lite entry point and works as soon
-	 * as `@pixagram/dpixa/crypto` (or the full build) has been loaded.
+	 *  2. Redistribution in binary form must reproduce the above copyright notice,
+	 *     this list of conditions and the following disclaimer in the documentation
+	 *     and/or other materials provided with the distribution.
+	 *
+	 *  3. Neither the name of the copyright holder nor the names of its contributors
+	 *     may be used to endorse or promote products derived from this software without
+	 *     specific prior written permission.
+	 *
+	 * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+	 * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+	 * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+	 * IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+	 * INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+	 * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+	 * DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+	 * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+	 * OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
+	 * OF THE POSSIBILITY OF SUCH DAMAGE.
+	 *
+	 * You acknowledge that this software is not designed, licensed or intended for use
+	 * in the design, construction, operation or maintenance of any military facility.
 	 */
-	export const buildWitnessUpdateOp: (owner: string, props: WitnessProps) => WitnessSetPropertiesOperation;
-	export const operationOrders: {
-	    vote: number;
-	    comment: number;
-	    transfer: number;
-	    transfer_to_vesting: number;
-	    withdraw_vesting: number;
-	    limit_order_create: number;
-	    limit_order_cancel: number;
-	    feed_publish: number;
-	    convert: number;
-	    account_create: number;
-	    account_update: number;
-	    witness_update: number;
-	    account_witness_vote: number;
-	    account_witness_proxy: number;
-	    pow: number;
-	    custom: number;
-	    report_over_production: number;
-	    delete_comment: number;
-	    custom_json: number;
-	    comment_options: number;
-	    set_withdraw_vesting_route: number;
-	    limit_order_create2: number;
-	    claim_account: number;
-	    create_claimed_account: number;
-	    request_account_recovery: number;
-	    recover_account: number;
-	    change_recovery_account: number;
-	    escrow_transfer: number;
-	    escrow_dispute: number;
-	    escrow_release: number;
-	    pow2: number;
-	    escrow_approve: number;
-	    transfer_to_savings: number;
-	    transfer_from_savings: number;
-	    cancel_transfer_from_savings: number;
-	    custom_binary: number;
-	    decline_voting_rights: number;
-	    nft: number;
-	    set_reset_account: number;
-	    claim_reward_balance: number;
-	    delegate_vesting_shares: number;
-	    account_create_with_delegation: number;
-	    witness_set_properties: number;
-	    account_update2: number;
-	    create_proposal: number;
-	    update_proposal_votes: number;
-	    remove_proposal: number;
-	    update_proposal: number;
-	    collateralized_convert: number;
-	    recurrent_transfer: number;
-	    fill_convert_request: number;
-	    author_reward: number;
-	    curation_reward: number;
-	    comment_reward: number;
-	    liquidity_reward: number;
-	    interest: number;
-	    fill_vesting_withdraw: number;
-	    fill_order: number;
-	    shutdown_witness: number;
-	    fill_transfer_from_savings: number;
-	    hardfork: number;
-	    comment_payout_update: number;
-	    return_vesting_delegation: number;
-	    comment_benefactor_reward: number;
-	    producer_reward: number;
-	    clear_null_account_balance: number;
-	    proposal_pay: number;
-	    dhf_funding: number;
-	    sps_fund: number;
-	    hardfork_hive: number;
-	    hardfork_pixa: number;
-	    hardfork_hive_restore: number;
-	    hardfork_pixa_restore: number;
-	    delayed_voting: number;
-	    consolidate_treasury_balance: number;
-	    effective_comment_vote: number;
-	    ineffective_delete_comment: number;
-	    dhf_conversion: number;
-	    sps_convert: number;
-	    expired_account_notification: number;
-	    changed_recovery_account: number;
-	    transfer_to_vesting_completed: number;
-	    pow_reward: number;
-	    vesting_shares_split: number;
-	    account_created: number;
-	    fill_collateralized_convert_request: number;
-	    system_warning: number;
-	    fill_recurrent_transfer: number;
-	    failed_recurrent_transfer: number;
-	    limit_order_cancelled: number;
-	    producer_missed: number;
-	    proposal_fee: number;
-	    collateralized_convert_immediate_conversion: number;
-	    escrow_approved: number;
-	    escrow_rejected: number;
-	    proxy_cleared: number;
-	    declined_voting_rights: number;
-	    nft_sold: number;
-	    nft_royalty: number;
-	};
+	import { BlacklistChanges, BlacklistName } from 'dpixa/src/chain/blacklist';
+	import type { Transaction, TransactionConfirmation } from 'dpixa/src/chain/transaction';
+	import type { Client } from 'dpixa/src/client';
+	import type { PrivateKey } from 'dpixa/src/crypto';
+	/** The witnesses whose lists count now (`database_api.get_blacklist_witnesses`). */
+	export interface BlacklistWitnesses {
+	    /** Up to 21 names, most votes first. */
+	    witnesses: string[];
+	    /** How many of them have to name an account on the same list: 17. */
+	    required: number;
+	}
+	/** What the lists say about one account, for one of the two lists. */
+	export interface AccountRestriction {
+	    account: string;
+	    blacklist: BlacklistName;
+	    /** Whether the account is restricted now. */
+	    restricted: boolean;
+	    /** How many of the counting witnesses name it now, at most 21. */
+	    count: number;
+	    /**
+	     * Only while a restriction runs out: it lost its majority because the counting witnesses changed,
+	     * and ends at this time unless 17 name the account again.
+	     */
+	    ends?: string;
+	    /** The counting witnesses that name it now. */
+	    witnesses: string[];
+	}
+	/** Options of {@link BlacklistAPI.prepareShared}. */
+	export interface SharedBlacklistOptions {
+	    /**
+	     * How long the signatures are good for, in milliseconds: 24 hours by default, 48 at most. The
+	     * transaction can be sent only in the last 24 hours of this time.
+	     */
+	    expiresIn?: number;
+	}
 	/**
-	 * The filter of `getAccountHistory`: one bit for each operation number, the operations 0 to 63 in
-	 * the first half and 64 to 127 in the second. {@link makeBitMaskFilter} writes each half as a
-	 * decimal string (a half can exceed what a JavaScript number holds) and null where it selects
-	 * nothing; the node reads both, and plain numbers too.
+	 * The two blacklists of the witnesses, from hardfork 32 on.
+	 *
+	 * Every witness names accounts on two lists of its own: `transfer` (no value leaves the account) and
+	 * `vote` (the account cannot vote). While 17 of the 21 counting witnesses name an account on the same
+	 * list, it is restricted. Reads come from `database_api` of a node of release 1.32.
 	 */
-	export type OperationBitmask = [string | number | null, string | number | null];
-	/**
-	 * Make bitmask filter to be used with getAccountHistory call
-	 * @param allowedOperations Array of operations index numbers ({@link operationOrders})
-	 * @example
-	 * // an account's NFT operations: what it signed, the copies it was given, the sales of its copies and NFTs
-	 * const op = utils.operationOrders
-	 * const nftOnly = utils.makeBitMaskFilter([op.nft, op.nft_sold, op.nft_royalty])
-	 * const history = await client.database.getAccountHistory('alice', -1, 100, nftOnly)
-	 */
-	export function makeBitMaskFilter(allowedOperations: number[]): [string | null, string | null];
+	export class BlacklistAPI {
+	    readonly client: Client;
+	    constructor(client: Client);
+	    /** Convenience for calling `database_api`. */
+	    call(method: string, params?: any): Promise<any>;
+	    /**
+	     * Whether hardfork 32 is in force. Before it, a node accepts an operation with lists and ignores
+	     * the lists without saying so.
+	     */
+	    isActive(): Promise<boolean>;
+	    /** The witnesses whose lists count now, and how many of them it takes. */
+	    getCountingWitnesses(): Promise<BlacklistWitnesses>;
+	    /**
+	     * The names on one list of one witness, all of them (up to 5,000, in requests of 1,000).
+	     */
+	    getNames(witness: string, blacklist: BlacklistName): Promise<string[]>;
+	    /**
+	     * What the lists say about these accounts: up to two entries per account, none for an account that
+	     * no counting witness names.
+	     */
+	    getRestrictions(accounts: string[]): Promise<AccountRestriction[]>;
+	    /** Every account that is restricted or named by a counting witness, for one of the lists. */
+	    listRestrictions(blacklist: BlacklistName): Promise<AccountRestriction[]>;
+	    /**
+	     * Change the lists of a witness: names to add and to take off, on either list or on both.
+	     *
+	     * `key` is the block signing key of the witness, which the chain wants for this, or its active key.
+	     * With the active key, the transaction first gives the witness a signing key made for this purpose,
+	     * publishes the lists with it and puts the real signing key back: all of it happens or none of it,
+	     * and the witness keeps signing blocks with its own key.
+	     *
+	     * Names already on the list, or not on it when they are taken off, are no error for the chain.
+	     * Before anything is signed this checks what the chain would ignore or refuse: the hardfork is in
+	     * force, every name exists (see {@link check}), and the key belongs to the witness.
+	     *
+	     * @example
+	     * await client.blacklist.publish({
+	     *   witness: 'alice',
+	     *   transfer: { add: ['mallory', 'mallory2'] },
+	     *   vote: { add: ['mallory', 'mallory2'], remove: ['bob'] }
+	     * }, key)
+	     */
+	    publish(data: {
+	        witness: string;
+	    } & BlacklistChanges, key: PrivateKey): Promise<TransactionConfirmation>;
+	    /**
+	     * Everything {@link publish} checks without a key: that the hardfork is in force, the witness and
+	     * every name exist, no name is protected or both added and removed. Throws with the reason. For
+	     * asking before the user is asked for a key. What only the chain can tell is left to it: the
+	     * resource credits, and whether the list has room (5,000 names).
+	     * @returns The record of the witness.
+	     */
+	    check(data: {
+	        witness: string;
+	    } & BlacklistChanges): Promise<{
+	        [key: string]: any;
+	        signing_key: string;
+	    }>;
+	    /**
+	     * Prepare one transaction in which several witnesses make the same change to their lists. It takes
+	     * effect in one block.
+	     *
+	     * Pass the transaction (it is plain JSON) to each witness, who checks it with {@link readBlacklists}
+	     * and signs it with {@link signShared}; then {@link sendShared} sends it with all the signatures.
+	     * Every witness named here has to sign: a transaction with a signature missing is refused as a
+	     * whole, and leaving a witness out changes what the others signed. The first witness pays the
+	     * resource credits for the names of all of them.
+	     */
+	    prepareShared(data: {
+	        witnesses: string[];
+	    } & BlacklistChanges, options?: SharedBlacklistOptions): Promise<Transaction>;
+	    /**
+	     * The signature of one witness for a shared transaction, made with its block signing key. The
+	     * signature reveals nothing about the key and is useless for any other transaction.
+	     */
+	    signShared(transaction: Transaction, signingKey: PrivateKey): string;
+	    /**
+	     * The witnesses of a shared transaction whose signature is not among these. Throws on a signature
+	     * that belongs to none of them, for example one made for another version of the transaction.
+	     */
+	    missingSignatures(transaction: Transaction, signatures: string[]): string[];
+	    /**
+	     * Send a shared transaction with the signatures of its witnesses. Checks first what would make the
+	     * chain refuse it or ignore the lists, in this order: a missing signature, an expired transaction, a
+	     * witness that changed its signing key since, one that is still too early (more than 24 hours before
+	     * it expires), and the hardfork.
+	     */
+	    sendShared(transaction: Transaction, signatures: string[]): Promise<TransactionConfirmation>;
+	    /** The signatures by the public key they belong to, one for each: the chain refuses a second one. */
+	    private signaturesByKey;
+	    /**
+	     * Who has to sign a shared transaction: the witnesses and the signing keys it names. Throws when it
+	     * holds anything else than list changes. A signing key can also change the signing key itself, the
+	     * url or the price feed of the witness, so nobody must be led to sign that with the lists.
+	     */
+	    private signers;
+	    private getWitness;
+	    private assertActive;
+	    /** The chain refuses a whole operation, or a whole shared transaction, for one unknown name. */
+	    private assertExist;
+	    /** All entries of a paged list. A page starts with the last entry of the one before it. */
+	    private pages;
+	}
 
 }
 declare module 'dpixa/src/helpers/blockchain' {
@@ -3593,7 +3933,7 @@ declare module 'dpixa/src/helpers/database' {
 	 * in the design, construction, operation or maintenance of any military facility.
 	 */
 	import { ExtendedAccount } from 'dpixa/src/chain/account';
-	import { Price } from 'dpixa/src/chain/asset';
+	import { Asset, Price } from 'dpixa/src/chain/asset';
 	import { BlockHeader, SignedBlock } from 'dpixa/src/chain/block';
 	import { Discussion } from 'dpixa/src/chain/comment';
 	import { DynamicGlobalProperties } from 'dpixa/src/chain/misc';
@@ -3634,6 +3974,23 @@ declare module 'dpixa/src/helpers/database' {
 	    start_permlink?: string;
 	    parent_author?: string;
 	    parent_permlink?: string;
+	}
+	/**
+	 * How much an account may convert between PIXA and PXS now (hardfork 32), see
+	 * {@link DatabaseAPI.getConversionPower}.
+	 */
+	export interface ConversionPower {
+	    /** Worth of PXS the account may create in seven days with its present Pixa Power: 10% of it, in PIXA. */
+	    limit: Asset;
+	    /** What it used of that in the last seven days. A conversion from PXS to PIXA counts double. */
+	    used: Asset;
+	    /** What is left: worth of new PXS; a conversion from PXS to PIXA can be worth half of it. */
+	    free: Asset;
+	    /** When used power comes back, oldest first. */
+	    returns: {
+	        time: string;
+	        amount: Asset;
+	    }[];
 	}
 	export class DatabaseAPI {
 	    readonly client: Client;
@@ -3699,6 +4056,13 @@ declare module 'dpixa/src/helpers/database' {
 	     * @param usernames The accounts to fetch.
 	     */
 	    getAccounts(usernames: string[]): Promise<ExtendedAccount[]>;
+	    /**
+	     * How much an account may convert between PIXA and PXS now. In any seven days it can create PXS worth
+	     * 10% of its Pixa Power, or convert PXS worth 5% of it to PIXA, or a mix. Undefined when the
+	     * account does not exist or the node does not know hardfork 32. A node of release 1.32 answers before
+	     * the hardfork as well, when no limit is in force yet: `client.blacklist.isActive()` tells which.
+	     */
+	    getConversionPower(username: string): Promise<ConversionPower | undefined>;
 	    /**
 	     * Returns the details of a transaction based on a transaction id.
 	     */
@@ -4535,6 +4899,7 @@ declare module 'dpixa/src/client' {
 	 * in the design, construction, operation or maintenance of any military facility.
 	 */
 	import { BBuffer as Buffer } from 'dpixa/src/bbuffer';
+	import { BlacklistAPI } from 'dpixa/src/helpers/blacklist';
 	import { Blockchain } from 'dpixa/src/helpers/blockchain';
 	import { BroadcastAPI } from 'dpixa/src/helpers/broadcast';
 	import { DatabaseAPI } from 'dpixa/src/helpers/database';
@@ -4646,6 +5011,10 @@ declare module 'dpixa/src/client' {
 	     */
 	    readonly nft: NftAPI;
 	    /**
+	     * The two blacklists of the witnesses (hardfork 32): who is restricted, and publishing a list.
+	     */
+	    readonly blacklist: BlacklistAPI;
+	    /**
 	     * Accounts by key API helper.
 	     */
 	    readonly keys: AccountByKeyAPI;
@@ -4737,6 +5106,7 @@ declare module 'dpixa/src/index-lite' {
 	 */
 	import * as utils from 'dpixa/src/utils';
 	export { utils };
+	export * from 'dpixa/src/helpers/blacklist';
 	export * from 'dpixa/src/helpers/blockchain';
 	export * from 'dpixa/src/helpers/broadcast';
 	export * from 'dpixa/src/helpers/database';
@@ -4747,6 +5117,7 @@ declare module 'dpixa/src/index-lite' {
 	export * from 'dpixa/src/helpers/transaction';
 	export * from 'dpixa/src/chain/account';
 	export * from 'dpixa/src/chain/asset';
+	export * from 'dpixa/src/chain/blacklist';
 	export * from 'dpixa/src/chain/block';
 	export * from 'dpixa/src/chain/comment';
 	export * from 'dpixa/src/chain/misc';

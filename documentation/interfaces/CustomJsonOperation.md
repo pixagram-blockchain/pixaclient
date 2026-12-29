@@ -6,7 +6,7 @@
 
 # Interface: CustomJsonOperation
 
-Defined in: [chain/operation.ts:404](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L404)
+Defined in: [chain/operation.ts:406](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L406)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"custom_json"`
 
-Defined in: [chain/operation.ts:405](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L405)
+Defined in: [chain/operation.ts:407](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L407)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:405](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:406](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L406)
+Defined in: [chain/operation.ts:408](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L408)
 
 #### id
 

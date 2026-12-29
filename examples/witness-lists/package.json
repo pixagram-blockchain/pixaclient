@@ -1,0 +1,11 @@
+{
+  "name": "witness-lists",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read, change, sign and send the two blacklists of witnesses",
+  "bin": "witness-lists.js",
+  "dependencies": {
+    "@pixagram/dpixa": "^1.10.0"
+  }
+}

@@ -6,7 +6,7 @@
 
 # Interface: VoteOperation
 
-Defined in: [chain/operation.ts:876](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L876)
+Defined in: [chain/operation.ts:878](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L878)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"vote"`
 
-Defined in: [chain/operation.ts:877](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L877)
+Defined in: [chain/operation.ts:879](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L879)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:877](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:878](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L878)
+Defined in: [chain/operation.ts:880](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L880)
 
 #### author
 

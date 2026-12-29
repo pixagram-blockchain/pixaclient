@@ -8,7 +8,7 @@
 
 > **retryingFetch**(`currentAddress`, `allAddresses`, `opts`, `timeout`, `failoverThreshold`, `consoleOnFailover`, `backoff`, `fetchTimeout?`): `Promise`\<\{ `currentAddress`: `string`; `response`: `any`; \}\>
 
-Defined in: [utils.ts:207](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L207)
+Defined in: [utils.ts:209](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L209)
 
 Fetch API wrapper that retries until timeout is reached.
 

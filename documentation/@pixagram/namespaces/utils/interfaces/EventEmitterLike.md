@@ -6,7 +6,7 @@
 
 # Interface: EventEmitterLike
 
-Defined in: [utils.ts:53](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L53)
+Defined in: [utils.ts:55](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L55)
 
 Anything with an EventEmitter-style `once()`.
 
@@ -16,7 +16,7 @@ Anything with an EventEmitter-style `once()`.
 
 > **once**(`eventName`, `listener`): `unknown`
 
-Defined in: [utils.ts:54](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L54)
+Defined in: [utils.ts:56](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L56)
 
 #### Parameters
 

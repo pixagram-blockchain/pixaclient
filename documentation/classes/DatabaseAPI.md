@@ -6,7 +6,7 @@
 
 # Class: DatabaseAPI
 
-Defined in: [helpers/database.ts:96](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L96)
+Defined in: [helpers/database.ts:111](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L111)
 
 ## Constructors
 
@@ -14,7 +14,7 @@ Defined in: [helpers/database.ts:96](https://github.com/pixagram-blockchain/pixa
 
 > **new DatabaseAPI**(`client`): `DatabaseAPI`
 
-Defined in: [helpers/database.ts:97](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L97)
+Defined in: [helpers/database.ts:112](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L112)
 
 #### Parameters
 
@@ -32,7 +32,7 @@ Defined in: [helpers/database.ts:97](https://github.com/pixagram-blockchain/pixa
 
 > `readonly` **client**: [`Client`](Client.md)
 
-Defined in: [helpers/database.ts:97](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L97)
+Defined in: [helpers/database.ts:112](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L112)
 
 ## Methods
 
@@ -40,7 +40,7 @@ Defined in: [helpers/database.ts:97](https://github.com/pixagram-blockchain/pixa
 
 > **call**(`method`, `params?`): `Promise`\<`any`\>
 
-Defined in: [helpers/database.ts:102](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L102)
+Defined in: [helpers/database.ts:117](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L117)
 
 Convenience for calling `database_api`.
 
@@ -64,7 +64,7 @@ Convenience for calling `database_api`.
 
 > **getAccountHistory**(`account`, `from`, `limit`, `operation_bitmask?`): `Promise`\<\[\[`number`, [`AppliedOperation`](../interfaces/AppliedOperation.md)\]\]\>
 
-Defined in: [helpers/database.ts:244](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L244)
+Defined in: [helpers/database.ts:282](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L282)
 
 Returns one or more account history objects for account operations
 
@@ -135,7 +135,7 @@ const history = await client.database.getAccountHistory('alice', -1, 100, nftOnl
 
 > **getAccounts**(`usernames`): `Promise`\<[`ExtendedAccount`](../interfaces/ExtendedAccount.md)[]\>
 
-Defined in: [helpers/database.ts:200](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L200)
+Defined in: [helpers/database.ts:215](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L215)
 
 Return array of account info objects for the usernames passed.
 
@@ -157,7 +157,7 @@ The accounts to fetch.
 
 > **getBlock**(`blockNum`): `Promise`\<[`SignedBlock`](../interfaces/SignedBlock.md)\>
 
-Defined in: [helpers/database.ts:168](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L168)
+Defined in: [helpers/database.ts:183](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L183)
 
 Return block *blockNum*.
 
@@ -177,7 +177,7 @@ Return block *blockNum*.
 
 > **getBlockHeader**(`blockNum`): `Promise`\<[`BlockHeader`](../interfaces/BlockHeader.md)\>
 
-Defined in: [helpers/database.ts:161](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L161)
+Defined in: [helpers/database.ts:176](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L176)
 
 Return header for *blockNum*.
 
@@ -197,7 +197,7 @@ Return header for *blockNum*.
 
 > **getChainProperties**(): `Promise`\<[`ChainProperties`](../interfaces/ChainProperties.md)\>
 
-Defined in: [helpers/database.ts:116](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L116)
+Defined in: [helpers/database.ts:131](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L131)
 
 Return median chain properties decided by witness.
 
@@ -211,7 +211,7 @@ Return median chain properties decided by witness.
 
 > **getConfig**(): `Promise`\<\{\[`name`: `string`\]: `string` \| `number` \| `boolean`; \}\>
 
-Defined in: [helpers/database.ts:154](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L154)
+Defined in: [helpers/database.ts:169](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L169)
 
 Return server config. See:
 https://github.com/steemit/steem/blob/master/libraries/protocol/include/steemit/protocol/config.hpp
@@ -222,11 +222,34 @@ https://github.com/steemit/steem/blob/master/libraries/protocol/include/steemit/
 
 ***
 
+### getConversionPower()
+
+> **getConversionPower**(`username`): `Promise`\<[`ConversionPower`](../interfaces/ConversionPower.md) \| `undefined`\>
+
+Defined in: [helpers/database.ts:225](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L225)
+
+How much an account may convert between PIXA and PXS now. In any seven days it can create PXS worth
+10% of its Pixa Power, or convert PXS worth 5% of it to PIXA, or a mix. Undefined when the
+account does not exist or the node does not know hardfork 32. A node of release 1.32 answers before
+the hardfork as well, when no limit is in force yet: `client.blacklist.isActive()` tells which.
+
+#### Parameters
+
+##### username
+
+`string`
+
+#### Returns
+
+`Promise`\<[`ConversionPower`](../interfaces/ConversionPower.md) \| `undefined`\>
+
+***
+
 ### getCurrentMedianHistoryPrice()
 
 > **getCurrentMedianHistoryPrice**(): `Promise`\<[`Price`](Price.md)\>
 
-Defined in: [helpers/database.ts:132](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L132)
+Defined in: [helpers/database.ts:147](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L147)
 
 Return median price in PXS for 1 PIXA as reported by the witnesses.
 
@@ -240,7 +263,7 @@ Return median price in PXS for 1 PIXA as reported by the witnesses.
 
 > **getDiscussions**(`by`, `query`): `Promise`\<[`Discussion`](../interfaces/Discussion.md)[]\>
 
-Defined in: [helpers/database.ts:189](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L189)
+Defined in: [helpers/database.ts:204](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L204)
 
 Return array of discussions (a.k.a. posts).
 
@@ -269,7 +292,7 @@ The type of sorting for the discussions, valid options are:
 
 > **getDynamicGlobalProperties**(): `Promise`\<[`DynamicGlobalProperties`](../interfaces/DynamicGlobalProperties.md)\>
 
-Defined in: [helpers/database.ts:109](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L109)
+Defined in: [helpers/database.ts:124](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L124)
 
 Return state of server.
 
@@ -283,7 +306,7 @@ Return state of server.
 
 > **getOperations**(`blockNum`, `onlyVirtual?`): `Promise`\<[`AppliedOperation`](../interfaces/AppliedOperation.md)[]\>
 
-Defined in: [helpers/database.ts:175](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L175)
+Defined in: [helpers/database.ts:190](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L190)
 
 Return all applied operations in *blockNum*.
 
@@ -307,7 +330,7 @@ Return all applied operations in *blockNum*.
 
 > **getState**(`path`): `Promise`\<`any`\>
 
-Defined in: [helpers/database.ts:125](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L125)
+Defined in: [helpers/database.ts:140](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L140)
 
 Return all of the state required for a particular url path.
 
@@ -330,7 +353,7 @@ Path component of url conforming to condenser's scheme
 
 > **getTransaction**(`txId`): `Promise`\<[`SignedTransaction`](../interfaces/SignedTransaction.md)\>
 
-Defined in: [helpers/database.ts:207](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L207)
+Defined in: [helpers/database.ts:245](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L245)
 
 Returns the details of a transaction based on a transaction id.
 
@@ -350,7 +373,7 @@ Returns the details of a transaction based on a transaction id.
 
 > **getVersion**(): `Promise`\<`object`\>
 
-Defined in: [helpers/database.ts:270](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L270)
+Defined in: [helpers/database.ts:308](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L308)
 
 return rpc node version
 
@@ -364,7 +387,7 @@ return rpc node version
 
 > **getVestingDelegations**(`account`, `from?`, `limit?`): `Promise`\<[`VestingDelegation`](../interfaces/VestingDelegation.md)[]\>
 
-Defined in: [helpers/database.ts:142](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L142)
+Defined in: [helpers/database.ts:157](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L157)
 
 Get list of delegations made by account.
 
@@ -398,7 +421,7 @@ Number of results, max 1000.
 
 > **verifyAuthority**(`stx`): `Promise`\<`boolean`\>
 
-Defined in: [helpers/database.ts:265](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L265)
+Defined in: [helpers/database.ts:303](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/helpers/database.ts#L303)
 
 Verify signed transaction.
 

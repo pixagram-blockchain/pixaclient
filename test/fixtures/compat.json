@@ -3,6 +3,12 @@
   "AccountByKeyAPI",
   "Asset",
   "Authority",
+  "BLACKLIST_HARDFORK",
+  "BLACKLIST_MAX_NAMES",
+  "BLACKLIST_MAX_NAMES_PER_OPERATION",
+  "BLACKLIST_NAMES",
+  "BLACKLIST_PROTECTED_ACCOUNTS",
+  "BlacklistAPI",
   "Blockchain",
   "BlockchainMode",
   "BroadcastAPI",
@@ -38,6 +44,8 @@
   "Types",
   "VERSION",
   "VOTING_MANA_REGENERATION_SECONDS_PRE_HF31",
+  "blacklistAccounts",
+  "checkBlacklistChange",
   "checkNftMint",
   "cryptoUtils",
   "formatNftId",
@@ -46,6 +54,7 @@
   "getVotingManaRegenerationSeconds",
   "isNftId",
   "isNftNotification",
+  "isValidAccountName",
   "nftActionName",
   "nftMintFee",
   "nftRoyalty",
@@ -55,12 +64,15 @@
   "normalizeTransaction",
   "parseNftId",
   "promotionMemo",
+  "readBlacklists",
+  "splitBlacklistChanges",
   "symbolOfNai",
   "toNftAction",
   "utf8ByteLength",
   "utils"
  ],
  "utilsKeys": [
+  "buildBlacklistOps",
   "buildWitnessUpdateOp",
   "copy",
   "iteratorStream",
@@ -169,7 +181,9 @@
   "proxy_cleared": 91,
   "declined_voting_rights": 92,
   "nft_sold": 93,
-  "nft_royalty": 94
+  "nft_royalty": 94,
+  "convert_request_returned": 95,
+  "account_restriction_changed": 96
  },
  "DEFAULT_ADDRESS_PREFIX": "PIX",
  "DEFAULT_CHAIN_ID": "706978616772616d000000000000000000000000000000000000000000000000",
@@ -3095,7 +3109,7 @@
   ],
   [
    "18446744073709551615",
-   "2147483647"
+   "8589934591"
   ],
   [
    "199284866418737180",

@@ -6,7 +6,7 @@
 
 # Interface: EscrowApproveOperation
 
-Defined in: [chain/operation.ts:459](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L459)
+Defined in: [chain/operation.ts:461](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L461)
 
 The agent and to accounts must approve an escrow transaction for it to be valid on
 the blockchain. Once a part approves the escrow, the cannot revoke their approval.
@@ -22,7 +22,7 @@ Subsequent escrow approve operations, regardless of the approval, will be reject
 
 > **0**: `"escrow_approve"`
 
-Defined in: [chain/operation.ts:460](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L460)
+Defined in: [chain/operation.ts:462](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L462)
 
 #### Overrides
 
@@ -34,7 +34,7 @@ Defined in: [chain/operation.ts:460](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:461](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L461)
+Defined in: [chain/operation.ts:463](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L463)
 
 #### agent
 

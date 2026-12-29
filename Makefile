@@ -44,13 +44,13 @@ test: node_modules
 # memos, RPC request bodies) against test/fixtures/compat.json.
 # test/nft.ts checks the NFT operation against bytes printed by the node itself;
 # test/hf31.ts checks client.nft, the Pixamind additions and the voting bar
-# against a mocked node.
+# against a mocked node; test/hf32.ts the same for the blacklists of the witnesses.
 .PHONY: test-unit
 test-unit: node_modules
 	mocha --exit --require ts-node/register \
 		test/crypto.ts test/serializers.ts test/asset.ts test/memo.ts \
 		test/misc.ts test/iterator-stream.ts test/fetch.ts test/lite.ts test/compat.ts \
-		test/nft.ts test/hf31.ts
+		test/nft.ts test/hf31.ts test/hf32.ts
 
 .PHONY: coverage
 coverage: node_modules

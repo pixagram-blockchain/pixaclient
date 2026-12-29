@@ -37,6 +37,10 @@
  *
  * 1.9.0 adds two exports and changes nothing else: NFT_NOTIFICATION_TYPES and
  * isNftNotification (the notifications of NFT sales, royalties and gifts).
+ *
+ * 1.10.0 adds the exports of the witness blacklists (src/chain/blacklist.ts, BlacklistAPI and
+ * utils.buildBlacklistOps) and the virtual operations 95 and 96 (operationOrders, bitmasks[8]), and
+ * changes nothing else.
  */
 
 const hex = (b) => Buffer.from(b).toString('hex')

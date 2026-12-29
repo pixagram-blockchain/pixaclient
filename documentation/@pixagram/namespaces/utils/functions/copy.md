@@ -8,7 +8,7 @@
 
 > **copy**\<`T`\>(`object`): `T`
 
-Defined in: [utils.ts:133](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L133)
+Defined in: [utils.ts:135](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L135)
 
 Return a deep copy of a JSON-serializable object.
 

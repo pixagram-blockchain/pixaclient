@@ -6,7 +6,7 @@
 
 # Interface: TransferFromSavingsOperation
 
-Defined in: [chain/operation.ts:835](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L835)
+Defined in: [chain/operation.ts:837](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L837)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"transfer_from_savings"`
 
-Defined in: [chain/operation.ts:836](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L836)
+Defined in: [chain/operation.ts:838](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L838)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:836](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:837](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L837)
+Defined in: [chain/operation.ts:839](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L839)
 
 #### amount
 

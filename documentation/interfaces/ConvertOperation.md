@@ -6,7 +6,7 @@
 
 # Interface: ConvertOperation
 
-Defined in: [chain/operation.ts:354](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L354)
+Defined in: [chain/operation.ts:356](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L356)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"convert"`
 
-Defined in: [chain/operation.ts:355](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L355)
+Defined in: [chain/operation.ts:357](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L357)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:355](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:356](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L356)
+Defined in: [chain/operation.ts:358](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L358)
 
 #### amount
 

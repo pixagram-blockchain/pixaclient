@@ -6,7 +6,7 @@
 
 # Interface: NftTransfer
 
-Defined in: [chain/operation.ts:1108](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1108)
+Defined in: [chain/operation.ts:1110](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1110)
 
 nft_transfer, action 4: gives a copy away, without payment and so without royalty. Only the
 owner can. Ends any offer of the copy. Giving it to `null` burns it.
@@ -17,7 +17,7 @@ owner can. Ends any offer of the copy. Giving it to `null` burns it.
 
 > **author**: `string`
 
-Defined in: [chain/operation.ts:1109](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1109)
+Defined in: [chain/operation.ts:1111](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1111)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [chain/operation.ts:1109](https://github.com/pixagram-blockchain/pix
 
 > **edition**: `number`
 
-Defined in: [chain/operation.ts:1112](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1112)
+Defined in: [chain/operation.ts:1114](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1114)
 
 The copy, 1 to the number of copies (the reserve cannot be given as a whole).
 
@@ -35,7 +35,7 @@ The copy, 1 to the number of copies (the reserve cannot be given as a whole).
 
 > `optional` **extensions?**: `any`[]
 
-Defined in: [chain/operation.ts:1116](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1116)
+Defined in: [chain/operation.ts:1118](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1118)
 
 Not used; `[]` when omitted.
 
@@ -45,7 +45,7 @@ Not used; `[]` when omitted.
 
 > **permlink**: `string`
 
-Defined in: [chain/operation.ts:1110](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1110)
+Defined in: [chain/operation.ts:1112](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1112)
 
 ***
 
@@ -53,6 +53,6 @@ Defined in: [chain/operation.ts:1110](https://github.com/pixagram-blockchain/pix
 
 > **to**: `string`
 
-Defined in: [chain/operation.ts:1114](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1114)
+Defined in: [chain/operation.ts:1116](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1116)
 
 The new owner; `null` burns the copy.

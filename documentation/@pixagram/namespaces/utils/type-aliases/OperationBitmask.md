@@ -8,7 +8,7 @@
 
 > **OperationBitmask** = \[`string` \| `number` \| `null`, `string` \| `number` \| `null`\]
 
-Defined in: [utils.ts:446](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L446)
+Defined in: [utils.ts:462](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L462)
 
 The filter of `getAccountHistory`: one bit for each operation number, the operations 0 to 63 in
 the first half and 64 to 127 in the second. [makeBitMaskFilter](../functions/makeBitMaskFilter.md) writes each half as a

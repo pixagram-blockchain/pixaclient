@@ -6,7 +6,7 @@
 
 # Interface: ClaimAccountOperation
 
-Defined in: [chain/operation.ts:301](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L301)
+Defined in: [chain/operation.ts:303](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L303)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"claim_account"`
 
-Defined in: [chain/operation.ts:302](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L302)
+Defined in: [chain/operation.ts:304](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L304)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:302](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:303](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L303)
+Defined in: [chain/operation.ts:305](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L305)
 
 #### creator
 

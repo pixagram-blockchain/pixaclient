@@ -6,7 +6,7 @@
 
 # Interface: AccountUpdateOperation
 
-Defined in: [chain/operation.ts:207](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L207)
+Defined in: [chain/operation.ts:209](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L209)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"account_update"`
 
-Defined in: [chain/operation.ts:208](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L208)
+Defined in: [chain/operation.ts:210](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L210)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:208](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:209](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L209)
+Defined in: [chain/operation.ts:211](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L211)
 
 #### account
 

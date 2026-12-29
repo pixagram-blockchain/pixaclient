@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.10.0 — 2026-12-29
+
+Hardfork 32: the blacklists of the witnesses, the conversion power of an account, and the two new
+virtual operations. The hardfork is set for 31 December 2026, 12:00 UTC. Nothing that worked in 1.9.0
+needs a change, and this version works with nodes before hardfork 32. Only `client.blacklist` needs
+release 1.32 and the hardfork.
+
+### Blacklists of the witnesses
+
+- `client.blacklist.publish({ witness, transfer, vote }, key)` changes the two lists of a witness
+  with its block signing key or with its active key. With the active key, one transaction gives the
+  witness a signing key made for the purpose, publishes the lists and puts the real key back.
+- `client.blacklist.prepareShared`, `signShared`, `missingSignatures` and `sendShared`: the same
+  change of several witnesses in one transaction, each signing on its own machine. `signShared`
+  refuses a transaction that holds anything else than list changes, or a property twice.
+- `client.blacklist.getNames`, `getRestrictions`, `listRestrictions`, `getCountingWitnesses` and
+  `isActive` read the lists and who is restricted (`database_api` of release 1.32).
+- `utils.buildWitnessUpdateOp` writes `transfer_blacklist_add`, `transfer_blacklist_remove`,
+  `vote_blacklist_add` and `vote_blacklist_remove` from arrays of account names;
+  `utils.buildBlacklistOps` builds the operations of a change of any size; `readBlacklists` reads
+  them.
+- What the node would ignore, or refuse for one name, is refused before signing: the hardfork is not
+  in force, an unknown or malformed name, a name both added and removed, a protected account.
+
+### Conversions
+
+- `client.database.getConversionPower(username)`: how much an account may still convert between PIXA
+  and PXS in the seven days that count, and when used power comes back. A node of release 1.32 answers
+  before the hardfork as well, when no limit is in force yet.
+
+### Other
+
+- Virtual operations `convert_request_returned` (95) and `account_restriction_changed` (96), with
+  their types; `utils.operationOrders` and `makeBitMaskFilter` know them.
+- `PrivateKey.random()`.
+
 ## 1.9.0 — 2026-12-25
 
 NFT sales, royalties and gifts in notifications, and the filter of an account's history in

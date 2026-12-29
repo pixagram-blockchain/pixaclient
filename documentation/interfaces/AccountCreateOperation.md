@@ -6,7 +6,7 @@
 
 # Interface: AccountCreateOperation
 
-Defined in: [chain/operation.ts:174](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L174)
+Defined in: [chain/operation.ts:176](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L176)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"account_create"`
 
-Defined in: [chain/operation.ts:175](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L175)
+Defined in: [chain/operation.ts:177](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L177)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:175](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:176](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L176)
+Defined in: [chain/operation.ts:178](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L178)
 
 #### active
 

@@ -10,14 +10,17 @@
  * `@pixagram/dpixa`) anywhere in the app is enough to enable them.
  */
 
-import type { cryptoUtils, PrivateKey, PublicKey } from './crypto'
-import type { buildWitnessUpdateOp } from './witness'
+import type { cryptoUtils, PrivateKey, PublicKey, Signature } from './crypto'
+import type { buildBlacklistOps, buildWitnessUpdateOp } from './witness'
 
 export interface CryptoProvider {
   PrivateKey: typeof PrivateKey
   PublicKey: typeof PublicKey
+  Signature: typeof Signature
   signTransaction: typeof cryptoUtils.signTransaction
   generateTrxId: typeof cryptoUtils.generateTrxId
+  transactionDigest: typeof cryptoUtils.transactionDigest
+  buildBlacklistOps: typeof buildBlacklistOps
   buildWitnessUpdateOp: typeof buildWitnessUpdateOp
 }
 

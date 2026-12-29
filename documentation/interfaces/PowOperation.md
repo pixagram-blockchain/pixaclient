@@ -6,7 +6,7 @@
 
 # Interface: PowOperation
 
-Defined in: [chain/operation.ts:625](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L625)
+Defined in: [chain/operation.ts:627](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L627)
 
 Legacy proof of work operation.
 
@@ -20,7 +20,7 @@ Legacy proof of work operation.
 
 > **0**: `"pow"`
 
-Defined in: [chain/operation.ts:626](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L626)
+Defined in: [chain/operation.ts:628](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L628)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:626](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:627](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L627)
+Defined in: [chain/operation.ts:629](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L629)
 
 #### block\_id
 

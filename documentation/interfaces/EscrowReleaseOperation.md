@@ -6,7 +6,7 @@
 
 # Interface: EscrowReleaseOperation
 
-Defined in: [chain/operation.ts:500](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L500)
+Defined in: [chain/operation.ts:502](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L502)
 
 This operation can be used by anyone associated with the escrow transfer to
 release funds if they have permission.
@@ -27,7 +27,7 @@ If there is a dispute regardless of expiration, the agent can release funds to e
 
 > **0**: `"escrow_release"`
 
-Defined in: [chain/operation.ts:501](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L501)
+Defined in: [chain/operation.ts:503](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L503)
 
 #### Overrides
 
@@ -39,7 +39,7 @@ Defined in: [chain/operation.ts:501](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:502](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L502)
+Defined in: [chain/operation.ts:504](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L504)
 
 #### agent
 

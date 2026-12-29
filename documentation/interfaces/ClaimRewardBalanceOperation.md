@@ -6,7 +6,7 @@
 
 # Interface: ClaimRewardBalanceOperation
 
-Defined in: [chain/operation.ts:287](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L287)
+Defined in: [chain/operation.ts:289](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L289)
 
 Moves pending rewards to the account's balances. Signed with the posting key.
 
@@ -24,7 +24,7 @@ amounts that were signed. Give each amount under one of its names.
 
 > **0**: `"claim_reward_balance"`
 
-Defined in: [chain/operation.ts:288](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L288)
+Defined in: [chain/operation.ts:290](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L290)
 
 #### Overrides
 
@@ -36,7 +36,7 @@ Defined in: [chain/operation.ts:288](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:289](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L289)
+Defined in: [chain/operation.ts:291](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L291)
 
 #### account
 

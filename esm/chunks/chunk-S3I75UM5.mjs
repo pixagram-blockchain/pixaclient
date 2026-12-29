@@ -1,4 +1,4 @@
-/*! @pixagram/dpixa 1.9.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+/*! @pixagram/dpixa 1.10.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
 var __defProp = Object.defineProperty;
 var __export = (target, all) => {
   for (var name in all)
@@ -8,6 +8,7 @@ var __export = (target, all) => {
 // src/utils.ts
 var utils_exports = {};
 __export(utils_exports, {
+  buildBlacklistOps: () => buildBlacklistOps,
   buildWitnessUpdateOp: () => buildWitnessUpdateOp,
   copy: () => copy,
   iteratorStream: () => iteratorStream,
@@ -396,6 +397,7 @@ var failover = (url, urls, currentAddress, consoleOnFailover) => {
   return targetUrl;
 };
 var buildWitnessUpdateOp = (owner, props) => requireCrypto("utils.buildWitnessUpdateOp").buildWitnessUpdateOp(owner, props);
+var buildBlacklistOps = (owner, signingKey, changes) => requireCrypto("utils.buildBlacklistOps").buildBlacklistOps(owner, signingKey, changes);
 var operationOrders = {
   vote: 0,
   // tslint:disable-next-line: object-literal-sort-keys
@@ -503,8 +505,12 @@ var operationOrders = {
   declined_voting_rights: 92,
   nft_sold: 93,
   // hardfork 31
-  nft_royalty: 94
+  nft_royalty: 94,
   // hardfork 31
+  convert_request_returned: 95,
+  // hardfork 32
+  account_restriction_changed: 96
+  // hardfork 32
 };
 function makeBitMaskFilter(allowedOperations) {
   return allowedOperations.reduce(redFunction, [0n, 0n]).map((value) => value !== 0n ? value.toString() : null);
@@ -514,136 +520,6 @@ var redFunction = ([low, high], allowedOperation) => {
     return [low | 1n << BigInt(allowedOperation), high];
   } else {
     return [low, high | 1n << BigInt(allowedOperation - 64)];
-  }
-};
-
-// src/helpers/blockchain.ts
-var BlockchainMode = /* @__PURE__ */ ((BlockchainMode2) => {
-  BlockchainMode2[BlockchainMode2["Irreversible"] = 0] = "Irreversible";
-  BlockchainMode2[BlockchainMode2["Latest"] = 1] = "Latest";
-  return BlockchainMode2;
-})(BlockchainMode || {});
-var Blockchain = class {
-  constructor(client) {
-    this.client = client;
-  }
-  /**
-   * Get latest block number.
-   */
-  async getCurrentBlockNum(mode = 0 /* Irreversible */) {
-    const props = await this.client.database.getDynamicGlobalProperties();
-    switch (mode) {
-      case 0 /* Irreversible */:
-        return props.last_irreversible_block_num;
-      case 1 /* Latest */:
-        return props.head_block_number;
-    }
-  }
-  /**
-   * Get latest block header.
-   */
-  async getCurrentBlockHeader(mode) {
-    return this.client.database.getBlockHeader(
-      await this.getCurrentBlockNum(mode)
-    );
-  }
-  /**
-   * Get latest block.
-   */
-  async getCurrentBlock(mode) {
-    return this.client.database.getBlock(await this.getCurrentBlockNum(mode));
-  }
-  /**
-   * Return a asynchronous block number iterator.
-   * @param options Feed options, can also be a block number to start from.
-   */
-  async *getBlockNumbers(options) {
-    const interval = 3;
-    if (!options) {
-      options = {};
-    } else if (typeof options === "number") {
-      options = { from: options };
-    }
-    let current = await this.getCurrentBlockNum(options.mode);
-    if (options.from !== void 0 && options.from > current) {
-      throw new Error(
-        `From can't be larger than current block num (${current})`
-      );
-    }
-    let seen = options.from !== void 0 ? options.from : current;
-    while (true) {
-      while (current > seen) {
-        yield seen++;
-        if (options.to !== void 0 && seen > options.to) {
-          return;
-        }
-      }
-      await sleep(interval * 1e3);
-      current = await this.getCurrentBlockNum(options.mode);
-    }
-  }
-  /**
-   * Return a stream of block numbers, accepts same parameters as {@link getBlockNumbers}.
-   */
-  getBlockNumberStream(options) {
-    return iteratorStream(this.getBlockNumbers(options));
-  }
-  /**
-   * Return a asynchronous block iterator, accepts same parameters as {@link getBlockNumbers}.
-   */
-  async *getBlocks(options) {
-    for await (const num of this.getBlockNumbers(options)) {
-      yield await this.client.database.getBlock(num);
-    }
-  }
-  /**
-   * Return a stream of blocks, accepts same parameters as {@link getBlockNumbers}.
-   */
-  getBlockStream(options) {
-    return iteratorStream(this.getBlocks(options));
-  }
-  /**
-   * Return a asynchronous operation iterator, accepts same parameters as {@link getBlockNumbers}.
-   */
-  async *getOperations(options) {
-    for await (const num of this.getBlockNumbers(options)) {
-      const operations = await this.client.database.getOperations(num);
-      for (const operation of operations) {
-        yield operation;
-      }
-    }
-  }
-  /**
-   * Return a stream of operations, accepts same parameters as {@link getBlockNumbers}.
-   */
-  getOperationsStream(options) {
-    return iteratorStream(this.getOperations(options));
-  }
-};
-
-// src/chain/account.ts
-var Authority = class _Authority {
-  constructor({ weight_threshold, account_auths, key_auths }) {
-    this.weight_threshold = weight_threshold;
-    this.account_auths = account_auths;
-    this.key_auths = key_auths;
-  }
-  /**
-   * Convenience to create a new instance from PublicKey or authority object.
-   */
-  static from(value) {
-    const PublicKeyClass = peekCrypto()?.PublicKey;
-    if (value instanceof _Authority) {
-      return value;
-    } else if (typeof value === "string" || PublicKeyClass !== void 0 && value instanceof PublicKeyClass) {
-      return new _Authority({
-        account_auths: [],
-        key_auths: [[value, 1]],
-        weight_threshold: 1
-      });
-    } else {
-      return new _Authority(value);
-    }
   }
 };
 
@@ -872,15 +748,15 @@ var Price = class _Price {
    *
    * Both base and quote shall have different symbol defined.
    */
-  constructor(base, quote) {
+  constructor(base, quote2) {
     this.base = base;
-    this.quote = quote;
+    this.quote = quote2;
     assert_default(
-      base.amount !== 0 && quote.amount !== 0,
+      base.amount !== 0 && quote2.amount !== 0,
       "base and quote assets must be non-zero"
     );
     assert_default(
-      base.symbol !== quote.symbol,
+      base.symbol !== quote2.symbol,
       "base and quote can not have the same symbol"
     );
   }
@@ -919,6 +795,841 @@ var Price = class _Price {
       );
     } else {
       throw new Error(`Can not convert ${asset} with ${this}`);
+    }
+  }
+};
+
+// src/chain/blacklist.ts
+var BLACKLIST_NAMES = ["transfer", "vote"];
+var BLACKLIST_MAX_NAMES_PER_OPERATION = 400;
+var BLACKLIST_MAX_NAMES = 5e3;
+var BLACKLIST_PROTECTED_ACCOUNTS = ["miners", "null", "pixa.omnibus", "steem.dao", "temp"];
+var BLACKLIST_HARDFORK = 32;
+var byteOrder = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+var quote = (names) => names.slice(0, 5).map((name) => `'${String(name)}'`).join(", ") + (names.length > 5 ? ` and ${names.length - 5} more` : "");
+var isValidAccountName = (name) => typeof name === "string" && name.length >= 3 && name.length <= 16 && name.split(".").every((part) => /^[a-z][a-z0-9-]+[a-z0-9]$/.test(part));
+var checkNames = (names, what) => {
+  if (names === void 0 || names === null) {
+    return [];
+  }
+  if (!Array.isArray(names)) {
+    throw new Error(`${what}: expected a list of account names`);
+  }
+  const invalid = names.filter((name) => !isValidAccountName(name));
+  if (invalid.length > 0) {
+    throw new Error(`${what}: not an account name: ${quote(invalid)}`);
+  }
+  return [...new Set(names)].sort(byteOrder);
+};
+var checkBlacklistChange = (list, change) => {
+  if (!BLACKLIST_NAMES.includes(list)) {
+    throw new Error(`Unknown blacklist '${String(list)}': it is 'transfer' or 'vote'`);
+  }
+  const unknown = Object.keys(change || {}).filter((key) => key !== "add" && key !== "remove");
+  if (unknown.length > 0) {
+    throw new Error(`${list} blacklist: expected { add, remove }, found ${quote(unknown)}`);
+  }
+  const add = checkNames(change?.add, `${list} blacklist, names to add`);
+  const remove = checkNames(change?.remove, `${list} blacklist, names to remove`);
+  const removed = new Set(remove);
+  const both = add.filter((name) => removed.has(name));
+  if (both.length > 0) {
+    throw new Error(`${list} blacklist: both added and removed: ${quote(both)}`);
+  }
+  const refused = add.filter((name) => BLACKLIST_PROTECTED_ACCOUNTS.includes(name));
+  if (refused.length > 0) {
+    throw new Error(`${list} blacklist: the chain does not let anyone list ${quote(refused)}`);
+  }
+  return { add, remove };
+};
+var splitBlacklistChanges = (changes) => {
+  const unknown = Object.keys(changes || {}).filter((key) => !BLACKLIST_NAMES.includes(key));
+  if (unknown.length > 0) {
+    throw new Error(`Unknown blacklist ${quote(unknown)}: it is 'transfer' or 'vote'`);
+  }
+  const pieces = [];
+  for (const list of BLACKLIST_NAMES) {
+    const { add, remove } = checkBlacklistChange(list, changes?.[list]);
+    const steps = [
+      ...remove.map((name) => ["remove", name]),
+      ...add.map((name) => ["add", name])
+    ];
+    for (let i = 0; i * BLACKLIST_MAX_NAMES_PER_OPERATION < steps.length; i++) {
+      const change = {};
+      const from = i * BLACKLIST_MAX_NAMES_PER_OPERATION;
+      for (const [kind, name] of steps.slice(from, from + BLACKLIST_MAX_NAMES_PER_OPERATION)) {
+        change[kind] = [...change[kind] || [], name];
+      }
+      pieces[i] = { ...pieces[i], [list]: change };
+    }
+  }
+  if (pieces.length === 0) {
+    throw new Error("No account name to add to or remove from a blacklist");
+  }
+  return pieces;
+};
+var blacklistAccounts = (changes) => {
+  const names = /* @__PURE__ */ new Set();
+  for (const list of BLACKLIST_NAMES) {
+    for (const name of [...changes?.[list]?.add || [], ...changes?.[list]?.remove || []]) {
+      names.add(name);
+    }
+  }
+  return [...names].sort(byteOrder);
+};
+var unpackNames = (hex, property) => {
+  const malformed = () => new Error(`${property}: not a packed list of account names`);
+  if (typeof hex !== "string" || hex.length % 2 !== 0 || !/^[0-9a-f]*$/i.test(hex)) {
+    throw malformed();
+  }
+  let position = 0;
+  const byte = () => {
+    if (position >= hex.length) {
+      throw malformed();
+    }
+    const value = parseInt(hex.slice(position, position + 2), 16);
+    position += 2;
+    return value;
+  };
+  const varint = () => {
+    let value = 0;
+    for (let shift = 0; shift < 35; shift += 7) {
+      const next = byte();
+      value += (next & 127) * Math.pow(2, shift);
+      if (next < 128) {
+        return value;
+      }
+    }
+    throw malformed();
+  };
+  const names = [];
+  const count = varint();
+  for (let i = 0; i < count; i++) {
+    const length = varint();
+    let name = "";
+    for (let j = 0; j < length; j++) {
+      name += String.fromCharCode(byte());
+    }
+    names.push(name);
+  }
+  if (position !== hex.length) {
+    throw malformed();
+  }
+  return names;
+};
+var readBlacklists = (operation) => {
+  if (!Array.isArray(operation) || operation[0] !== "witness_set_properties" || !Array.isArray(operation[1]?.props)) {
+    return void 0;
+  }
+  const props = new Map(operation[1].props);
+  if (props.size !== operation[1].props.length) {
+    throw new Error("witness_set_properties: a property is given twice");
+  }
+  const names = (property) => {
+    const value = props.get(property);
+    return value === void 0 ? [] : unpackNames(value, property);
+  };
+  const result = {
+    transfer: { add: names("transfer_blacklist_add"), remove: names("transfer_blacklist_remove") },
+    vote: { add: names("vote_blacklist_add"), remove: names("vote_blacklist_remove") },
+    witness: operation[1].owner
+  };
+  return blacklistAccounts(result).length > 0 ? result : void 0;
+};
+
+// src/bbuffer.ts
+var HEX_CHARS = "0123456789abcdef";
+function bytesToHex(bytes, start = 0, end = bytes.length) {
+  let out = "";
+  for (let i = start; i < end; i++) {
+    const b = bytes[i];
+    out += HEX_CHARS[b >>> 4] + HEX_CHARS[b & 15];
+  }
+  return out;
+}
+function hexToBytes(hex) {
+  if (hex.length >= 2 && hex[0] === "0" && (hex[1] === "x" || hex[1] === "X")) {
+    hex = hex.slice(2);
+  }
+  if (hex.length % 2 !== 0) {
+    hex = "0" + hex;
+  }
+  const out = new Uint8Array(hex.length >>> 1);
+  for (let i = 0; i < out.length; i++) {
+    const hi = parseHexChar(hex.charCodeAt(i * 2));
+    const lo = parseHexChar(hex.charCodeAt(i * 2 + 1));
+    if (hi < 0 || lo < 0) {
+      throw new Error(`Invalid hex string at position ${i * 2}`);
+    }
+    out[i] = hi << 4 | lo;
+  }
+  return out;
+}
+function parseHexChar(code) {
+  if (code >= 48 && code <= 57) {
+    return code - 48;
+  }
+  if (code >= 97 && code <= 102) {
+    return code - 87;
+  }
+  if (code >= 65 && code <= 70) {
+    return code - 55;
+  }
+  return -1;
+}
+function binaryToBytes(str) {
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) {
+    out[i] = str.charCodeAt(i) & 255;
+  }
+  return out;
+}
+function bytesToBinary(bytes, start = 0, end = bytes.length) {
+  let out = "";
+  const CHUNK = 32768;
+  for (let i = start; i < end; i += CHUNK) {
+    const slice = bytes.subarray(i, Math.min(i + CHUNK, end));
+    out += String.fromCharCode.apply(null, slice);
+  }
+  return out;
+}
+var textEncoder = new TextEncoder();
+var textDecoder = new TextDecoder("utf-8");
+function utf8ToBytes(str) {
+  return textEncoder.encode(str);
+}
+function bytesToUtf8(bytes, start = 0, end = bytes.length) {
+  return textDecoder.decode(bytes.subarray(start, end));
+}
+function encodeString(str, encoding) {
+  switch (encoding) {
+    case "hex":
+      return hexToBytes(str);
+    case "binary":
+    case "latin1":
+      return binaryToBytes(str);
+    case "utf-8":
+    case "utf8":
+      return utf8ToBytes(str);
+    default:
+      throw new Error(`Unsupported encoding: ${encoding}`);
+  }
+}
+function decodeBytes(bytes, encoding, start = 0, end = bytes.length) {
+  switch (encoding) {
+    case "hex":
+      return bytesToHex(bytes, start, end);
+    case "binary":
+    case "latin1":
+      return bytesToBinary(bytes, start, end);
+    case "utf-8":
+    case "utf8":
+      return bytesToUtf8(bytes, start, end);
+    default:
+      throw new Error(`Unsupported encoding: ${encoding}`);
+  }
+}
+var BBuffer = class _BBuffer extends Uint8Array {
+  /* ---- static factories ---- */
+  /**
+   * Allocate a new zero-filled buffer of the given size.
+   * The optional `fill` argument is a byte value (0-255) to pre-fill with.
+   */
+  static alloc(size, fill = 0) {
+    const buf = new _BBuffer(size);
+    if (fill !== 0) {
+      buf.fill(fill);
+    }
+    return buf;
+  }
+  static from(value, encoding = "utf-8") {
+    if (typeof value === "string") {
+      const bytes = encodeString(value, encoding);
+      return _BBuffer.fromUint8Array(bytes);
+    }
+    if (value instanceof _BBuffer) {
+      const out = new _BBuffer(value.length);
+      out.set(value);
+      return out;
+    }
+    if (value instanceof Uint8Array) {
+      const out = new _BBuffer(value.length);
+      out.set(value);
+      return out;
+    }
+    if (value instanceof ArrayBuffer) {
+      const view = new Uint8Array(value);
+      const out = new _BBuffer(view.length);
+      out.set(view);
+      return out;
+    }
+    const arr = value;
+    const result = new _BBuffer(arr.length);
+    for (let i = 0; i < arr.length; i++) {
+      result[i] = arr[i] & 255;
+    }
+    return result;
+  }
+  /** Concatenate a list of Uint8Arrays / BBuffers into a single new buffer. */
+  static concat(list, totalLength) {
+    if (totalLength === void 0) {
+      totalLength = 0;
+      for (const item of list) {
+        totalLength += item.length;
+      }
+    }
+    const out = new _BBuffer(totalLength);
+    let offset = 0;
+    for (const item of list) {
+      if (offset + item.length > totalLength) {
+        out.set(item.subarray(0, totalLength - offset), offset);
+        break;
+      }
+      out.set(item, offset);
+      offset += item.length;
+    }
+    return out;
+  }
+  /** Internal helper: wrap a Uint8Array in a BBuffer with its own memory. */
+  static fromUint8Array(bytes) {
+    const out = new _BBuffer(bytes.length);
+    out.set(bytes);
+    return out;
+  }
+  /* ---- instance methods ---- */
+  /**
+   * Return a string in the given encoding. Defaults to utf-8 so that calls
+   * like `buf.toString()` behave like Node.js `Buffer`.
+   */
+  toString(encoding = "utf-8", start = 0, end = this.length) {
+    return decodeBytes(this, encoding, start, end);
+  }
+  /**
+   * Return an *independent* copy of the sub-range. Node's `Buffer.slice`
+   * returns a view that aliases the original; that aliasing is one of the
+   * classes of bug this module is meant to prevent, so we always copy.
+   */
+  slice(begin = 0, end = this.length) {
+    const len = this.length;
+    const s = begin < 0 ? Math.max(len + begin, 0) : Math.min(begin, len);
+    let e = end < 0 ? Math.max(len + end, 0) : Math.min(end, len);
+    if (e < s) {
+      e = s;
+    }
+    const out = new _BBuffer(e - s);
+    out.set(super.subarray(s, e));
+    return out;
+  }
+  /** Read a single unsigned byte. */
+  readUInt8(offset = 0) {
+    if (offset < 0 || offset >= this.length) {
+      throw new RangeError(`readUInt8 out of range: ${offset}`);
+    }
+    return this[offset];
+  }
+  /** Write a single unsigned byte. Returns new offset like Node. */
+  writeUInt8(value, offset = 0) {
+    if (offset < 0 || offset >= this.length) {
+      throw new RangeError(`writeUInt8 out of range: ${offset}`);
+    }
+    this[offset] = value & 255;
+    return offset + 1;
+  }
+  /**
+   * Read an unsigned little-endian 16/32-bit integer at `offset`.
+   * Matches Node.js `Buffer.prototype.readUInt{16,32}LE`.
+   */
+  readUInt16LE(offset = 0) {
+    if (offset < 0 || offset + 2 > this.length) {
+      throw new RangeError(`readUInt16LE out of range: ${offset}`);
+    }
+    return this[offset] | this[offset + 1] << 8;
+  }
+  readUInt32LE(offset = 0) {
+    if (offset < 0 || offset + 4 > this.length) {
+      throw new RangeError(`readUInt32LE out of range: ${offset}`);
+    }
+    return (this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16 | this[offset + 3] << 24) >>> 0;
+  }
+  /** Big-endian variants, for completeness. */
+  readUInt16BE(offset = 0) {
+    if (offset < 0 || offset + 2 > this.length) {
+      throw new RangeError(`readUInt16BE out of range: ${offset}`);
+    }
+    return this[offset] << 8 | this[offset + 1];
+  }
+  readUInt32BE(offset = 0) {
+    if (offset < 0 || offset + 4 > this.length) {
+      throw new RangeError(`readUInt32BE out of range: ${offset}`);
+    }
+    return (this[offset] << 24 | this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3]) >>> 0;
+  }
+  /**
+   * Copy bytes from this buffer into `target`, starting at `targetStart`,
+   * reading `[sourceStart, sourceEnd)` of this buffer. Mirrors Node's
+   * `Buffer.prototype.copy` return value (number of bytes copied).
+   */
+  copy(target, targetStart = 0, sourceStart = 0, sourceEnd = this.length) {
+    if (sourceEnd > this.length) {
+      sourceEnd = this.length;
+    }
+    if (sourceStart < 0) {
+      sourceStart = 0;
+    }
+    if (sourceEnd <= sourceStart) {
+      return 0;
+    }
+    const available = target.length - targetStart;
+    const want = sourceEnd - sourceStart;
+    const n = Math.min(available, want);
+    if (n <= 0) {
+      return 0;
+    }
+    target.set(super.subarray(sourceStart, sourceStart + n), targetStart);
+    return n;
+  }
+};
+
+// src/helpers/blacklist.ts
+var HOUR = 60 * 60 * 1e3;
+var SIGNATURE_SIZE = 65;
+var ACCOUNTS_PER_REQUEST = 100;
+var LIST_PROPERTIES = BLACKLIST_NAMES.flatMap((list) => [`${list}_blacklist_add`, `${list}_blacklist_remove`]);
+var PAGE = 1e3;
+var isNullKey = (key) => /1{30,}/.test(key);
+var chainTime = (time) => Date.parse(time.endsWith("Z") ? time : time + "Z");
+var listed = (names) => names.slice(0, 5).map((name) => `@${name}`).join(", ") + (names.length > 5 ? ` and ${names.length - 5} more` : "");
+var BlacklistAPI = class {
+  constructor(client) {
+    this.client = client;
+  }
+  /** Convenience for calling `database_api`. */
+  call(method, params = {}) {
+    return this.client.call("database_api", method, params);
+  }
+  // ---------------------------------------------------------------- reads
+  /**
+   * Whether hardfork 32 is in force. Before it, a node accepts an operation with lists and ignores
+   * the lists without saying so.
+   */
+  async isActive() {
+    const version = String(await this.client.call("condenser_api", "get_hardfork_version", []));
+    const [major, hardfork] = version.split(".").map(Number);
+    return major > 1 || major === 1 && hardfork >= BLACKLIST_HARDFORK;
+  }
+  /** The witnesses whose lists count now, and how many of them it takes. */
+  async getCountingWitnesses() {
+    return this.call("get_blacklist_witnesses", {});
+  }
+  /**
+   * The names on one list of one witness, all of them (up to 5,000, in requests of 1,000).
+   */
+  async getNames(witness, blacklist) {
+    return this.pages(async (start) => {
+      const page = await this.call("list_witness_blacklist", { blacklist, limit: PAGE, start, witness });
+      return page.accounts || [];
+    }, (name) => name);
+  }
+  /**
+   * What the lists say about these accounts: up to two entries per account, none for an account that
+   * no counting witness names.
+   */
+  async getRestrictions(accounts) {
+    const result = [];
+    for (let i = 0; i < accounts.length; i += ACCOUNTS_PER_REQUEST) {
+      const asked = accounts.slice(i, i + ACCOUNTS_PER_REQUEST);
+      const page = await this.call("find_account_restrictions", { accounts: asked });
+      result.push(...page.restrictions || []);
+    }
+    return result;
+  }
+  /** Every account that is restricted or named by a counting witness, for one of the lists. */
+  async listRestrictions(blacklist) {
+    return this.pages(async (start) => {
+      const page = await this.call("list_account_restrictions", { blacklist, limit: PAGE, start });
+      return page.restrictions || [];
+    }, (restriction) => restriction.account);
+  }
+  // ------------------------------------------------------ a witness's own lists
+  /**
+   * Change the lists of a witness: names to add and to take off, on either list or on both.
+   *
+   * `key` is the block signing key of the witness, which the chain wants for this, or its active key.
+   * With the active key, the transaction first gives the witness a signing key made for this purpose,
+   * publishes the lists with it and puts the real signing key back: all of it happens or none of it,
+   * and the witness keeps signing blocks with its own key.
+   *
+   * Names already on the list, or not on it when they are taken off, are no error for the chain.
+   * Before anything is signed this checks what the chain would ignore or refuse: the hardfork is in
+   * force, every name exists (see {@link check}), and the key belongs to the witness.
+   *
+   * @example
+   * await client.blacklist.publish({
+   *   witness: 'alice',
+   *   transfer: { add: ['mallory', 'mallory2'] },
+   *   vote: { add: ['mallory', 'mallory2'], remove: ['bob'] }
+   * }, key)
+   */
+  async publish(data, key) {
+    const crypto = requireCrypto("client.blacklist.publish");
+    const { witness, ...changes } = data;
+    const record = await this.check(data);
+    const publicKey = key.createPublic(this.client.addressPrefix).toString();
+    if (publicKey === record.signing_key) {
+      return this.client.broadcast.sendOperations(crypto.buildBlacklistOps(witness, publicKey, changes), key);
+    }
+    const [account] = await this.client.database.getAccounts([witness]);
+    const active = account?.active;
+    if (!active || !(active.account_auths.length || active.key_auths.some(([auth]) => String(auth) === publicKey))) {
+      throw new Error(`This key is neither the block signing key nor the active key of @${witness}`);
+    }
+    const temporary = crypto.PrivateKey.random();
+    const temporaryPublic = temporary.createPublic(this.client.addressPrefix).toString();
+    const { symbol } = Asset.from(record.props.account_creation_fee);
+    const setSigningKey = (signingKey) => ["witness_update", {
+      block_signing_key: signingKey,
+      fee: Asset.from(0, symbol).toString(),
+      owner: witness,
+      props: {
+        account_creation_fee: record.props.account_creation_fee,
+        maximum_block_size: record.props.maximum_block_size,
+        pxs_interest_rate: record.props.pxs_interest_rate || 0
+      },
+      url: record.url
+    }];
+    return this.client.broadcast.sendOperations([
+      setSigningKey(temporaryPublic),
+      ...crypto.buildBlacklistOps(witness, temporaryPublic, changes),
+      setSigningKey(record.signing_key)
+    ], [key, temporary]);
+  }
+  /**
+   * Everything {@link publish} checks without a key: that the hardfork is in force, the witness and
+   * every name exist, no name is protected or both added and removed. Throws with the reason. For
+   * asking before the user is asked for a key. What only the chain can tell is left to it: the
+   * resource credits, and whether the list has room (5,000 names).
+   * @returns The record of the witness.
+   */
+  async check(data) {
+    const { witness, ...changes } = data;
+    splitBlacklistChanges(changes);
+    await Promise.all([this.getWitness(witness), this.assertActive(), this.assertExist(changes)]);
+    return this.getWitness(witness);
+  }
+  // ------------------------------------------- one transaction of several witnesses
+  /**
+   * Prepare one transaction in which several witnesses make the same change to their lists. It takes
+   * effect in one block.
+   *
+   * Pass the transaction (it is plain JSON) to each witness, who checks it with {@link readBlacklists}
+   * and signs it with {@link signShared}; then {@link sendShared} sends it with all the signatures.
+   * Every witness named here has to sign: a transaction with a signature missing is refused as a
+   * whole, and leaving a witness out changes what the others signed. The first witness pays the
+   * resource credits for the names of all of them.
+   */
+  async prepareShared(data, options = {}) {
+    const crypto = requireCrypto("client.blacklist.prepareShared");
+    const { witnesses, ...changes } = data;
+    const expiresIn = options.expiresIn === void 0 ? 24 * HOUR : options.expiresIn;
+    if (!(expiresIn > 0 && expiresIn <= 48 * HOUR)) {
+      throw new Error("expiresIn is in milliseconds, 48 hours at most");
+    }
+    const names = [...new Set(witnesses)];
+    if (names.length === 0) {
+      throw new Error("No witness given");
+    }
+    splitBlacklistChanges(changes);
+    const [records, props] = await Promise.all([
+      Promise.all(names.map((name) => this.getWitness(name))),
+      this.client.database.getDynamicGlobalProperties(),
+      this.assertExist(changes)
+    ]);
+    const off = names.filter((_name, i) => isNullKey(records[i].signing_key));
+    if (off.length > 0) {
+      throw new Error(`Turned off, no block signing key: ${listed(off)}`);
+    }
+    const { previous } = await this.client.database.getBlockHeader(props.last_irreversible_block_num);
+    const reference = BBuffer.from(previous, "hex");
+    const operations = [];
+    names.forEach((name, i) => operations.push(...crypto.buildBlacklistOps(name, records[i].signing_key, changes)));
+    const transaction = {
+      expiration: new Date(chainTime(props.time) + expiresIn).toISOString().slice(0, 19),
+      extensions: [],
+      operations,
+      ref_block_num: reference.readUInt32BE(0) & 65535,
+      ref_block_prefix: reference.readUInt32LE(4)
+    };
+    const size = JSON.stringify(transaction).length / 2 + 20 * operations.length + SIGNATURE_SIZE * names.length;
+    if (size > props.maximum_block_size - 256) {
+      throw new Error("Too large for one transaction: spread the names, or the witnesses, over several");
+    }
+    return transaction;
+  }
+  /**
+   * The signature of one witness for a shared transaction, made with its block signing key. The
+   * signature reveals nothing about the key and is useless for any other transaction.
+   */
+  signShared(transaction, signingKey) {
+    const crypto = requireCrypto("client.blacklist.signShared");
+    const publicKey = signingKey.createPublic(this.client.addressPrefix).toString();
+    if (![...this.signers(transaction).values()].includes(publicKey)) {
+      throw new Error(`No witness of this transaction signs with ${publicKey}`);
+    }
+    return signingKey.sign(crypto.transactionDigest(transaction, this.client.chainId)).toString();
+  }
+  /**
+   * The witnesses of a shared transaction whose signature is not among these. Throws on a signature
+   * that belongs to none of them, for example one made for another version of the transaction.
+   */
+  missingSignatures(transaction, signatures) {
+    const found = this.signaturesByKey(transaction, signatures);
+    return [...this.signers(transaction)].filter(([, publicKey]) => !found.has(publicKey)).map(([name]) => name);
+  }
+  /**
+   * Send a shared transaction with the signatures of its witnesses. Checks first what would make the
+   * chain refuse it or ignore the lists, in this order: a missing signature, an expired transaction, a
+   * witness that changed its signing key since, one that is still too early (more than 24 hours before
+   * it expires), and the hardfork.
+   */
+  async sendShared(transaction, signatures) {
+    const missing = this.missingSignatures(transaction, signatures);
+    if (missing.length > 0) {
+      throw new Error(`Not signed yet by ${listed(missing)}`);
+    }
+    const signers = [...this.signers(transaction)];
+    const [records, props] = await Promise.all([
+      Promise.all(signers.map(([name]) => this.getWitness(name))),
+      this.client.database.getDynamicGlobalProperties()
+    ]);
+    const left = chainTime(transaction.expiration) - chainTime(props.time);
+    if (left <= 0) {
+      throw new Error(`The transaction expired at ${transaction.expiration} UTC: prepare and sign a new one`);
+    }
+    const changed = signers.filter(([, key], i) => records[i].signing_key !== key).map(([name]) => name);
+    if (changed.length > 0) {
+      throw new Error(`Changed the signing key since the transaction was prepared: ${listed(changed)}`);
+    }
+    if (left > 24 * HOUR) {
+      throw new Error(`The chain takes a transaction only in the 24 hours before it expires, ${transaction.expiration} UTC`);
+    }
+    await this.assertActive();
+    const signed = {
+      ...transaction,
+      signatures: [...this.signaturesByKey(transaction, signatures).values()]
+    };
+    return this.client.broadcast.send(signed);
+  }
+  // -------------------------------------------------------------- internals
+  /** The signatures by the public key they belong to, one for each: the chain refuses a second one. */
+  signaturesByKey(transaction, signatures) {
+    const crypto = requireCrypto("client.blacklist");
+    const wanted = new Set(this.signers(transaction).values());
+    const digest = crypto.transactionDigest(transaction, this.client.chainId);
+    const found = /* @__PURE__ */ new Map();
+    for (const signature of signatures) {
+      const publicKey = crypto.Signature.fromString(signature).recover(digest, this.client.addressPrefix).toString();
+      if (!wanted.has(publicKey)) {
+        throw new Error(`This signature belongs to no witness of this transaction: ${signature.slice(0, 16)}\u2026`);
+      }
+      found.set(publicKey, signature);
+    }
+    return found;
+  }
+  /**
+   * Who has to sign a shared transaction: the witnesses and the signing keys it names. Throws when it
+   * holds anything else than list changes. A signing key can also change the signing key itself, the
+   * url or the price feed of the witness, so nobody must be led to sign that with the lists.
+   */
+  signers(transaction) {
+    const { PublicKey } = requireCrypto("client.blacklist");
+    const signers = /* @__PURE__ */ new Map();
+    for (const operation of transaction.operations) {
+      const lists = readBlacklists(operation);
+      const props = lists ? operation[1].props : [];
+      const key = props.find(([name]) => name === "key");
+      if (!lists || !key || props.some(([name]) => name !== "key" && !LIST_PROPERTIES.includes(name))) {
+        throw new Error("This is not a shared transaction: it holds something else than changes of witness lists");
+      }
+      const publicKey = new PublicKey(BBuffer.from(key[1], "hex"), this.client.addressPrefix).toString();
+      if ((signers.get(lists.witness) || publicKey) !== publicKey) {
+        throw new Error(`Two signing keys for @${lists.witness} in one transaction`);
+      }
+      signers.set(lists.witness, publicKey);
+    }
+    if (signers.size === 0) {
+      throw new Error("This transaction changes no witness list");
+    }
+    return signers;
+  }
+  async getWitness(name) {
+    const record = await this.client.call("condenser_api", "get_witness_by_account", [name]);
+    if (!record || record.owner !== name) {
+      throw new Error(`@${name} is not a witness`);
+    }
+    return record;
+  }
+  async assertActive() {
+    if (!await this.isActive()) {
+      throw new Error("Hardfork 32 is not in force yet: the chain would ignore the lists");
+    }
+  }
+  /** The chain refuses a whole operation, or a whole shared transaction, for one unknown name. */
+  async assertExist(changes) {
+    const names = blacklistAccounts(changes);
+    const unknown = [];
+    for (let i = 0; i < names.length; i += ACCOUNTS_PER_REQUEST) {
+      const asked = names.slice(i, i + ACCOUNTS_PER_REQUEST);
+      const found = new Set((await this.client.database.getAccounts(asked)).map((account) => account.name));
+      unknown.push(...asked.filter((name) => !found.has(name)));
+    }
+    if (unknown.length > 0) {
+      throw new Error(`No such account: ${listed(unknown)}`);
+    }
+  }
+  /** All entries of a paged list. A page starts with the last entry of the one before it. */
+  async pages(read, nameOf) {
+    const all = /* @__PURE__ */ new Map();
+    let last = "";
+    while (true) {
+      const page = await read(last);
+      const before = all.size;
+      for (const entry of page) {
+        all.set(nameOf(entry), entry);
+      }
+      if (page.length < PAGE || all.size === before) {
+        return [...all.values()];
+      }
+      last = nameOf(page[page.length - 1]);
+    }
+  }
+};
+
+// src/helpers/blockchain.ts
+var BlockchainMode = /* @__PURE__ */ ((BlockchainMode2) => {
+  BlockchainMode2[BlockchainMode2["Irreversible"] = 0] = "Irreversible";
+  BlockchainMode2[BlockchainMode2["Latest"] = 1] = "Latest";
+  return BlockchainMode2;
+})(BlockchainMode || {});
+var Blockchain = class {
+  constructor(client) {
+    this.client = client;
+  }
+  /**
+   * Get latest block number.
+   */
+  async getCurrentBlockNum(mode = 0 /* Irreversible */) {
+    const props = await this.client.database.getDynamicGlobalProperties();
+    switch (mode) {
+      case 0 /* Irreversible */:
+        return props.last_irreversible_block_num;
+      case 1 /* Latest */:
+        return props.head_block_number;
+    }
+  }
+  /**
+   * Get latest block header.
+   */
+  async getCurrentBlockHeader(mode) {
+    return this.client.database.getBlockHeader(
+      await this.getCurrentBlockNum(mode)
+    );
+  }
+  /**
+   * Get latest block.
+   */
+  async getCurrentBlock(mode) {
+    return this.client.database.getBlock(await this.getCurrentBlockNum(mode));
+  }
+  /**
+   * Return a asynchronous block number iterator.
+   * @param options Feed options, can also be a block number to start from.
+   */
+  async *getBlockNumbers(options) {
+    const interval = 3;
+    if (!options) {
+      options = {};
+    } else if (typeof options === "number") {
+      options = { from: options };
+    }
+    let current = await this.getCurrentBlockNum(options.mode);
+    if (options.from !== void 0 && options.from > current) {
+      throw new Error(
+        `From can't be larger than current block num (${current})`
+      );
+    }
+    let seen = options.from !== void 0 ? options.from : current;
+    while (true) {
+      while (current > seen) {
+        yield seen++;
+        if (options.to !== void 0 && seen > options.to) {
+          return;
+        }
+      }
+      await sleep(interval * 1e3);
+      current = await this.getCurrentBlockNum(options.mode);
+    }
+  }
+  /**
+   * Return a stream of block numbers, accepts same parameters as {@link getBlockNumbers}.
+   */
+  getBlockNumberStream(options) {
+    return iteratorStream(this.getBlockNumbers(options));
+  }
+  /**
+   * Return a asynchronous block iterator, accepts same parameters as {@link getBlockNumbers}.
+   */
+  async *getBlocks(options) {
+    for await (const num of this.getBlockNumbers(options)) {
+      yield await this.client.database.getBlock(num);
+    }
+  }
+  /**
+   * Return a stream of blocks, accepts same parameters as {@link getBlockNumbers}.
+   */
+  getBlockStream(options) {
+    return iteratorStream(this.getBlocks(options));
+  }
+  /**
+   * Return a asynchronous operation iterator, accepts same parameters as {@link getBlockNumbers}.
+   */
+  async *getOperations(options) {
+    for await (const num of this.getBlockNumbers(options)) {
+      const operations = await this.client.database.getOperations(num);
+      for (const operation of operations) {
+        yield operation;
+      }
+    }
+  }
+  /**
+   * Return a stream of operations, accepts same parameters as {@link getBlockNumbers}.
+   */
+  getOperationsStream(options) {
+    return iteratorStream(this.getOperations(options));
+  }
+};
+
+// src/chain/account.ts
+var Authority = class _Authority {
+  constructor({ weight_threshold, account_auths, key_auths }) {
+    this.weight_threshold = weight_threshold;
+    this.account_auths = account_auths;
+    this.key_auths = key_auths;
+  }
+  /**
+   * Convenience to create a new instance from PublicKey or authority object.
+   */
+  static from(value) {
+    const PublicKeyClass = peekCrypto()?.PublicKey;
+    if (value instanceof _Authority) {
+      return value;
+    } else if (typeof value === "string" || PublicKeyClass !== void 0 && value instanceof PublicKeyClass) {
+      return new _Authority({
+        account_auths: [],
+        key_auths: [[value, 1]],
+        weight_threshold: 1
+      });
+    } else {
+      return new _Authority(value);
     }
   }
 };
@@ -1209,259 +1920,6 @@ var promotionMemo = (author, permlink, category) => {
     throw new Error(`A promotion names a post: ${JSON.stringify(category)} is not a category`);
   }
   return `/${category}/@${author}/${permlink}`;
-};
-
-// src/bbuffer.ts
-var HEX_CHARS = "0123456789abcdef";
-function bytesToHex(bytes, start = 0, end = bytes.length) {
-  let out = "";
-  for (let i = start; i < end; i++) {
-    const b = bytes[i];
-    out += HEX_CHARS[b >>> 4] + HEX_CHARS[b & 15];
-  }
-  return out;
-}
-function hexToBytes(hex) {
-  if (hex.length >= 2 && hex[0] === "0" && (hex[1] === "x" || hex[1] === "X")) {
-    hex = hex.slice(2);
-  }
-  if (hex.length % 2 !== 0) {
-    hex = "0" + hex;
-  }
-  const out = new Uint8Array(hex.length >>> 1);
-  for (let i = 0; i < out.length; i++) {
-    const hi = parseHexChar(hex.charCodeAt(i * 2));
-    const lo = parseHexChar(hex.charCodeAt(i * 2 + 1));
-    if (hi < 0 || lo < 0) {
-      throw new Error(`Invalid hex string at position ${i * 2}`);
-    }
-    out[i] = hi << 4 | lo;
-  }
-  return out;
-}
-function parseHexChar(code) {
-  if (code >= 48 && code <= 57) {
-    return code - 48;
-  }
-  if (code >= 97 && code <= 102) {
-    return code - 87;
-  }
-  if (code >= 65 && code <= 70) {
-    return code - 55;
-  }
-  return -1;
-}
-function binaryToBytes(str) {
-  const out = new Uint8Array(str.length);
-  for (let i = 0; i < str.length; i++) {
-    out[i] = str.charCodeAt(i) & 255;
-  }
-  return out;
-}
-function bytesToBinary(bytes, start = 0, end = bytes.length) {
-  let out = "";
-  const CHUNK = 32768;
-  for (let i = start; i < end; i += CHUNK) {
-    const slice = bytes.subarray(i, Math.min(i + CHUNK, end));
-    out += String.fromCharCode.apply(null, slice);
-  }
-  return out;
-}
-var textEncoder = new TextEncoder();
-var textDecoder = new TextDecoder("utf-8");
-function utf8ToBytes(str) {
-  return textEncoder.encode(str);
-}
-function bytesToUtf8(bytes, start = 0, end = bytes.length) {
-  return textDecoder.decode(bytes.subarray(start, end));
-}
-function encodeString(str, encoding) {
-  switch (encoding) {
-    case "hex":
-      return hexToBytes(str);
-    case "binary":
-    case "latin1":
-      return binaryToBytes(str);
-    case "utf-8":
-    case "utf8":
-      return utf8ToBytes(str);
-    default:
-      throw new Error(`Unsupported encoding: ${encoding}`);
-  }
-}
-function decodeBytes(bytes, encoding, start = 0, end = bytes.length) {
-  switch (encoding) {
-    case "hex":
-      return bytesToHex(bytes, start, end);
-    case "binary":
-    case "latin1":
-      return bytesToBinary(bytes, start, end);
-    case "utf-8":
-    case "utf8":
-      return bytesToUtf8(bytes, start, end);
-    default:
-      throw new Error(`Unsupported encoding: ${encoding}`);
-  }
-}
-var BBuffer = class _BBuffer extends Uint8Array {
-  /* ---- static factories ---- */
-  /**
-   * Allocate a new zero-filled buffer of the given size.
-   * The optional `fill` argument is a byte value (0-255) to pre-fill with.
-   */
-  static alloc(size, fill = 0) {
-    const buf = new _BBuffer(size);
-    if (fill !== 0) {
-      buf.fill(fill);
-    }
-    return buf;
-  }
-  static from(value, encoding = "utf-8") {
-    if (typeof value === "string") {
-      const bytes = encodeString(value, encoding);
-      return _BBuffer.fromUint8Array(bytes);
-    }
-    if (value instanceof _BBuffer) {
-      const out = new _BBuffer(value.length);
-      out.set(value);
-      return out;
-    }
-    if (value instanceof Uint8Array) {
-      const out = new _BBuffer(value.length);
-      out.set(value);
-      return out;
-    }
-    if (value instanceof ArrayBuffer) {
-      const view = new Uint8Array(value);
-      const out = new _BBuffer(view.length);
-      out.set(view);
-      return out;
-    }
-    const arr = value;
-    const result = new _BBuffer(arr.length);
-    for (let i = 0; i < arr.length; i++) {
-      result[i] = arr[i] & 255;
-    }
-    return result;
-  }
-  /** Concatenate a list of Uint8Arrays / BBuffers into a single new buffer. */
-  static concat(list, totalLength) {
-    if (totalLength === void 0) {
-      totalLength = 0;
-      for (const item of list) {
-        totalLength += item.length;
-      }
-    }
-    const out = new _BBuffer(totalLength);
-    let offset = 0;
-    for (const item of list) {
-      if (offset + item.length > totalLength) {
-        out.set(item.subarray(0, totalLength - offset), offset);
-        break;
-      }
-      out.set(item, offset);
-      offset += item.length;
-    }
-    return out;
-  }
-  /** Internal helper: wrap a Uint8Array in a BBuffer with its own memory. */
-  static fromUint8Array(bytes) {
-    const out = new _BBuffer(bytes.length);
-    out.set(bytes);
-    return out;
-  }
-  /* ---- instance methods ---- */
-  /**
-   * Return a string in the given encoding. Defaults to utf-8 so that calls
-   * like `buf.toString()` behave like Node.js `Buffer`.
-   */
-  toString(encoding = "utf-8", start = 0, end = this.length) {
-    return decodeBytes(this, encoding, start, end);
-  }
-  /**
-   * Return an *independent* copy of the sub-range. Node's `Buffer.slice`
-   * returns a view that aliases the original; that aliasing is one of the
-   * classes of bug this module is meant to prevent, so we always copy.
-   */
-  slice(begin = 0, end = this.length) {
-    const len = this.length;
-    const s = begin < 0 ? Math.max(len + begin, 0) : Math.min(begin, len);
-    let e = end < 0 ? Math.max(len + end, 0) : Math.min(end, len);
-    if (e < s) {
-      e = s;
-    }
-    const out = new _BBuffer(e - s);
-    out.set(super.subarray(s, e));
-    return out;
-  }
-  /** Read a single unsigned byte. */
-  readUInt8(offset = 0) {
-    if (offset < 0 || offset >= this.length) {
-      throw new RangeError(`readUInt8 out of range: ${offset}`);
-    }
-    return this[offset];
-  }
-  /** Write a single unsigned byte. Returns new offset like Node. */
-  writeUInt8(value, offset = 0) {
-    if (offset < 0 || offset >= this.length) {
-      throw new RangeError(`writeUInt8 out of range: ${offset}`);
-    }
-    this[offset] = value & 255;
-    return offset + 1;
-  }
-  /**
-   * Read an unsigned little-endian 16/32-bit integer at `offset`.
-   * Matches Node.js `Buffer.prototype.readUInt{16,32}LE`.
-   */
-  readUInt16LE(offset = 0) {
-    if (offset < 0 || offset + 2 > this.length) {
-      throw new RangeError(`readUInt16LE out of range: ${offset}`);
-    }
-    return this[offset] | this[offset + 1] << 8;
-  }
-  readUInt32LE(offset = 0) {
-    if (offset < 0 || offset + 4 > this.length) {
-      throw new RangeError(`readUInt32LE out of range: ${offset}`);
-    }
-    return (this[offset] | this[offset + 1] << 8 | this[offset + 2] << 16 | this[offset + 3] << 24) >>> 0;
-  }
-  /** Big-endian variants, for completeness. */
-  readUInt16BE(offset = 0) {
-    if (offset < 0 || offset + 2 > this.length) {
-      throw new RangeError(`readUInt16BE out of range: ${offset}`);
-    }
-    return this[offset] << 8 | this[offset + 1];
-  }
-  readUInt32BE(offset = 0) {
-    if (offset < 0 || offset + 4 > this.length) {
-      throw new RangeError(`readUInt32BE out of range: ${offset}`);
-    }
-    return (this[offset] << 24 | this[offset + 1] << 16 | this[offset + 2] << 8 | this[offset + 3]) >>> 0;
-  }
-  /**
-   * Copy bytes from this buffer into `target`, starting at `targetStart`,
-   * reading `[sourceStart, sourceEnd)` of this buffer. Mirrors Node's
-   * `Buffer.prototype.copy` return value (number of bytes copied).
-   */
-  copy(target, targetStart = 0, sourceStart = 0, sourceEnd = this.length) {
-    if (sourceEnd > this.length) {
-      sourceEnd = this.length;
-    }
-    if (sourceStart < 0) {
-      sourceStart = 0;
-    }
-    if (sourceEnd <= sourceStart) {
-      return 0;
-    }
-    const available = target.length - targetStart;
-    const want = sourceEnd - sourceStart;
-    const n = Math.min(available, want);
-    if (n <= 0) {
-      return 0;
-    }
-    target.set(super.subarray(sourceStart, sourceStart + n), targetStart);
-    return n;
-  }
 };
 
 // src/helpers/broadcast.ts
@@ -1837,6 +2295,27 @@ var DatabaseAPI = class {
    */
   getAccounts(usernames) {
     return this.call("get_accounts", [usernames]);
+  }
+  /**
+   * How much an account may convert between PIXA and PXS now. In any seven days it can create PXS worth
+   * 10% of its Pixa Power, or convert PXS worth 5% of it to PIXA, or a mix. Undefined when the
+   * account does not exist or the node does not know hardfork 32. A node of release 1.32 answers before
+   * the hardfork as well, when no limit is in force yet: `client.blacklist.isActive()` tells which.
+   */
+  async getConversionPower(username) {
+    const { accounts } = await this.client.call("database_api", "find_accounts", { accounts: [username] });
+    const account = (accounts || [])[0];
+    if (!account || account.conversion_power_limit === void 0) {
+      return void 0;
+    }
+    const limit = Asset.from(account.conversion_power_limit);
+    const used = Asset.from(account.conversion_power_used);
+    return {
+      free: limit.amount > used.amount ? limit.subtract(used) : Asset.from(0, limit.symbol),
+      limit,
+      returns: (account.conversion_power_returns || []).map((entry) => ({ amount: Asset.from(entry.amount), time: entry.time })),
+      used
+    };
   }
   /**
    * Returns the details of a transaction based on a transaction id.
@@ -2646,7 +3125,7 @@ var VError = class extends Error {
 VError.prototype.name = "VError";
 
 // src/version.ts
-var version_default = "1.9.0";
+var version_default = "1.10.0";
 
 // src/parameters.ts
 var MAINNET_HEX_CHAIN_ID = "706978616772616d000000000000000000000000000000000000000000000000";
@@ -2689,6 +3168,7 @@ var Client = class _Client {
     this.rc = new RCAPI(this);
     this.pixamind = new PixamindAPI(this);
     this.nft = new NftAPI(this);
+    this.blacklist = new BlacklistAPI(this);
     this.keys = new AccountByKeyAPI(this);
     this.transaction = new TransactionStatusAPI(this);
   }
@@ -2806,9 +3286,6 @@ export {
   registerCrypto,
   copy,
   utils_exports,
-  BlockchainMode,
-  Blockchain,
-  assert_default,
   binaryToBytes,
   bytesToBinary,
   utf8ToBytes,
@@ -2816,10 +3293,24 @@ export {
   encodeString,
   decodeBytes,
   BBuffer,
-  Authority,
+  assert_default,
   symbolOfNai,
   Asset,
   Price,
+  BLACKLIST_NAMES,
+  BLACKLIST_MAX_NAMES_PER_OPERATION,
+  BLACKLIST_MAX_NAMES,
+  BLACKLIST_PROTECTED_ACCOUNTS,
+  BLACKLIST_HARDFORK,
+  isValidAccountName,
+  checkBlacklistChange,
+  splitBlacklistChanges,
+  blacklistAccounts,
+  readBlacklists,
+  BlacklistAPI,
+  BlockchainMode,
+  Blockchain,
+  Authority,
   NFT_MAX_EDITIONS,
   NFT_MAX_ROYALTY,
   NFT_MAX_LICENSE_BYTES,
@@ -2867,4 +3358,4 @@ export {
   DEFAULT_ADDRESS_PREFIX,
   Client
 };
-//# sourceMappingURL=chunk-YINNKFV2.mjs.map
+//# sourceMappingURL=chunk-S3I75UM5.mjs.map
