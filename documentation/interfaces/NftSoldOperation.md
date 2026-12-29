@@ -6,7 +6,7 @@
 
 # Interface: NftSoldOperation
 
-Defined in: [chain/operation.ts:1170](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1170)
+Defined in: [chain/operation.ts:1172](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1172)
 
 Virtual operation 93: a listed copy was bought. For a purchase from the reserve (edition 0),
 `edition` is the copy the buyer got.
@@ -21,7 +21,7 @@ Virtual operation 93: a listed copy was bought. For a purchase from the reserve 
 
 > **0**: `"nft_sold"`
 
-Defined in: [chain/operation.ts:1171](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1171)
+Defined in: [chain/operation.ts:1173](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1173)
 
 #### Overrides
 
@@ -33,7 +33,7 @@ Defined in: [chain/operation.ts:1171](https://github.com/pixagram-blockchain/pix
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:1172](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1172)
+Defined in: [chain/operation.ts:1174](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1174)
 
 #### author
 

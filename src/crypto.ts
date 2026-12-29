@@ -48,7 +48,7 @@ import { DEFAULT_ADDRESS_PREFIX, DEFAULT_CHAIN_ID } from './client'
 import { registerCrypto } from './crypto-registry'
 import { VError } from './errors'
 import { copy } from './utils'
-import { buildWitnessUpdateOp } from './witness'
+import { buildBlacklistOps, buildWitnessUpdateOp } from './witness'
 
 /**
  * Wire up the synchronous hash providers that `@noble/secp256k1` v3 needs
@@ -331,6 +331,13 @@ export class PrivateKey {
   }
 
   /**
+   * Create a new key at random, with the random numbers of the system (`crypto.getRandomValues`).
+   */
+  public static random() {
+    return new PrivateKey(Buffer.from(secp256k1.utils.randomSecretKey()))
+  }
+
+  /**
    * Create key from username and password.
    */
   public static fromLogin(
@@ -597,12 +604,15 @@ export const cryptoUtils = {
 }
 
 // Make signing/broadcasting and utils.buildWitnessUpdateOp available to the
-// lite client (see crypto-registry.ts). The closure defers the lookup of
-// buildWitnessUpdateOp, which may not be initialised yet in a circular load.
+// lite client (see crypto-registry.ts). The closures defer the lookup of
+// the builders, which may not be initialised yet in a circular load.
 registerCrypto({
   PrivateKey,
   PublicKey,
+  Signature,
+  buildBlacklistOps: (owner, key, changes) => buildBlacklistOps(owner, key, changes),
   buildWitnessUpdateOp: (owner, props) => buildWitnessUpdateOp(owner, props),
   generateTrxId,
-  signTransaction
+  signTransaction,
+  transactionDigest
 })

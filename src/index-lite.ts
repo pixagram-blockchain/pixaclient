@@ -44,6 +44,7 @@
 import * as utils from './utils'
 export { utils }
 
+export * from './helpers/blacklist'
 export * from './helpers/blockchain'
 export * from './helpers/broadcast'
 export * from './helpers/database'
@@ -55,6 +56,7 @@ export * from './helpers/transaction'
 
 export * from './chain/account'
 export * from './chain/asset'
+export * from './chain/blacklist'
 export * from './chain/block'
 export * from './chain/comment'
 export * from './chain/misc'

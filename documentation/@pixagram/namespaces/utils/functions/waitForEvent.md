@@ -8,7 +8,7 @@
 
 > **waitForEvent**\<`T`\>(`emitter`, `eventName`): `Promise`\<`T`\>
 
-Defined in: [utils.ts:60](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L60)
+Defined in: [utils.ts:62](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L62)
 
 Return a promise that will resove when a specific event is emitted.
 

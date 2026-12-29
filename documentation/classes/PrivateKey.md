@@ -42,7 +42,7 @@ Defined in: [crypto.ts:301](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > **createPublic**(`prefix?`): [`PublicKey`](PublicKey.md)
 
-Defined in: [crypto.ts:406](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L406)
+Defined in: [crypto.ts:413](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L413)
 
 Derive the public key for this private key.
 
@@ -62,7 +62,7 @@ Derive the public key for this private key.
 
 > **get\_shared\_secret**(`public_key`): `BBuffer`
 
-Defined in: [crypto.ts:437](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L437)
+Defined in: [crypto.ts:444](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L444)
 
 Get shared secret for memo cryptography.
 
@@ -90,7 +90,7 @@ that both paths produce byte-for-byte identical output.
 
 > **inspect**(): `string`
 
-Defined in: [crypto.ts:421](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L421)
+Defined in: [crypto.ts:428](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L428)
 
 Used by `utils.inspect` and `console.log` in node.js. Does not show the full key
 to get the full encoded key you need to explicitly call [toString](#tostring).
@@ -105,7 +105,7 @@ to get the full encoded key you need to explicitly call [toString](#tostring).
 
 > **multiply**(`pub`): `BBuffer`
 
-Defined in: [crypto.ts:353](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L353)
+Defined in: [crypto.ts:360](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L360)
 
 Multiply a public key by this private key's scalar. Equivalent to the old
 secp256k1-node `publicKeyTweakMul(pub, secret, compressed=false)`.
@@ -130,7 +130,7 @@ as uncompressed (matching the old `false` compressed flag).
 
 > **sign**(`message`): [`Signature`](Signature.md)
 
-Defined in: [crypto.ts:378](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L378)
+Defined in: [crypto.ts:385](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L385)
 
 Sign message.
 
@@ -167,7 +167,7 @@ otherwise sha256 it a second time.
 
 > **toString**(): `string`
 
-Defined in: [crypto.ts:413](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L413)
+Defined in: [crypto.ts:420](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L420)
 
 Return a WIF-encoded representation of the key.
 
@@ -201,7 +201,7 @@ Convenience to create a new instance from WIF string or buffer.
 
 > `static` **fromLogin**(`username`, `password`, `role?`): `PrivateKey`
 
-Defined in: [crypto.ts:336](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L336)
+Defined in: [crypto.ts:343](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L343)
 
 Create key from username and password.
 
@@ -258,6 +258,20 @@ Create a new instance from a WIF-encoded key.
 ##### wif
 
 `string`
+
+#### Returns
+
+`PrivateKey`
+
+***
+
+### random()
+
+> `static` **random**(): `PrivateKey`
+
+Defined in: [crypto.ts:336](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L336)
+
+Create a new key at random, with the random numbers of the system (`crypto.getRandomValues`).
 
 #### Returns
 

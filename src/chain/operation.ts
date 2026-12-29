@@ -152,6 +152,8 @@ export type VirtualOperationName =  // <id>
   | 'declined_voting_rights' // last_regular + 43
   | 'nft_sold' // last_regular + 44 (93, hardfork 31)
   | 'nft_royalty' // last_regular + 45 (94, hardfork 31)
+  | 'convert_request_returned' // last_regular + 46 (95, hardfork 32)
+  | 'account_restriction_changed' // last_regular + 47 (96, hardfork 32)
 
 /**
  * Generic operation.
@@ -1195,5 +1197,36 @@ export interface NftRoyaltyOperation extends Operation {
     permlink: string
     edition: number
     royalty: Asset | string
+  }
+}
+
+/**
+ * Virtual operation 95 (hardfork 32): PXS that waited in a `convert` request come back to their owner
+ * without being converted, always at the end of the 3.5 days of the request. All of them come back when
+ * the request was made before the hardfork and still waited at it, or when the owner is on the transfer
+ * blacklist by then. A part comes back, next to `fill_convert_request`, when PIXA fell since the request
+ * and not all PXS were needed.
+ */
+export interface ConvertRequestReturnedOperation extends Operation {
+  0: 'convert_request_returned'
+  1: {
+    owner: string // account_name_type
+    requestid: number // uint32_t
+    /** The PXS that came back. */
+    amount: Asset | string
+  }
+}
+
+/**
+ * Virtual operation 96 (hardfork 32): the witnesses' restriction of an account starts or ends. When
+ * the one on votes starts, the witness votes of the account are removed without another operation.
+ */
+export interface AccountRestrictionChangedOperation extends Operation {
+  0: 'account_restriction_changed'
+  1: {
+    account: string // account_name_type
+    /** `transfer`: no value leaves the account; `vote`: the account cannot vote. */
+    blacklist: 'transfer' | 'vote'
+    restricted: boolean
   }
 }

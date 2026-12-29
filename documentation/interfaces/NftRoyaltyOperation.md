@@ -6,7 +6,7 @@
 
 # Interface: NftRoyaltyOperation
 
-Defined in: [chain/operation.ts:1188](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1188)
+Defined in: [chain/operation.ts:1190](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1190)
 
 Virtual operation 94: the royalty of a sale, produced next to nft_sold when it is not zero.
 
@@ -20,7 +20,7 @@ Virtual operation 94: the royalty of a sale, produced next to nft_sold when it i
 
 > **0**: `"nft_royalty"`
 
-Defined in: [chain/operation.ts:1189](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1189)
+Defined in: [chain/operation.ts:1191](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1191)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:1189](https://github.com/pixagram-blockchain/pix
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:1190](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1190)
+Defined in: [chain/operation.ts:1192](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1192)
 
 #### buyer
 

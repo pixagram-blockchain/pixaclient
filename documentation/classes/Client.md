@@ -6,7 +6,7 @@
 
 # Class: Client
 
-Defined in: [client.ts:171](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L171)
+Defined in: [client.ts:172](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L172)
 
 RPC Client
 ----------
@@ -18,7 +18,7 @@ Can be used in both node.js and the browser. Also see [ClientOptions](../interfa
 
 > **new Client**(`address`, `options?`): `Client`
 
-Defined in: [client.ts:250](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L250)
+Defined in: [client.ts:256](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L256)
 
 #### Parameters
 
@@ -45,7 +45,7 @@ Client options.
 
 > **address**: `string` \| `string`[]
 
-Defined in: [client.ts:181](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L181)
+Defined in: [client.ts:182](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L182)
 
 Address to Pixa RPC server.
 String or String[] *read-only*
@@ -56,9 +56,19 @@ String or String[] *read-only*
 
 > `readonly` **addressPrefix**: `string`
 
-Defined in: [client.ts:231](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L231)
+Defined in: [client.ts:237](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L237)
 
 Address prefix for current network.
+
+***
+
+### blacklist
+
+> `readonly` **blacklist**: [`BlacklistAPI`](BlacklistAPI.md)
+
+Defined in: [client.ts:217](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L217)
+
+The two blacklists of the witnesses (hardfork 32): who is restricted, and publishing a list.
 
 ***
 
@@ -66,7 +76,7 @@ Address prefix for current network.
 
 > `readonly` **blockchain**: [`Blockchain`](Blockchain.md)
 
-Defined in: [client.ts:201](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L201)
+Defined in: [client.ts:202](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L202)
 
 Blockchain helper.
 
@@ -76,7 +86,7 @@ Blockchain helper.
 
 > `readonly` **broadcast**: [`BroadcastAPI`](BroadcastAPI.md)
 
-Defined in: [client.ts:196](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L196)
+Defined in: [client.ts:197](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L197)
 
 Broadcast API helper.
 
@@ -86,7 +96,7 @@ Broadcast API helper.
 
 > `readonly` **chainId**: `BBuffer`
 
-Defined in: [client.ts:226](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L226)
+Defined in: [client.ts:232](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L232)
 
 Chain ID for current network.
 
@@ -96,7 +106,7 @@ Chain ID for current network.
 
 > **currentAddress**: `string`
 
-Defined in: [client.ts:236](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L236)
+Defined in: [client.ts:242](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L242)
 
 The RPC node requests go to now; changes when the client fails over to another address.
 
@@ -106,7 +116,7 @@ The RPC node requests go to now; changes when the client fails over to another a
 
 > `readonly` **database**: [`DatabaseAPI`](DatabaseAPI.md)
 
-Defined in: [client.ts:186](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L186)
+Defined in: [client.ts:187](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L187)
 
 Database API helper.
 
@@ -116,7 +126,7 @@ Database API helper.
 
 > `readonly` **keys**: [`AccountByKeyAPI`](AccountByKeyAPI.md)
 
-Defined in: [client.ts:216](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L216)
+Defined in: [client.ts:222](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L222)
 
 Accounts by key API helper.
 
@@ -126,7 +136,7 @@ Accounts by key API helper.
 
 > `readonly` **nft**: [`NftAPI`](NftAPI.md)
 
-Defined in: [client.ts:211](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L211)
+Defined in: [client.ts:212](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L212)
 
 Native NFTs (hardfork 31): chain queries and the actions of nft_operation.
 
@@ -136,7 +146,7 @@ Native NFTs (hardfork 31): chain queries and the actions of nft_operation.
 
 > `readonly` **options**: [`ClientOptions`](../interfaces/ClientOptions.md)
 
-Defined in: [client.ts:175](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L175)
+Defined in: [client.ts:176](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L176)
 
 Client options, *read-only*.
 
@@ -146,7 +156,7 @@ Client options, *read-only*.
 
 > `readonly` **pixamind**: [`PixamindAPI`](PixamindAPI.md)
 
-Defined in: [client.ts:206](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L206)
+Defined in: [client.ts:207](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L207)
 
 Pixamind helper.
 
@@ -156,7 +166,7 @@ Pixamind helper.
 
 > `readonly` **rc**: [`RCAPI`](RCAPI.md)
 
-Defined in: [client.ts:191](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L191)
+Defined in: [client.ts:192](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L192)
 
 RC API helper.
 
@@ -166,7 +176,7 @@ RC API helper.
 
 > `readonly` **transaction**: [`TransactionStatusAPI`](TransactionStatusAPI.md)
 
-Defined in: [client.ts:221](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L221)
+Defined in: [client.ts:227](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L227)
 
 Transaction status API helper.
 
@@ -176,7 +186,7 @@ Transaction status API helper.
 
 > **call**(`api`, `method`, `params?`): `Promise`\<`any`\>
 
-Defined in: [client.ts:303](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L303)
+Defined in: [client.ts:310](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L310)
 
 Make a RPC call to the server.
 
@@ -210,7 +220,7 @@ Array of parameters to pass to the method, optional.
 
 > **updateOperations**(`_rebrandedApi?`): `void`
 
-Defined in: [client.ts:406](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L406)
+Defined in: [client.ts:413](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L413)
 
 #### Parameters
 
@@ -228,7 +238,7 @@ Defined in: [client.ts:406](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > `static` **testnet**(`options?`): `Client`
 
-Defined in: [client.ts:283](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L283)
+Defined in: [client.ts:290](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/client.ts#L290)
 
 Create a new client instance configured for the testnet.
 

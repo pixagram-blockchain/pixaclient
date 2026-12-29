@@ -6,7 +6,7 @@
 
 # Interface: RemoveProposalOperation
 
-Defined in: [chain/operation.ts:990](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L990)
+Defined in: [chain/operation.ts:992](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L992)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"remove_proposal"`
 
-Defined in: [chain/operation.ts:991](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L991)
+Defined in: [chain/operation.ts:993](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L993)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:991](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:992](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L992)
+Defined in: [chain/operation.ts:994](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L994)
 
 #### extensions
 

@@ -8,7 +8,7 @@
 
 > **makeBitMaskFilter**(`allowedOperations`): \[`string` \| `null`, `string` \| `null`\]
 
-Defined in: [utils.ts:457](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L457)
+Defined in: [utils.ts:473](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L473)
 
 Make bitmask filter to be used with getAccountHistory call
 

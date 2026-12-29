@@ -6,7 +6,7 @@
 
 # Interface: NftOperation
 
-Defined in: [chain/operation.ts:1155](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1155)
+Defined in: [chain/operation.ts:1157](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1157)
 
 The operation of native NFTs (hardfork 31). It carries one action; `account` is its actor (the
 minter, the owner who lists, unlists or gives a copy, or the buyer) and signs with the active key.
@@ -25,7 +25,7 @@ royalty is paid, `nft_royalty` (94).
 
 > **0**: `"nft"`
 
-Defined in: [chain/operation.ts:1156](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1156)
+Defined in: [chain/operation.ts:1158](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1158)
 
 #### Overrides
 
@@ -37,7 +37,7 @@ Defined in: [chain/operation.ts:1156](https://github.com/pixagram-blockchain/pix
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:1157](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1157)
+Defined in: [chain/operation.ts:1159](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1159)
 
 #### account
 

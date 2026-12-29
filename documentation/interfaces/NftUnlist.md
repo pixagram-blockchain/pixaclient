@@ -6,7 +6,7 @@
 
 # Interface: NftUnlist
 
-Defined in: [chain/operation.ts:1079](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1079)
+Defined in: [chain/operation.ts:1081](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1081)
 
 nft_unlist, action 2: withdraws an offer. Edition 0 withdraws the reserve offer. A copy that never
 left its author goes back to the reserve.
@@ -17,7 +17,7 @@ left its author goes back to the reserve.
 
 > **author**: `string`
 
-Defined in: [chain/operation.ts:1080](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1080)
+Defined in: [chain/operation.ts:1082](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1082)
 
 ***
 
@@ -25,7 +25,7 @@ Defined in: [chain/operation.ts:1080](https://github.com/pixagram-blockchain/pix
 
 > **edition**: `number`
 
-Defined in: [chain/operation.ts:1083](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1083)
+Defined in: [chain/operation.ts:1085](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1085)
 
 The copy, 1 to the number of copies; 0 for the reserve.
 
@@ -35,7 +35,7 @@ The copy, 1 to the number of copies; 0 for the reserve.
 
 > `optional` **extensions?**: `any`[]
 
-Defined in: [chain/operation.ts:1085](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1085)
+Defined in: [chain/operation.ts:1087](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1087)
 
 Not used; `[]` when omitted.
 
@@ -45,4 +45,4 @@ Not used; `[]` when omitted.
 
 > **permlink**: `string`
 
-Defined in: [chain/operation.ts:1081](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1081)
+Defined in: [chain/operation.ts:1083](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1083)

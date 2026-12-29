@@ -6,7 +6,7 @@
 
 # Interface: LimitOrderCancelOperation
 
-Defined in: [chain/operation.ts:583](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L583)
+Defined in: [chain/operation.ts:585](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L585)
 
 Cancels an order and returns the balance to owner.
 
@@ -20,7 +20,7 @@ Cancels an order and returns the balance to owner.
 
 > **0**: `"limit_order_cancel"`
 
-Defined in: [chain/operation.ts:584](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L584)
+Defined in: [chain/operation.ts:586](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L586)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:584](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:585](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L585)
+Defined in: [chain/operation.ts:587](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L587)
 
 #### orderid
 

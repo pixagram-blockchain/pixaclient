@@ -1,7 +1,9 @@
-/*! @pixagram/dpixa 1.9.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+/*! @pixagram/dpixa 1.10.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
 import {
   Asset,
   BBuffer,
+  BLACKLIST_MAX_NAMES_PER_OPERATION,
+  BLACKLIST_NAMES,
   DEFAULT_ADDRESS_PREFIX,
   DEFAULT_CHAIN_ID,
   HexBuffer,
@@ -11,6 +13,7 @@ import {
   binaryToBytes,
   bytesToBinary,
   bytesToUtf8,
+  checkBlacklistChange,
   copy,
   decodeBytes,
   encodeString,
@@ -18,9 +21,10 @@ import {
   nftTime,
   normalizeTransaction,
   registerCrypto,
+  splitBlacklistChanges,
   toNftAction,
   utf8ToBytes
-} from "./chunk-YINNKFV2.mjs";
+} from "./chunk-S3I75UM5.mjs";
 
 // src/crypto.ts
 import { hmac } from "@noble/hashes/hmac.js";
@@ -1153,6 +1157,25 @@ var NODE_PROP_NAMES = {
   pxs_exchange_rate: "hbd_exchange_rate",
   pxs_interest_rate: "hbd_interest_rate"
 };
+var blacklistProps = (props) => {
+  const result = {};
+  for (const list of BLACKLIST_NAMES) {
+    const { add, remove } = checkBlacklistChange(list, {
+      add: props[`${list}_blacklist_add`],
+      remove: props[`${list}_blacklist_remove`]
+    });
+    if (add.length + remove.length > BLACKLIST_MAX_NAMES_PER_OPERATION) {
+      throw new Error(`${list} blacklist: ${add.length + remove.length} names in one operation, at most ${BLACKLIST_MAX_NAMES_PER_OPERATION}`);
+    }
+    if (add.length > 0) {
+      result[`${list}_blacklist_add`] = add;
+    }
+    if (remove.length > 0) {
+      result[`${list}_blacklist_remove`] = remove;
+    }
+  }
+  return result;
+};
 var byteOrder = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 var serialize = (serializer, data) => {
   const buffer = new bytebuffer_default(
@@ -1169,6 +1192,8 @@ var buildWitnessUpdateOp = (owner, props) => {
     owner,
     props: []
   };
+  const lists = blacklistProps(props);
+  const accountNames = Types.Array(Types.String);
   const written = /* @__PURE__ */ new Set();
   for (const key of Object.keys(props)) {
     if (props[key] === void 0) {
@@ -1199,6 +1224,14 @@ var buildWitnessUpdateOp = (owner, props) => {
       case "account_creation_fee":
         type = Types.Asset;
         break;
+      case "transfer_blacklist_add":
+      case "transfer_blacklist_remove":
+      case "vote_blacklist_add":
+      case "vote_blacklist_remove":
+        if (lists[key]) {
+          data.props.push([key, serialize(accountNames, lists[key])]);
+        }
+        continue;
       default:
         throw new Error(`Unknown witness prop: ${key}`);
     }
@@ -1212,6 +1245,13 @@ var buildWitnessUpdateOp = (owner, props) => {
   data.props.sort((a, b) => byteOrder(a[0], b[0]));
   return ["witness_set_properties", data];
 };
+var buildBlacklistOps = (owner, signingKey, changes) => splitBlacklistChanges(changes).map(({ transfer, vote }) => buildWitnessUpdateOp(owner, {
+  key: signingKey,
+  transfer_blacklist_add: transfer?.add,
+  transfer_blacklist_remove: transfer?.remove,
+  vote_blacklist_add: vote?.add,
+  vote_blacklist_remove: vote?.remove
+}));
 
 // src/crypto.ts
 secp256k1.hashes.sha256 = nobleSha256;
@@ -1370,6 +1410,12 @@ var PrivateKey = class _PrivateKey {
    */
   static fromSeed(seed) {
     return new _PrivateKey(sha256(seed));
+  }
+  /**
+   * Create a new key at random, with the random numbers of the system (`crypto.getRandomValues`).
+   */
+  static random() {
+    return new _PrivateKey(BBuffer.from(secp256k1.utils.randomSecretKey()));
   }
   /**
    * Create key from username and password.
@@ -1578,9 +1624,12 @@ var cryptoUtils = {
 registerCrypto({
   PrivateKey,
   PublicKey,
+  Signature,
+  buildBlacklistOps: (owner, key, changes) => buildBlacklistOps(owner, key, changes),
   buildWitnessUpdateOp: (owner, props) => buildWitnessUpdateOp(owner, props),
   generateTrxId,
-  signTransaction
+  signTransaction,
+  transactionDigest
 });
 
 // src/chain/deserializer.ts
@@ -1786,4 +1835,4 @@ export {
   cryptoUtils,
   Memo
 };
-//# sourceMappingURL=chunk-NK2LUHSY.mjs.map
+//# sourceMappingURL=chunk-ZFFI5GQE.mjs.map

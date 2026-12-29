@@ -6,7 +6,7 @@
 
 # Interface: SetResetAccountOperation
 
-Defined in: [chain/operation.ts:784](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L784)
+Defined in: [chain/operation.ts:786](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L786)
 
 This operation allows 'account' owner to control which account has the power
 to execute the 'reset_account_operation' after 60 days.
@@ -21,7 +21,7 @@ to execute the 'reset_account_operation' after 60 days.
 
 > **0**: `"set_reset_account"`
 
-Defined in: [chain/operation.ts:785](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L785)
+Defined in: [chain/operation.ts:787](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L787)
 
 #### Overrides
 
@@ -33,7 +33,7 @@ Defined in: [chain/operation.ts:785](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:786](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L786)
+Defined in: [chain/operation.ts:788](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L788)
 
 #### account
 

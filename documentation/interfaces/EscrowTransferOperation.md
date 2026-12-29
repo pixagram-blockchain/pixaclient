@@ -6,7 +6,7 @@
 
 # Interface: EscrowTransferOperation
 
-Defined in: [chain/operation.ts:552](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L552)
+Defined in: [chain/operation.ts:554](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L554)
 
 The purpose of this operation is to enable someone to send money contingently to
 another individual. The funds leave the *from* account and go into a temporary balance
@@ -38,7 +38,7 @@ The node names the amounts `hbd_amount` and `hive_amount`; dpixa also accepts `p
 
 > **0**: `"escrow_transfer"`
 
-Defined in: [chain/operation.ts:553](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L553)
+Defined in: [chain/operation.ts:555](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L555)
 
 #### Overrides
 
@@ -50,7 +50,7 @@ Defined in: [chain/operation.ts:553](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:554](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L554)
+Defined in: [chain/operation.ts:556](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L556)
 
 #### agent
 

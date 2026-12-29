@@ -6,7 +6,7 @@
 
 # Interface: UpdateProposalOperation
 
-Defined in: [chain/operation.ts:999](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L999)
+Defined in: [chain/operation.ts:1001](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1001)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"update_proposal"`
 
-Defined in: [chain/operation.ts:1000](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1000)
+Defined in: [chain/operation.ts:1002](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1002)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:1000](https://github.com/pixagram-blockchain/pix
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:1001](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1001)
+Defined in: [chain/operation.ts:1003](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1003)
 
 #### creator
 

@@ -6,7 +6,7 @@
 
 # Interface: Pow2Operation
 
-Defined in: [chain/operation.ts:639](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L639)
+Defined in: [chain/operation.ts:641](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L641)
 
 Legacy equihash proof of work operation.
 
@@ -20,7 +20,7 @@ Legacy equihash proof of work operation.
 
 > **0**: `"pow2"`
 
-Defined in: [chain/operation.ts:640](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L640)
+Defined in: [chain/operation.ts:642](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L642)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:640](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:641](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L641)
+Defined in: [chain/operation.ts:643](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L643)
 
 #### new\_owner\_key?
 

@@ -6,7 +6,7 @@
 
 # Interface: TransferOperation
 
-Defined in: [chain/operation.ts:813](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L813)
+Defined in: [chain/operation.ts:815](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L815)
 
 Transfers asset from one account to another.
 
@@ -20,7 +20,7 @@ Transfers asset from one account to another.
 
 > **0**: `"transfer"`
 
-Defined in: [chain/operation.ts:814](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L814)
+Defined in: [chain/operation.ts:816](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L816)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:814](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:815](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L815)
+Defined in: [chain/operation.ts:817](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L817)
 
 #### amount
 

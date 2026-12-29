@@ -34,7 +34,9 @@
  * in the design, construction, operation or maintenance of any military facility.
  */
 
+import type { BlacklistChanges } from './chain/blacklist'
 import type { WitnessSetPropertiesOperation } from './chain/operation'
+import type { PublicKey } from './crypto'
 import { requireCrypto } from './crypto-registry'
 import { IteratorStream } from './iterator-stream'
 import type { WitnessProps } from './witness'
@@ -333,6 +335,18 @@ export const buildWitnessUpdateOp = (
 ): WitnessSetPropertiesOperation =>
   requireCrypto('utils.buildWitnessUpdateOp').buildWitnessUpdateOp(owner, props)
 
+/**
+ * The operations that change the two blacklists of a witness (hardfork 32), to sign with its block
+ * signing key: one for up to 400 names per list. `client.blacklist.publish` builds, checks and sends
+ * them. Needs the crypto code, like {@link buildWitnessUpdateOp}.
+ */
+export const buildBlacklistOps = (
+  owner: string,
+  signingKey: PublicKey | string,
+  changes: BlacklistChanges
+): WitnessSetPropertiesOperation[] =>
+  requireCrypto('utils.buildBlacklistOps').buildBlacklistOps(owner, signingKey, changes)
+
 export const operationOrders = {
   vote: 0,
   // tslint:disable-next-line: object-literal-sort-keys
@@ -434,7 +448,9 @@ export const operationOrders = {
   proxy_cleared: 91,
   declined_voting_rights: 92,
   nft_sold: 93, // hardfork 31
-  nft_royalty: 94 // hardfork 31
+  nft_royalty: 94, // hardfork 31
+  convert_request_returned: 95, // hardfork 32
+  account_restriction_changed: 96 // hardfork 32
 }
 
 /**

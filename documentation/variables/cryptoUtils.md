@@ -8,7 +8,7 @@
 
 > `const` **cryptoUtils**: `object`
 
-Defined in: [crypto.ts:585](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L585)
+Defined in: [crypto.ts:592](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L592)
 
 Misc crypto utility functions.
 

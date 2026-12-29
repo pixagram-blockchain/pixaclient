@@ -1,5 +1,5 @@
-/*! @pixagram/dpixa 1.9.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
-import "./chunks/chunk-5ZBSTJVZ.mjs";
+/*! @pixagram/dpixa 1.10.0 | BSD-3-Clause-No-Military-License | Copyright (c) 2017 Johan Nordberg, Copyright (c) 2025 Pixagram Ltd | https://github.com/pixagram-blockchain/pixaclient */
+import "./chunks/chunk-UDXUEOOP.mjs";
 import {
   Memo,
   NETWORK_ID,
@@ -8,11 +8,17 @@ import {
   Signature,
   Types,
   cryptoUtils
-} from "./chunks/chunk-NK2LUHSY.mjs";
+} from "./chunks/chunk-ZFFI5GQE.mjs";
 import {
   AccountByKeyAPI,
   Asset,
   Authority,
+  BLACKLIST_HARDFORK,
+  BLACKLIST_MAX_NAMES,
+  BLACKLIST_MAX_NAMES_PER_OPERATION,
+  BLACKLIST_NAMES,
+  BLACKLIST_PROTECTED_ACCOUNTS,
+  BlacklistAPI,
   Blockchain,
   BlockchainMode,
   BroadcastAPI,
@@ -42,6 +48,8 @@ import {
   TransactionStatusAPI,
   VERSION,
   VOTING_MANA_REGENERATION_SECONDS_PRE_HF31,
+  blacklistAccounts,
+  checkBlacklistChange,
   checkNftMint,
   formatNftId,
   getVestingSharePrice,
@@ -49,6 +57,7 @@ import {
   getVotingManaRegenerationSeconds,
   isNftId,
   isNftNotification,
+  isValidAccountName,
   nftActionName,
   nftMintFee,
   nftRoyalty,
@@ -58,15 +67,23 @@ import {
   normalizeTransaction,
   parseNftId,
   promotionMemo,
+  readBlacklists,
+  splitBlacklistChanges,
   symbolOfNai,
   toNftAction,
   utf8ByteLength,
   utils_exports
-} from "./chunks/chunk-YINNKFV2.mjs";
+} from "./chunks/chunk-S3I75UM5.mjs";
 export {
   AccountByKeyAPI,
   Asset,
   Authority,
+  BLACKLIST_HARDFORK,
+  BLACKLIST_MAX_NAMES,
+  BLACKLIST_MAX_NAMES_PER_OPERATION,
+  BLACKLIST_NAMES,
+  BLACKLIST_PROTECTED_ACCOUNTS,
+  BlacklistAPI,
   Blockchain,
   BlockchainMode,
   BroadcastAPI,
@@ -102,6 +119,8 @@ export {
   Types,
   VERSION,
   VOTING_MANA_REGENERATION_SECONDS_PRE_HF31,
+  blacklistAccounts,
+  checkBlacklistChange,
   checkNftMint,
   cryptoUtils,
   formatNftId,
@@ -110,6 +129,7 @@ export {
   getVotingManaRegenerationSeconds,
   isNftId,
   isNftNotification,
+  isValidAccountName,
   nftActionName,
   nftMintFee,
   nftRoyalty,
@@ -119,6 +139,8 @@ export {
   normalizeTransaction,
   parseNftId,
   promotionMemo,
+  readBlacklists,
+  splitBlacklistChanges,
   symbolOfNai,
   toNftAction,
   utf8ByteLength,

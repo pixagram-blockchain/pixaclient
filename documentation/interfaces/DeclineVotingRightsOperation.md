@@ -6,7 +6,7 @@
 
 # Interface: DeclineVotingRightsOperation
 
-Defined in: [chain/operation.ts:420](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L420)
+Defined in: [chain/operation.ts:422](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L422)
 
 Generic operation.
 
@@ -20,7 +20,7 @@ Generic operation.
 
 > **0**: `"decline_voting_rights"`
 
-Defined in: [chain/operation.ts:421](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L421)
+Defined in: [chain/operation.ts:423](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L423)
 
 #### Overrides
 
@@ -32,7 +32,7 @@ Defined in: [chain/operation.ts:421](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:422](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L422)
+Defined in: [chain/operation.ts:424](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L424)
 
 #### account
 

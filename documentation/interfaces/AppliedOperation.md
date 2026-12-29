@@ -6,7 +6,7 @@
 
 # Interface: AppliedOperation
 
-Defined in: [chain/operation.ts:164](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L164)
+Defined in: [chain/operation.ts:166](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L166)
 
 ## Properties
 
@@ -14,7 +14,7 @@ Defined in: [chain/operation.ts:164](https://github.com/pixagram-blockchain/pixa
 
 > **block**: `number`
 
-Defined in: [chain/operation.ts:166](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L166)
+Defined in: [chain/operation.ts:168](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L168)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [chain/operation.ts:166](https://github.com/pixagram-blockchain/pixa
 
 > **op**: [`Operation`](Operation.md)
 
-Defined in: [chain/operation.ts:171](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L171)
+Defined in: [chain/operation.ts:173](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L173)
 
 ***
 
@@ -30,7 +30,7 @@ Defined in: [chain/operation.ts:171](https://github.com/pixagram-blockchain/pixa
 
 > **op\_in\_trx**: `number`
 
-Defined in: [chain/operation.ts:168](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L168)
+Defined in: [chain/operation.ts:170](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L170)
 
 ***
 
@@ -38,7 +38,7 @@ Defined in: [chain/operation.ts:168](https://github.com/pixagram-blockchain/pixa
 
 > **timestamp**: `string`
 
-Defined in: [chain/operation.ts:170](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L170)
+Defined in: [chain/operation.ts:172](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L172)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: [chain/operation.ts:170](https://github.com/pixagram-blockchain/pixa
 
 > **trx\_id**: `string`
 
-Defined in: [chain/operation.ts:165](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L165)
+Defined in: [chain/operation.ts:167](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L167)
 
 ***
 
@@ -54,7 +54,7 @@ Defined in: [chain/operation.ts:165](https://github.com/pixagram-blockchain/pixa
 
 > **trx\_in\_block**: `number`
 
-Defined in: [chain/operation.ts:167](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L167)
+Defined in: [chain/operation.ts:169](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L169)
 
 ***
 
@@ -62,4 +62,4 @@ Defined in: [chain/operation.ts:167](https://github.com/pixagram-blockchain/pixa
 
 > **virtual\_op**: `number`
 
-Defined in: [chain/operation.ts:169](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L169)
+Defined in: [chain/operation.ts:171](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L171)

@@ -21,6 +21,7 @@
 
 ## Functions
 
+- [buildBlacklistOps](functions/buildBlacklistOps.md)
 - [buildWitnessUpdateOp](functions/buildWitnessUpdateOp.md)
 - [copy](functions/copy.md)
 - [iteratorStream](functions/iteratorStream.md)

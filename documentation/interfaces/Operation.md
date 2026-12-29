@@ -6,7 +6,7 @@
 
 # Interface: Operation
 
-Defined in: [chain/operation.ts:159](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L159)
+Defined in: [chain/operation.ts:161](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L161)
 
 Generic operation.
 
@@ -64,6 +64,8 @@ Generic operation.
 - [`NftOperation`](NftOperation.md)
 - [`NftSoldOperation`](NftSoldOperation.md)
 - [`NftRoyaltyOperation`](NftRoyaltyOperation.md)
+- [`ConvertRequestReturnedOperation`](ConvertRequestReturnedOperation.md)
+- [`AccountRestrictionChangedOperation`](AccountRestrictionChangedOperation.md)
 
 ## Properties
 
@@ -71,7 +73,7 @@ Generic operation.
 
 > **0**: [`OperationName`](../type-aliases/OperationName.md) \| [`VirtualOperationName`](../type-aliases/VirtualOperationName.md)
 
-Defined in: [chain/operation.ts:160](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L160)
+Defined in: [chain/operation.ts:162](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L162)
 
 ***
 
@@ -79,7 +81,7 @@ Defined in: [chain/operation.ts:160](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:161](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L161)
+Defined in: [chain/operation.ts:163](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L163)
 
 #### Index Signature
 

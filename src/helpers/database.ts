@@ -35,7 +35,7 @@
  */
 
 import { ExtendedAccount } from '../chain/account'
-import { Price } from '../chain/asset'
+import { Asset, Price } from '../chain/asset'
 import { BlockHeader, SignedBlock } from '../chain/block'
 import { Discussion } from '../chain/comment'
 import { DynamicGlobalProperties } from '../chain/misc'
@@ -91,6 +91,21 @@ export interface DisqussionQuery {
   start_permlink?: string
   parent_author?: string
   parent_permlink?: string
+}
+
+/**
+ * How much an account may convert between PIXA and PXS now (hardfork 32), see
+ * {@link DatabaseAPI.getConversionPower}.
+ */
+export interface ConversionPower {
+  /** Worth of PXS the account may create in seven days with its present Pixa Power: 10% of it, in PIXA. */
+  limit: Asset
+  /** What it used of that in the last seven days. A conversion from PXS to PIXA counts double. */
+  used: Asset
+  /** What is left: worth of new PXS; a conversion from PXS to PIXA can be worth half of it. */
+  free: Asset
+  /** When used power comes back, oldest first. */
+  returns: { time: string, amount: Asset }[]
 }
 
 export class DatabaseAPI {
@@ -199,6 +214,29 @@ export class DatabaseAPI {
    */
   public getAccounts(usernames: string[]): Promise<ExtendedAccount[]> {
     return this.call('get_accounts', [usernames])
+  }
+
+  /**
+   * How much an account may convert between PIXA and PXS now. In any seven days it can create PXS worth
+   * 10% of its Pixa Power, or convert PXS worth 5% of it to PIXA, or a mix. Undefined when the
+   * account does not exist or the node does not know hardfork 32. A node of release 1.32 answers before
+   * the hardfork as well, when no limit is in force yet: `client.blacklist.isActive()` tells which.
+   */
+  public async getConversionPower(username: string): Promise<ConversionPower | undefined> {
+    const { accounts } = await this.client.call('database_api', 'find_accounts', { accounts: [username] })
+    const account = (accounts || [])[0]
+    if (!account || account.conversion_power_limit === undefined) {
+      return undefined
+    }
+    const limit = Asset.from(account.conversion_power_limit)
+    const used = Asset.from(account.conversion_power_used)
+    return {
+      free: limit.amount > used.amount ? limit.subtract(used) : Asset.from(0, limit.symbol),
+      limit,
+      returns: (account.conversion_power_returns || [])
+        .map((entry: any) => ({ amount: Asset.from(entry.amount), time: entry.time })),
+      used
+    }
   }
 
   /**

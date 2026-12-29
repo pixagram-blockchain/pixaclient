@@ -8,7 +8,7 @@
 
 > `const` **operationOrders**: `object`
 
-Defined in: [utils.ts:336](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L336)
+Defined in: [utils.ts:350](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/utils.ts#L350)
 
 ## Type Declaration
 
@@ -23,6 +23,10 @@ Defined in: [utils.ts:336](https://github.com/pixagram-blockchain/pixaclient/blo
 ### account\_created
 
 > **account\_created**: `number` = `80`
+
+### account\_restriction\_changed
+
+> **account\_restriction\_changed**: `number` = `96`
 
 ### account\_update
 
@@ -103,6 +107,10 @@ Defined in: [utils.ts:336](https://github.com/pixagram-blockchain/pixaclient/blo
 ### convert
 
 > **convert**: `number` = `8`
+
+### convert\_request\_returned
+
+> **convert\_request\_returned**: `number` = `95`
 
 ### create\_claimed\_account
 

@@ -47,6 +47,7 @@ import {
     MAIN_MAINNET_NODE_URL
 } from './parameters'
 
+import { BlacklistAPI } from './helpers/blacklist'
 import { Blockchain } from './helpers/blockchain'
 import { BroadcastAPI } from './helpers/broadcast'
 import { DatabaseAPI } from './helpers/database'
@@ -211,6 +212,11 @@ export class Client {
     public readonly nft: NftAPI
 
     /**
+     * The two blacklists of the witnesses (hardfork 32): who is restricted, and publishing a list.
+     */
+    public readonly blacklist: BlacklistAPI
+
+    /**
      * Accounts by key API helper.
      */
     public readonly keys: AccountByKeyAPI
@@ -273,6 +279,7 @@ export class Client {
         this.rc = new RCAPI(this)
         this.pixamind = new PixamindAPI(this)
         this.nft = new NftAPI(this)
+        this.blacklist = new BlacklistAPI(this)
         this.keys = new AccountByKeyAPI(this)
         this.transaction = new TransactionStatusAPI(this)
     }

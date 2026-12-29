@@ -6,7 +6,7 @@
 
 # Class: Signature
 
-Defined in: [crypto.ts:447](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L447)
+Defined in: [crypto.ts:454](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L454)
 
 ECDSA (secp256k1) signature.
 
@@ -16,7 +16,7 @@ ECDSA (secp256k1) signature.
 
 > **new Signature**(`data`, `recovery`): `Signature`
 
-Defined in: [crypto.ts:451](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L451)
+Defined in: [crypto.ts:458](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L458)
 
 #### Parameters
 
@@ -38,7 +38,7 @@ Defined in: [crypto.ts:451](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > **data**: `BBuffer`
 
-Defined in: [crypto.ts:448](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L448)
+Defined in: [crypto.ts:455](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L455)
 
 ***
 
@@ -46,7 +46,7 @@ Defined in: [crypto.ts:448](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > **recovery**: `number`
 
-Defined in: [crypto.ts:449](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L449)
+Defined in: [crypto.ts:456](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L456)
 
 ## Methods
 
@@ -54,7 +54,7 @@ Defined in: [crypto.ts:449](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > **recover**(`message`, `prefix?`): [`PublicKey`](PublicKey.md)
 
-Defined in: [crypto.ts:485](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L485)
+Defined in: [crypto.ts:492](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L492)
 
 Recover public key from signature by providing original signed message.
 
@@ -88,7 +88,7 @@ compact sig. Same shape, different byte values — we just rebuild it.
 
 > **toBuffer**(): `BBuffer`
 
-Defined in: [crypto.ts:495](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L495)
+Defined in: [crypto.ts:502](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L502)
 
 #### Returns
 
@@ -100,7 +100,7 @@ Defined in: [crypto.ts:495](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > **toString**(): `string`
 
-Defined in: [crypto.ts:502](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L502)
+Defined in: [crypto.ts:509](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L509)
 
 #### Returns
 
@@ -112,7 +112,7 @@ Defined in: [crypto.ts:502](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > `static` **fromBuffer**(`buffer`): `Signature`
 
-Defined in: [crypto.ts:462](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L462)
+Defined in: [crypto.ts:469](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L469)
 
 #### Parameters
 
@@ -130,7 +130,7 @@ Defined in: [crypto.ts:462](https://github.com/pixagram-blockchain/pixaclient/bl
 
 > `static` **fromString**(`string`): `Signature`
 
-Defined in: [crypto.ts:469](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L469)
+Defined in: [crypto.ts:476](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/crypto.ts#L476)
 
 #### Parameters
 

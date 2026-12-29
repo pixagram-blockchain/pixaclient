@@ -6,7 +6,7 @@
 
 # Interface: NftBuy
 
-Defined in: [chain/operation.ts:1093](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1093)
+Defined in: [chain/operation.ts:1095](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1095)
 
 nft_buy, action 3: takes an offer. `price` has to equal the asking price exactly, so a buyer never
 pays a price changed after signing. The author receives the royalty unless he is the seller, the
@@ -18,7 +18,7 @@ seller the rest. Edition 0 buys the next copy of the reserve, all of the price g
 
 > **author**: `string`
 
-Defined in: [chain/operation.ts:1094](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1094)
+Defined in: [chain/operation.ts:1096](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1096)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [chain/operation.ts:1094](https://github.com/pixagram-blockchain/pix
 
 > **edition**: `number`
 
-Defined in: [chain/operation.ts:1097](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1097)
+Defined in: [chain/operation.ts:1099](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1099)
 
 The copy, 1 to the number of copies; 0 for the next copy of the reserve.
 
@@ -36,7 +36,7 @@ The copy, 1 to the number of copies; 0 for the next copy of the reserve.
 
 > `optional` **extensions?**: `any`[]
 
-Defined in: [chain/operation.ts:1101](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1101)
+Defined in: [chain/operation.ts:1103](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1103)
 
 Not used; `[]` when omitted.
 
@@ -46,7 +46,7 @@ Not used; `[]` when omitted.
 
 > **permlink**: `string`
 
-Defined in: [chain/operation.ts:1095](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1095)
+Defined in: [chain/operation.ts:1097](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1097)
 
 ***
 
@@ -54,6 +54,6 @@ Defined in: [chain/operation.ts:1095](https://github.com/pixagram-blockchain/pix
 
 > **price**: `string` \| [`Asset`](../classes/Asset.md)
 
-Defined in: [chain/operation.ts:1099](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1099)
+Defined in: [chain/operation.ts:1101](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L1101)
 
 The asking price, in PXS.

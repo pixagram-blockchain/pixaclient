@@ -23,6 +23,18 @@ Pixa's assets, as this library writes them:
 
 API reference generated from the source: [HTML](https://pixagram.com/dpixa), built into `docs/`, and [Markdown](https://github.com/pixagram-blockchain/pixaclient/tree/main/documentation), built into `documentation/`. Changes by version: [CHANGELOG.md](https://github.com/pixagram-blockchain/pixaclient/blob/main/CHANGELOG.md).
 
+## What's new in 1.10.0
+
+Version 1.10.0 supports chain hardfork 32 (31 December 2026, 12:00 UTC):
+
+- **Witnesses publish their two blacklists.** `client.blacklist.publish` changes the names a witness has on its transfer list and on its vote list, with the block signing key or with the active key; `prepareShared`, `signShared` and `sendShared` let several witnesses publish the same change in one transaction. A change the chain would ignore without a word, or refuse for one wrong name, is stopped before anything is signed. See [Witness blacklists](#witness-blacklists-hardfork-32).
+- **Who is restricted**: `client.blacklist.getRestrictions`, `listRestrictions`, `getNames` and `getCountingWitnesses`. `readBlacklists` shows what a `witness_set_properties` operation changes on the lists.
+- **Conversion power**: `client.database.getConversionPower` tells how much an account may still convert between PIXA and PXS in the seven days hardfork 32 counts. See [`getConversionPower`](#getconversionpowerusername).
+- **Two virtual operations**: `convert_request_returned` (95) and `account_restriction_changed` (96).
+- `PrivateKey.random()` makes a new key from the system's random numbers.
+
+Nothing that worked in 1.9.0 needs a change, and this version works with nodes before hardfork 32.
+
 ## What's new in 1.9.0
 
 - **NFT sales, royalties and gifts are notifications.** Pixamind now tells the seller of a copy, the creator who is paid a royalty and the receiver of a gift, in the notifications every account already has: the types `nft_sold`, `nft_royalty` and `nft_transfer`. A node says whether it writes them (`features.nft_notifications` of `client.pixamind.getInfo()`); Pixamind 1.0.0 does not. `NFT_NOTIFICATION_TYPES` and `isNftNotification` name them; `client.pixamind.getPostNotifications` and `getUnreadNotifications` are new. See [NFT notifications and history](#nft-notifications-and-history).
@@ -48,6 +60,7 @@ Version 1.7.0 supports chain hardfork 31 and Pixamind's new methods:
 
 ## Table of Contents
 
+- [What's new in 1.10.0](#whats-new-in-1100)
 - [What's new in 1.9.0](#whats-new-in-190)
 - [What's new in 1.8.0](#whats-new-in-180)
 - [What's new in 1.7.0](#whats-new-in-170)
@@ -72,6 +85,11 @@ Version 1.7.0 supports chain hardfork 31 and Pixamind's new methods:
   - [NFT notifications and history](#nft-notifications-and-history)
   - [NFT helpers](#nft-helpers)
   - [The nft operation](#the-nft-operation)
+- [Witness blacklists (hardfork 32)](#witness-blacklists-hardfork-32) — `client.blacklist`
+  - [Publishing a list](#publishing-a-list)
+  - [Several witnesses in one transaction](#several-witnesses-in-one-transaction)
+  - [Reading lists and restrictions](#reading-lists-and-restrictions)
+  - [The four properties](#the-four-properties)
 - [Voting bar (hardfork 31)](#voting-bar-hardfork-31)
 - [Promoted posts](#promoted-posts)
 - [Post metadata and history](#post-metadata-and-history)
@@ -151,8 +169,8 @@ Prebuilt standalone bundles (global `dpixa`, no dependencies) are in `dist/`:
 
 | File | Size (min / gzip) |
 | --- | --- |
-| `dist/dpixa-lite.js` | ~38 kB / ~13 kB — lite only |
-| `dist/dpixa.js` | ~91 kB / ~33 kB — full (1.5.x was ~1.1 MB / ~240 kB) |
+| `dist/dpixa-lite.js` | ~51 kB / ~17 kB — lite only |
+| `dist/dpixa.js` | ~106 kB / ~38 kB — full (1.5.x was ~1.1 MB / ~240 kB) |
 
 `utils.iteratorStream()` and the `get*Stream()` methods return real Node.js streams under Node. In browsers they now return a small built-in stream (`on('data' | 'end' | 'error')`, `pipe`, `pause`/`resume`, `for await`) instead of bundling the `stream` polyfill; prefer the async iterators (`getBlocks()`, `getOperations()`, …) in new browser code.
 
@@ -284,6 +302,7 @@ client.rc         // RCAPI - Resource credits
 client.keys       // AccountByKeyAPI - Find accounts by key
 client.pixamind   // PixamindAPI - Communities, NFT pages, promoted feed, post metadata
 client.nft        // NftAPI - NFTs: chain reads and actions (hardfork 31)
+client.blacklist  // BlacklistAPI - Blacklists of the witnesses (hardfork 32)
 client.transaction // TransactionStatusAPI - Check transaction status
 
 // Network configuration (read-only)
@@ -757,6 +776,26 @@ if (account) {
   console.log("Account not found");
 }
 ```
+
+---
+
+#### `getConversionPower(username)`
+
+How much an account may convert between PIXA and PXS now (hardfork 32): in any seven days it can create PXS worth 10% of its Pixa Power, or convert PXS worth 5% of it to PIXA, or a mix.
+
+```js
+const power = await client.database.getConversionPower("alice");
+if (power) {
+  power.limit.toString();  // "1000.000 PIXA": 10% of the Pixa Power, as a value in PIXA
+  power.used.toString();   // "400.000 PIXA": used in the last seven days; PXS to PIXA counts double
+  power.free.toString();   // "600.000 PIXA": worth of PXS it can create, twice the worth it can convert to PIXA
+  power.returns;           // [{ time, amount }]: when used power comes back, oldest first
+}
+```
+
+**Returns:** `Promise<ConversionPower | undefined>` — `undefined` when the account does not exist or the node does not know hardfork 32.
+
+The limit is in force from hardfork 32 on. A node of release 1.32 answers before the hardfork as well, so ask `await client.blacklist.isActive()` before you show a limit.
 
 ---
 
@@ -2214,6 +2253,109 @@ const history = await client.database.getAccountHistory("alice", -1, 100, nftOnl
 
 ---
 
+## Witness blacklists (hardfork 32)
+
+From hardfork 32 on, every witness keeps two lists of account names of its own:
+
+| List | An account that is restricted by it |
+|---|---|
+| `transfer` | cannot move value out: transfers, conversions, the internal market, NFT purchases, powering down to another account |
+| `vote` | cannot vote: posts, witnesses, proposals, proxy |
+
+An account is restricted while 17 of the 21 counting witnesses name it on the same list. The counting witnesses are those with the most votes, an active signing key and votes of at least 1% of all Pixa Power. A restriction ends at once when witnesses take the name off and fewer than 17 are left. When only the counting witnesses changed, it lasts seven more days, and a witness that starts to count in that time cannot shorten them.
+
+A single list therefore restricts nobody. It is one witness's vote.
+
+### Publishing a list
+
+```js
+import { Client, PrivateKey } from "@pixagram/dpixa";
+
+const client = new Client(["https://api.pixagram.com"]);
+
+await client.blacklist.publish({
+  witness: "alice",
+  transfer: { add: ["mallory", "mallory2"] },
+  vote:     { add: ["mallory", "mallory2"], remove: ["bob"] }
+}, key);
+```
+
+Only the change is sent, not the whole list. `transfer` and `vote` are both optional, `add` and `remove` as well.
+
+**`key`** is one of two keys of the witness:
+
+- its **block signing key**, the one in the configuration of its node. This is what the chain asks for;
+- its **active key**. The transaction then holds two more operations: the first gives the witness a signing key made for this one transaction, the last puts the real one back. A transaction happens as a whole or not at all, so the witness never signs a block with another key.
+
+**Before anything is signed**, `publish` checks that the chain is at hardfork 32 or later (an earlier one accepts the operation and ignores the lists), that every name exists (one unknown name makes the chain refuse everything), that no name is both added and removed, and that the key belongs to the witness. `client.blacklist.check({ witness, transfer, vote })` checks the same without a key, for an app that wants to ask before it asks for the key. Adding a name that is already listed, or removing one that is not, is no error.
+
+Limits of the chain: 400 names per list and operation (`publish` spreads more names over several operations of one transaction), 5,000 names per witness and list. `pixa.omnibus`, `steem.dao`, `null`, `temp` and `miners` cannot be listed.
+
+### Several witnesses in one transaction
+
+Several witnesses can sign one transaction, which takes effect in one block:
+
+```js
+// 1. One of them prepares it. No key needed.
+const tx = await client.blacklist.prepareShared({
+  witnesses: ["alice", "bob", /* … */],
+  transfer: { add: ["mallory"] },
+  vote:     { add: ["mallory"] }
+});
+const json = JSON.stringify(tx);   // hand this to every witness
+
+// 2. Every witness reads what it signs, and signs with its block signing key, on its own machine.
+import { readBlacklists } from "@pixagram/dpixa";
+tx.operations.map(readBlacklists); // [{ witness, transfer: { add, remove }, vote: { add, remove } }, …]
+const signature = client.blacklist.signShared(tx, signingKey);   // hand back this text
+
+// 3. One of them sends it.
+client.blacklist.missingSignatures(tx, signatures);              // ["bob"]: who has not signed yet
+await client.blacklist.sendShared(tx, signatures);
+```
+
+- **Every witness named in the transaction has to sign.** If one of them does not, the others have to sign a new transaction without it.
+- `signShared` refuses a transaction that holds anything else than list changes. The signature reveals nothing about the key and is useless for any other transaction.
+- It is good for 24 hours from the moment it was prepared, 48 with `{ expiresIn: 48 * 3600 * 1000 }` as the second argument of `prepareShared`; the chain takes a transaction only in the last 24 hours before it expires.
+- A witness that changes its block signing key in the meantime makes it invalid. `sendShared` says who did.
+- The first witness pays the resource credits for the names of all of them, so put one with enough Pixa Power first.
+- An answer of `publish` or `sendShared` means that the node took the transaction, not that it is on the chain. A node that has just lost its connections keeps it for itself, and `getRestrictions` of that node counts it all the same. So wait until it is in a final block (`await client.call("account_history_api", "get_transaction", { id })` answers with its `block_num` then, and with an error before), and send it through another node if it is not: the chain takes a transaction once, so sending twice does no harm. `examples/witness-lists` does this.
+- Public nodes take requests of up to 1 MiB, about 1,100 names on both lists for 17 witnesses. Send a larger transaction through a node of your own, or spread the names over several.
+
+### Reading lists and restrictions
+
+These need a node of release 1.32.
+
+```js
+await client.blacklist.isActive();               // false before hardfork 32
+await client.blacklist.getCountingWitnesses();   // { witnesses: ["alice", …], required: 17 }
+await client.blacklist.getNames("alice", "transfer");   // every name on alice's transfer list
+
+const restrictions = await client.blacklist.getRestrictions(["mallory", "carol"]);
+// [{ account: "mallory", blacklist: "transfer", restricted: true, count: 18, witnesses: [ … ] }]
+// Nothing for an account that no counting witness names. `ends`: only when a restriction is running out.
+
+await client.blacklist.listRestrictions("vote"); // every account restricted or named by a counting witness
+```
+
+`witnesses` holds the counting witnesses that name the account now, and `count` their number. What a witness that does not count has on its lists is in `getNames`.
+
+The start and the end of a restriction are in the account's history as the virtual operation `account_restriction_changed` (96). When a restriction on votes starts, the chain removes the witness votes of the account; they do not come back with its end.
+
+### The four properties
+
+There is no operation of its own: the lists travel in `witness_set_properties`, in four optional properties, `transfer_blacklist_add`, `transfer_blacklist_remove`, `vote_blacklist_add` and `vote_blacklist_remove`. Each is a packed `flat_set<account_name_type>`: the number of names, then each name with its length, sorted. [`utils.buildWitnessUpdateOp`](#build-witness-update) writes them from arrays of names, `utils.buildBlacklistOps(witness, signingKey, changes)` builds the operations of a whole change, and `readBlacklists(operation)` reads them back, from a block for instance.
+
+| Export | |
+|---|---|
+| `splitBlacklistChanges(changes)` | Checks a change and cuts it into pieces of at most 400 names per list |
+| `checkBlacklistChange(list, change)` | Checks one list's change; returns its names once each, sorted |
+| `readBlacklists(operation)` | What an operation changes on the lists, or `undefined` |
+| `isValidAccountName(name)` | Whether a text can be an account name |
+| `BLACKLIST_NAMES`, `BLACKLIST_MAX_NAMES`, `BLACKLIST_MAX_NAMES_PER_OPERATION`, `BLACKLIST_PROTECTED_ACCOUNTS`, `BLACKLIST_HARDFORK` | `["transfer", "vote"]`, 5000, 400, the accounts nobody can list, 32 |
+
+---
+
 ## Voting bar (hardfork 31)
 
 Hardfork 31 makes each vote weigh more on the voting bar, so that a curator who votes a few times a day with care keeps up with an account voting all the time:
@@ -3284,11 +3426,12 @@ const witnessOp = utils.buildWitnessUpdateOp("mywitness", {
   account_creation_fee: "3.000 PIXA",
   maximum_block_size: 65536,
   pxs_exchange_rate: { base: "0.250 PXS", quote: "1.000 PIXA" },  // written as hbd_exchange_rate
-  url: "https://mywitness.com"
+  url: "https://mywitness.com",
+  transfer_blacklist_add: ["mallory"]      // hardfork 32, see Witness blacklists
 });
 ```
 
-**Returns:** [`WitnessSetPropertiesOperation`](#-operation-interfaces) — ready to broadcast. `pxs_exchange_rate` and `pxs_interest_rate` are written under the names the node reads, `hbd_exchange_rate` and `hbd_interest_rate`; the interest rate is fixed at 0 on Pixa.
+**Returns:** [`WitnessSetPropertiesOperation`](#-operation-interfaces) — ready to broadcast. `pxs_exchange_rate` and `pxs_interest_rate` are written under the names the node reads, `hbd_exchange_rate` and `hbd_interest_rate`; the interest rate is fixed at 0 on Pixa. The [blacklists](#witness-blacklists-hardfork-32) take arrays of account names; `client.blacklist.publish` also checks what only the chain knows.
 
 ---
 
@@ -3902,6 +4045,7 @@ type VirtualOperationName =
   | "limit_order_cancelled" | "producer_missed" | "proposal_fee"
   | "collateralized_convert_immediate_conversion" | "escrow_approved" | "escrow_rejected"
   | "proxy_cleared" | "declined_voting_rights" | "nft_sold" | "nft_royalty"
+  | "convert_request_returned" | "account_restriction_changed"
   // … the full list, with numbers: utils.operationOrders
 ```
 
@@ -3958,6 +4102,8 @@ type VirtualOperationName =
 | `NftOperation` | `nft` (actions `NftMint`, `NftList`, `NftUnlist`, `NftBuy`, `NftTransfer`) |
 | `NftSoldOperation` | `nft_sold` (virtual) |
 | `NftRoyaltyOperation` | `nft_royalty` (virtual) |
+| `ConvertRequestReturnedOperation` | `convert_request_returned` (virtual) |
+| `AccountRestrictionChangedOperation` | `account_restriction_changed` (virtual) |
 | `ReportOverProductionOperation` | `report_over_production` |
 | `PowOperation` | `pow` |
 | `Pow2Operation` | `pow2` |
@@ -4067,11 +4213,11 @@ autoVoter(["favorite-author1", "favorite-author2"]);
 ```bash
 npm ci
 npm test              # lint gate (eslint), as CI runs it
-npm run test:unit     # offline suite: crypto, serializers, assets, memos, compat snapshot, NFTs, hardfork 31
+npm run test:unit     # offline suite: crypto, serializers, assets, memos, compat snapshot, NFTs, hardforks 31 and 32
 make test             # everything, including the tests that need a live node (TEST_NODE=https://… make test)
 ```
 
-`test/nft.ts` checks the NFT operation against bytes printed by the node itself (a probe built against the node's headers, fc::raw::pack in the legacy pack mode that signatures cover). `test/hf31.ts` checks `client.nft`, the Pixamind additions, the promotion and claim helpers and the voting bar against a mocked node. `test/compat.ts` compares keys, signatures, digests and RPC request bodies with `test/fixtures/compat.json`; `test/compat-cases.js` lists the differences 1.7.0 made to it on purpose.
+`test/nft.ts` checks the NFT operation against bytes printed by the node itself (a probe built against the node's headers, fc::raw::pack in the legacy pack mode that signatures cover). `test/hf31.ts` checks `client.nft`, the Pixamind additions, the promotion and claim helpers and the voting bar against a mocked node; `test/hf32.ts` does the same for the blacklists of the witnesses and the conversion power. `test/compat.ts` compares keys, signatures, digests and RPC request bodies with `test/fixtures/compat.json`; `test/compat-cases.js` lists the differences later versions made to it on purpose.
 
 ---
 

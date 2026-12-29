@@ -6,7 +6,7 @@
 
 # Interface: RecoverAccountOperation
 
-Defined in: [chain/operation.ts:685](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L685)
+Defined in: [chain/operation.ts:687](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L687)
 
 Recover an account to a new authority using a previous authority and verification
 of the recovery account as proof of identity. This operation can only succeed
@@ -54,7 +54,7 @@ concern.
 
 > **0**: `"recover_account"`
 
-Defined in: [chain/operation.ts:686](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L686)
+Defined in: [chain/operation.ts:688](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L688)
 
 #### Overrides
 
@@ -66,7 +66,7 @@ Defined in: [chain/operation.ts:686](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:687](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L687)
+Defined in: [chain/operation.ts:689](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L689)
 
 #### account\_to\_recover
 

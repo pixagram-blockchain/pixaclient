@@ -6,7 +6,7 @@
 
 # Interface: CommentOptionsOperation
 
-Defined in: [chain/operation.ts:332](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L332)
+Defined in: [chain/operation.ts:334](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L334)
 
 Payout options of a post or comment, set before its first vote.
 
@@ -23,7 +23,7 @@ names when it signs, so the node reads the value that was signed. Give it under 
 
 > **0**: `"comment_options"`
 
-Defined in: [chain/operation.ts:333](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L333)
+Defined in: [chain/operation.ts:335](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L335)
 
 #### Overrides
 
@@ -35,7 +35,7 @@ Defined in: [chain/operation.ts:333](https://github.com/pixagram-blockchain/pixa
 
 > **1**: `object`
 
-Defined in: [chain/operation.ts:334](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L334)
+Defined in: [chain/operation.ts:336](https://github.com/pixagram-blockchain/pixaclient/blob/main/src/chain/operation.ts#L336)
 
 #### allow\_curation\_rewards
 
